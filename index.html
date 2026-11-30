@@ -5510,7 +5510,10 @@ function close(){if(ov){ov.remove();ov=null}const a=$('#rcAdmin2');if(a)a.remove
 async function open(){
  if(ov||$('#rcAdmin2'))return;
  if(!authed){
+  let ha=window.rcHubAdmin?window.rcHubAdmin():false;for(let t=0;ha===null&&t<30;t++){await new Promise(r=>setTimeout(r,150));ha=window.rcHubAdmin()}
+  if(ha===true){authed=true;start(null);return}
   const cur=norm(JSON.parse($('#radarCfg').textContent||'{}')),first=!cur.admin;
+  if(first){box('<h3>پنل مدیریت</h3><p class="rc-s">این پنل فقط با حساب ادمین کانال باز می‌شود. اول با حساب ادمین وارد شو و دوباره امتحان کن.</p><div class="rc-bt"><button class="rc-btn" data-x>باشه</button></div>',true);return}
   const m=box('<h3>'+(first?'ساخت رمز مدیر':'ورود مدیر')+'</h3><p class="rc-s">'+(first?'برای اولین بار یک رمز بساز؛ بعد از انتشار فایل، همیشه با همین رمز وارد می‌شوی.':'رمز مدیر را وارد کن.')+'</p><input class="rc-in" id="aPw" type="password" autocomplete="off" dir="ltr" placeholder="رمز">'+(first?'<input class="rc-in" id="aPw2" type="password" autocomplete="off" dir="ltr" placeholder="تکرار رمز">':'')+'<div class="rc-err" id="aEr"></div><div class="rc-bt"><button class="rc-btn ghost" data-x>بستن</button><button class="rc-btn" id="aGo">'+(first?'ساخت':'ورود')+'</button></div>',true);
   const go=async()=>{const er=m.querySelector('#aEr'),p=m.querySelector('#aPw').value;if(!p)return;
    try{if(first){if(p.length<4){er.textContent='حداقل ۴ کاراکتر.';return}if(p!==m.querySelector('#aPw2').value){er.textContent='تکرار رمز یکسان نیست.';return}cur.admin=await sha(cur.salt+':admin:'+p);W=cur;W._fresh=1}
@@ -7464,6 +7467,7 @@ var _tb=toolBar;toolBar=function(id){if(id!=='hub'||typeof symBar!=='function')r
 (function(){
 var U='https://sooofyjdkpptvfhnbqsn.supabase.co',K='sb_publishable_2FMqpbrXRT5iHbgOtmUVlQ_Lv4XJ1Os',D='@radar-user.com',S=null,ME=null,tab='ex',tm=0,tt=0,fk='',NF=0,LK={},PEND=null,MEM=0,LIVE=0;
 try{S=JSON.parse(localStorage.getItem('cm_s')||'null')}catch(e){}
+window.rcHubAdmin=function(){return S?(ME?ME.role==='admin':null):false};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})},
 fa=function(n){return String(n).replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})},
 $=function(i){return document.getElementById(i)},
