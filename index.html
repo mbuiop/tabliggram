@@ -5500,6 +5500,7 @@ function box(h,closable){if(ov)ov.remove();ov=document.createElement('div');ov.c
 function close(){if(ov){ov.remove();ov=null}const a=$('#rcAdmin2');if(a)a.remove()}
 async function open(){
  if(ov||$('#rcAdmin2'))return;
+ if(!authed){if(window.rcIsAdmin&&window.rcIsAdmin())authed=true;else if(window.rcDeny&&window.rcDeny()){toast('فقط ادمین انجمن به این پنل دسترسی دارد.');return}}
  if(!authed){
   const cur=norm(JSON.parse($('#radarCfg').textContent||'{}')),first=!cur.admin;
   const m=box('<h3>'+(first?'ساخت رمز مدیر':'ورود مدیر')+'</h3><p class="rc-s">'+(first?'برای اولین بار یک رمز بساز؛ بعد از انتشار فایل، همیشه با همین رمز وارد می‌شوی.':'رمز مدیر را وارد کن.')+'</p><input class="rc-in" id="aPw" type="password" autocomplete="off" dir="ltr" placeholder="رمز">'+(first?'<input class="rc-in" id="aPw2" type="password" autocomplete="off" dir="ltr" placeholder="تکرار رمز">':'')+'<div class="rc-err" id="aEr"></div><div class="rc-bt"><button class="rc-btn ghost" data-x>بستن</button><button class="rc-btn" id="aGo">'+(first?'ساخت':'ورود')+'</button></div>',true);
@@ -5511,7 +5512,7 @@ async function open(){
  start(null)}
 async function start(cur){
  const page=cur||norm(JSON.parse($('#radarCfg').textContent||'{}'));pageRev=+page.rev||0;
- toast('در حال خواندن نسخهٔ منتشرشده…');const live=await loadSrc();
+ toast('در حال خواندن نسخهٔ منتشرشده…');const live=await(window.rcLoadCfg&&window.rcIsAdmin&&window.rcIsAdmin()?window.rcLoadCfg():loadSrc());
  let base=live||null;
  if(base){base=norm(base);if(!base.admin&&page.admin)base.admin=page.admin;if(page._fresh)base.admin=page.admin;if(!base.salt)base.salt=page.salt;
   if(page.admin&&base.admin!==page.admin&&!page._fresh){base=page;srcNote+=' — رمز با صفحه یکی نبود؛ از تنظیمات صفحه استفاده شد'}}
@@ -7451,7 +7452,7 @@ var _tb=toolBar;toolBar=function(id){if(id!=='hub'||typeof symBar!=='function')r
 })();
 </script>
 <script>
-/* انجمن v5 (Supabase) */
+/* انجمن v6 (Supabase) */
 (function(){
 var U='https://sooofyjdkpptvfhnbqsn.supabase.co',K='sb_publishable_2FMqpbrXRT5iHbgOtmUVlQ_Lv4XJ1Os',D='@radar-user.com',S=null,ME=null,tab='ex',tm=0,tt=0,fk='',NF=0,LK={},PEND=null,MEM=0,LIVE=0;
 try{S=JSON.parse(localStorage.getItem('cm_s')||'null')}catch(e){}
@@ -7622,6 +7623,7 @@ document.addEventListener('change',async function(e){if(e.target.id==='sbf'){var
  if(e.target.id==='cmfile'){PEND=e.target.files[0]||null;var pe=$('cmpend');if(pe)pe.textContent=PEND?'📎 '+PEND.name+' ('+fa(Math.round(PEND.size/1048576*10)/10)+' مگابایت)':''}});
 document.addEventListener('input',function(e){if(e.target.id!=='cus')return;var q=nu(e.target.value);document.querySelectorAll('.cmu').forEach(function(c){c.style.display=!q||c.dataset.s.toLowerCase().indexOf(q)>-1?'':'none'})});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='cmt')act('send',{});if(e.key==='Enter'&&(e.target.id==='cmp'||e.target.id==='cmr'))act('login',{})});
+window.rcIsAdmin=function(){return!!(ME&&ME.role==='admin')};window.rcDeny=function(){return!!(S&&ME&&ME.role!=='admin')};window.rcLoadCfg=async function(){try{var r=await api('/rest/v1/app_config?key=eq.cfg&select=value');return r&&r[0]&&r[0].value||null}catch(e){return null}};
 window.rcPublish=async function(c){await me();if(!ME||ME.role!=='admin')throw new Error('ابتدا با حساب ادمین وارد شو');
  var r=await api('/rest/v1/app_config?key=eq.cfg&select=value'),rv=r&&r[0]&&r[0].value?+r[0].value.rev||0:0;c.rev=Math.max(+c.rev||0,rv+1);
  await api('/rest/v1/app_config?on_conflict=key',{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:{key:'cfg',value:c,updated_at:new Date().toISOString()}});
