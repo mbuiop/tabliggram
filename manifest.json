@@ -5,7 +5,7 @@
   "description": "تحلیل لحظه‌ای بازار ارز دیجیتال، سیگنال‌های هوشمند، اندیکاتورها و هشدار قیمت",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./?source=pwa",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

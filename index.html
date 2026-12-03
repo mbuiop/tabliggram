@@ -6449,7 +6449,7 @@ window.__rcInstall=function(){
  if(d){d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted')toast('نصب شروع شد ✓');window.__DEF=null;hideInst()}).catch(function(){});return}
  if(location.protocol==='file:'){modal('نصب نیاز به آدرس اینترنتی دارد','<p>این فایل مستقیم از حافظهٔ گوشی باز شده؛ مرورگرها نصب را فقط برای سایت‌های <b>https</b> فعال می‌کنند. فایل را روی یک هاست (مثل GitHub Pages یا Netlify) بگذار و از همان آدرس باز کن.</p>');return}
  if(isIOS)modal('نصب روی آیفون','<ol class="rc-steps"><li>صفحه را در <b>Safari</b> باز کن.</li><li>دکمهٔ <b>Share</b> (مربع با فلش) را بزن.</li><li>گزینهٔ <b>Add to Home Screen</b> را انتخاب کن.</li></ol>');
- else modal('نصب برنامه','<p>مرورگر هنوز پیشنهاد نصب را آماده نکرده. چند ثانیه بعد دوباره بزن، یا:</p><ol class="rc-steps"><li>منوی <b>⋮</b> مرورگر را باز کن.</li><li><b>Install app</b> یا <b>Add to Home screen</b> را بزن.</li></ol><p class="rc-s">در Chrome/Edge باید سایت با https باز شده باشد.</p>')
+ else modal('نصب برنامه','<p>مرورگر هنوز پیشنهاد نصب را آماده نکرده. اگر این صفحه از داخل تلگرام، اینستاگرام یا پنجرهٔ کوچک کروم (دکمهٔ ✕ بالا) باز شده، نصب فقط در خود <b>Chrome</b> ممکن است.</p>'+(/android/i.test(navigator.userAgent)?'<a class="rc-btn" style="display:block;text-align:center;text-decoration:none;margin:8px 0" href="intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end">🌐 باز کردن در Chrome</a>':'')+'<ol class="rc-steps"><li>منوی <b>⋮</b> مرورگر را باز کن.</li><li><b>Install app</b> یا <b>Add to Home screen</b> را بزن.</li></ol><p class="rc-s">در Chrome/Edge باید سایت با https باز شده باشد.</p>')
 };
 function hideInst(){var b=$('#rcInst');if(b)b.hidden=true}
 function showInst(){if(standalone()||window.__rcDone||+LS.g('rc.instX')>Date.now())return;var b=$('#rcInst');if(b)b.hidden=false}
@@ -7800,7 +7800,7 @@ async function act(a,d){var er=function(m){var dm=$('dvm');if(dm){dm.textContent
    if(NB){var nr=await notify('کانال رسمی',(t||(ty==='video'?'🎬 ویدیوی جدید':ty==='image'?'📷 عکس جدید':'📄 فایل جدید')).slice(0,100));if(!nr)alert('پست منتشر شد ولی اعلان ارسال نشد؛ تنظیم Edge Function را بررسی کن.')}}
   catch(e){alert(fe(e.message));if(pe)pe.textContent=PEND?'📎 '+PEND.name:''}i.disabled=false;fill(1)}
  }catch(e){if(!S&&/Failed to fetch|NetworkError/i.test(e.message)){NF=1;draw();return}er(e.message)}}
-document.addEventListener('click',function(e){if(!e.target.closest)return;var x=e.target.closest('#nav [data-tab],[data-a]'),pb=e.target.closest('.pane button');
+document.addEventListener('click',function(e){if(!e.target.closest||e.target.closest('#rcAdmin2,.rc-ov'))return;var x=e.target.closest('#nav [data-tab],[data-a]'),pb=e.target.closest('.pane button');
  if(x)trk(x.dataset.tab?'tab:'+x.dataset.tab:'a:'+x.dataset.a+(x.dataset.a==='tab'?':'+x.dataset.t:''));else if(pb)trk('btn:'+(pb.textContent||'').trim().slice(0,28));
  var md=e.target.closest('.cmmd');if(md&&!e.target.closest('.cmm')){var nw=Date.now();if(LE===md&&nw-LT<320){LT=0;var tg2='post:'+md.dataset.p;if(!(LK[tg2]&&LK[tg2].me))tg(tg2);var hh=document.createElement('i');hh.className='cmheart';hh.textContent='❤️';md.appendChild(hh);setTimeout(function(){hh.remove()},750)}else{LT=nw;LE=md}}
  var t=e.target.closest('[data-a]');if(t)act(t.dataset.a,t.dataset)},true);
@@ -7864,6 +7864,30 @@ var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-
 <script>
 /* ثبت Service Worker (برای نصب اپ + اعلان) و بنر بالای صفحه */
 (function(){
+ /* اصلاح چیدمان پنل‌ها: کارت‌ها/دکمه‌ها دیگر فشرده و بریده نمی‌شوند */
+(function(){try{var st=document.createElement('style');st.id='rcFix2';st.textContent=
+'#cm .cmb>*{flex-shrink:0}'
++'#cm .cmb{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}'
++'#cm .cmp{flex-shrink:0;min-height:0}'
++'#cm .cmx,#cm .cmk{min-height:48px;line-height:1.6}'
++'#cm .cmx{display:flex;flex-direction:column;align-items:center;justify-content:center}'
++'#cm .cmk{display:flex;align-items:center}'
++'#cm .cmlg{min-height:60px;padding-top:10px;padding-bottom:10px}'
++'#cm .cmlg small{margin-top:2px;line-height:1.4}'
++'#cm .cmtabs.cmsec button{min-height:50px}'
++'#cm button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}'
++'#cm button:active{transform:scale(.98)}';
+document.head.appendChild(st)}catch(e){}})();
+ /* اگر manifest.json یا آیکون‌ها روی سرور نبودند، مانیفست داخلی ساخته می‌شود تا نصب خراب نشود */
+ (function(){try{
+  if(!/^https?:$/.test(location.protocol))return;
+  var fb=function(){try{var l=document.querySelector('link[rel="manifest"]');if(l)l.remove();
+   var mk=function(z){var c=document.createElement('canvas');c.width=c.height=z;var g=c.getContext('2d'),k=z/192;g.fillStyle='#0b1b2b';g.fillRect(0,0,z,z);g.strokeStyle='#00f8f8';g.lineWidth=10*k;[62,38].forEach(function(r){g.beginPath();g.arc(96*k,96*k,r*k,0,7);g.stroke()});g.fillStyle='#ebeb00';g.beginPath();g.arc(96*k,96*k,14*k,0,7);g.fill();return c.toDataURL('image/png')};
+   var base=location.href.split('#')[0].split('?')[0],a=mk(192),b=mk(512);
+   var mf={name:'رادار تحلیل کریپتو',short_name:'رادار',id:base,start_url:base,scope:base.replace(/[^/]*$/,''),display:'standalone',orientation:'portrait',background_color:'#0b1b2b',theme_color:'#0b1b2b',lang:'fa',dir:'rtl',icons:[{src:a,sizes:'192x192',type:'image/png',purpose:'any'},{src:b,sizes:'512x512',type:'image/png',purpose:'any'},{src:b,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+   var n=document.createElement('link');n.rel='manifest';n.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));document.head.appendChild(n);window.__rcMf='fallback'}catch(e){}};
+  fetch('manifest.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){return Promise.all((m.icons||[]).map(function(i){return fetch(i.src,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0})}))}).then(function(){window.__rcMf='ok'}).catch(fb);
+ }catch(e){}})();
  try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}catch(e){}
  var dismissed=null,fa=function(n){return String(n).replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})};
  window.rcTopBanner=function(n,open,body,key){
