@@ -1,18 +1,20 @@
 {
-  "name": "BitTap Pro",
-  "short_name": "BitTap Pro",
-  "description": "کلیک + ماینر + لاتاری + برداشت",
-  "start_url": "./index.html",
+  "id": "./",
+  "name": "رادار تحلیل کریپتو",
+  "short_name": "رادار",
+  "description": "تحلیل لحظه‌ای بازار ارز دیجیتال، سیگنال‌های هوشمند، اندیکاتورها و هشدار قیمت",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5f7fa",
-  "theme_color": "#2ecc71",
-  "dir": "rtl",
-  "lang": "fa",
+  "background_color": "#0b1b2b",
+  "theme_color": "#0b1b2b",
+  "categories": ["finance", "business", "productivity"],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
