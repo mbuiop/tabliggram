@@ -1,7 +1,7 @@
 /* Service Worker — رادار تحلیل کریپتو
    وظایف: ۱) قابل‌نصب بودن (PWA)  ۲) اعلان Push  ۳) باز شدن سریع و حالت آفلاین */
 const VER = 'radar-v2';
-const SHELL = ['./', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
+const SHELL = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
