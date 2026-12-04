@@ -1,6 +1,6 @@
-/* Service Worker — رادار تحلیل کریپتو
+/* Service Worker — رادیکا
    وظایف: ۱) قابل‌نصب بودن (PWA)  ۲) اعلان Push  ۳) باز شدن سریع و حالت آفلاین */
-const VER = 'radar-v4';
+const VER = 'radar-v5';
 const SHELL = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -56,7 +56,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; }
   catch (_) { d = { body: e.data ? e.data.text() : '' }; }
-  const title = d.title || 'رادار تحلیل کریپتو';
+  const title = d.title || 'رادیکا';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || d.message || '',
     icon: 'icon-192.png',
