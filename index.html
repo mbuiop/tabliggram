@@ -41,26 +41,26 @@ window.fetch=function(u,o){
 <link rel="canonical" href="https://mbuiop.github.io/tabliggram/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="رادار تحلیل کریپتو">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="رادار تحلیل کریپتو | سیگنال و تحلیل لحظه‌ای ارز دیجیتال">
 <meta property="og:description" content="تحلیل لحظه‌ای بازار ارز دیجیتال، سیگنال‌های هوشمند، اندیکاتورها و هشدار قیمت؛ همه در یک اپ.">
 <meta property="og:url" content="https://mbuiop.github.io/tabliggram/">
-<meta property="og:image" content="https://mbuiop.github.io/tabliggram/icons/og-image.png">
+<meta property="og:image" content="https://mbuiop.github.io/tabliggram/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="رادار تحلیل کریپتو">
 <meta name="twitter:description" content="تحلیل لحظه‌ای بازار ارز دیجیتال، سیگنال‌های هوشمند و هشدار قیمت.">
-<meta name="twitter:image" content="https://mbuiop.github.io/tabliggram/icons/og-image.png">
+<meta name="twitter:image" content="https://mbuiop.github.io/tabliggram/og-image.png">
 <!-- بعد از ثبت سایت در Google Search Console، تگ تأیید مالکیت را اینجا بگذار:
 <meta name="google-site-verification" content="کد-تایید-گوگل"> -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"رادار تحلیل کریپتو","alternateName":"رادار کریپتو","url":"https://mbuiop.github.io/tabliggram/","image":"https://mbuiop.github.io/tabliggram/icons/og-image.png","description":"تحلیل لحظه‌ای بازار ارز دیجیتال، سیگنال‌های هوشمند، اندیکاتورها و هشدار قیمت.","applicationCategory":"FinanceApplication","operatingSystem":"Android, iOS, Windows, macOS, Web","inLanguage":"fa","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"رادار تحلیل کریپتو","alternateName":"رادار کریپتو","url":"https://mbuiop.github.io/tabliggram/","image":"https://mbuiop.github.io/tabliggram/og-image.png","description":"تحلیل لحظه‌ای بازار ارز دیجیتال، سیگنال‌های هوشمند، اندیکاتورها و هشدار قیمت.","applicationCategory":"FinanceApplication","operatingSystem":"Android, iOS, Windows, macOS, Web","inLanguage":"fa","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
 /* بنر بالای صفحه: پیام مدیریت / امتیاز */
@@ -6449,7 +6449,7 @@ window.__rcInstall=function(){
  if(d){d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted')toast('نصب شروع شد ✓');window.__DEF=null;hideInst()}).catch(function(){});return}
  if(location.protocol==='file:'){modal('نصب نیاز به آدرس اینترنتی دارد','<p>این فایل مستقیم از حافظهٔ گوشی باز شده؛ مرورگرها نصب را فقط برای سایت‌های <b>https</b> فعال می‌کنند. فایل را روی یک هاست (مثل GitHub Pages یا Netlify) بگذار و از همان آدرس باز کن.</p>');return}
  if(isIOS)modal('نصب روی آیفون','<ol class="rc-steps"><li>صفحه را در <b>Safari</b> باز کن.</li><li>دکمهٔ <b>Share</b> (مربع با فلش) را بزن.</li><li>گزینهٔ <b>Add to Home Screen</b> را انتخاب کن.</li></ol>');
- else modal('نصب برنامه','<p>مرورگر هنوز پیشنهاد نصب را آماده نکرده. اگر این صفحه از داخل تلگرام، اینستاگرام یا پنجرهٔ کوچک کروم (دکمهٔ ✕ بالا) باز شده، نصب فقط در خود <b>Chrome</b> ممکن است.</p>'+(/android/i.test(navigator.userAgent)?'<a class="rc-btn" style="display:block;text-align:center;text-decoration:none;margin:8px 0" href="intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end">🌐 باز کردن در Chrome</a>':'')+'<ol class="rc-steps"><li>منوی <b>⋮</b> مرورگر را باز کن.</li><li><b>Install app</b> یا <b>Add to Home screen</b> را بزن.</li></ol><p class="rc-s">در Chrome/Edge باید سایت با https باز شده باشد.</p>')
+ else modal('نصب برنامه',(window.__rcMf==='fallback'?'<p><b>⚠️ فایل‌های manifest.json یا آیکون‌ها روی سایت پیدا نشدند</b>، برای همین مرورگر فقط «میان‌بر» می‌سازد نه نصب واقعی. پوشهٔ icons و فایل‌های manifest.json و sw.js را کنار index.html آپلود کن. برای بررسی: آدرس سایت را با <b>#pwa-check</b> در آخرش باز کن.</p>':'')+'<p>مرورگر هنوز پیشنهاد نصب را آماده نکرده. اگر این صفحه از داخل تلگرام، اینستاگرام یا پنجرهٔ کوچک کروم (دکمهٔ ✕ بالا) باز شده، نصب فقط در خود <b>Chrome</b> ممکن است.</p>'+(/android/i.test(navigator.userAgent)?'<a class="rc-btn" style="display:block;text-align:center;text-decoration:none;margin:8px 0" href="intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end">🌐 باز کردن در Chrome</a>':'')+'<ol class="rc-steps"><li>منوی <b>⋮</b> مرورگر را باز کن.</li><li><b>Install app</b> یا <b>Add to Home screen</b> را بزن.</li></ol><p class="rc-s">در Chrome/Edge باید سایت با https باز شده باشد.</p>')
 };
 function hideInst(){var b=$('#rcInst');if(b)b.hidden=true}
 function showInst(){if(standalone()||window.__rcDone||+LS.g('rc.instX')>Date.now())return;var b=$('#rcInst');if(b)b.hidden=false}
@@ -7888,7 +7888,32 @@ document.head.appendChild(st)}catch(e){}})();
    var n=document.createElement('link');n.rel='manifest';n.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}));document.head.appendChild(n);window.__rcMf='fallback'}catch(e){}};
   fetch('manifest.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){return Promise.all((m.icons||[]).map(function(i){return fetch(i.src,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0})}))}).then(function(){window.__rcMf='ok'}).catch(fb);
  }catch(e){}})();
- try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}catch(e){}
+ /* بررسی نصب روی خود گوشی: آدرس سایت + #pwa-check */
+ (function(){if(location.hash!=='#pwa-check')return;
+  (async function(){try{
+   var rows=[],ok=function(t,v,h){rows.push((v?'✅ ':'❌ ')+t+(h?' — '+h:''))};
+   var img=function(u){return new Promise(function(r){var i=new Image();i.onload=function(){r(i.naturalWidth+'x'+i.naturalHeight)};i.onerror=function(){r(null)};i.src=u})};
+   await new Promise(function(r){setTimeout(r,2500)});
+   ok('آدرس https',location.protocol==='https:');
+   var inapp=/^android-app:/.test(document.referrer)||/Telegram|Instagram|FBAN|FBAV|Line\/|; wv\)/i.test(navigator.userAgent);
+   ok('باز شدن در Chrome اصلی',!inapp,inapp?'از داخل یک برنامه/پنجرهٔ کوچک باز شده؛ در Chrome اصلی باز کن':'');
+   var m=null;
+   try{var r=await fetch('manifest.json',{cache:'no-store'});ok('فایل manifest.json',r.ok,'کد '+r.status);if(r.ok)m=await r.json()}catch(e){ok('فایل manifest.json',false,'خطا در دریافت')}
+   if(m){ok('نام و start_url',!!(m.name&&m.start_url));
+    var has192=0,has512=0;
+    for(var k=0;k<(m.icons||[]).length;k++){var ic=m.icons[k],sz=await img(ic.src);ok('آیکون '+ic.src,!!sz,sz||'پیدا نشد یا خراب است');if(sz&&parseInt(sz)>=192)has192=1;if(sz&&parseInt(sz)>=512)has512=1}
+    ok('آیکون ۱۹۲ و ۵۱۲ موجود است',has192&&has512)}
+   var reg=null;try{reg=await navigator.serviceWorker.getRegistration()}catch(e){}
+   ok('Service Worker (sw.js)',!!(reg&&(reg.active||reg.waiting||reg.installing)),reg?'':'ثبت نشده؛ sw.js آپلود شده؟');
+   ok('مانیفست واقعی (نه داخلی)',window.__rcMf!=='fallback',window.__rcMf==='fallback'?'فقط میان‌بر ساخته می‌شود':'');
+   ok('مرورگر پیشنهاد نصب داده',!!window.__DEF||matchMedia('(display-mode: standalone)').matches,'اگر ❌ است چند ثانیه بعد دوباره بزن');
+   var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl';
+   var b=document.createElement('div');b.style.cssText='background:#fff;color:#000;border-radius:16px;padding:16px;max-width:420px;width:100%;max-height:85vh;overflow:auto;font:14px/1.9 Tahoma,sans-serif;white-space:pre-wrap';
+   b.textContent='بررسی نصب برنامه\n\n'+rows.join('\n');
+   var x=document.createElement('button');x.textContent='بستن';x.style.cssText='margin-top:12px;width:100%;padding:12px;border:0;border-radius:12px;background:#ebeb00;color:#000;font:700 15px Tahoma,sans-serif';x.onclick=function(){o.remove()};
+   b.appendChild(x);o.appendChild(b);document.body.appendChild(o)
+  }catch(e){}})()})();
+ try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){})}catch(e){}
  var dismissed=null,fa=function(n){return String(n).replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})};
  window.rcTopBanner=function(n,open,body,key){
   if(key!=null&&key===dismissed)return;

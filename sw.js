@@ -1,6 +1,6 @@
 /* Service Worker — رادار تحلیل کریپتو
    وظایف: ۱) قابل‌نصب بودن (PWA)  ۲) اعلان Push  ۳) باز شدن سریع و حالت آفلاین */
-const VER = 'radar-v2';
+const VER = 'radar-v4';
 const SHELL = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -37,7 +37,7 @@ self.addEventListener('fetch', e => {
   }
 
   // آیکون‌ها و مانیفست: اول کش، پشت‌صحنه به‌روزرسانی
-  if (/\/(icons\/|manifest\.json|favicon)/.test(url.pathname)) {
+  if (/\/(icon-|apple-touch-icon|og-image|manifest\.json|favicon)/.test(url.pathname)) {
     e.respondWith(
       caches.match(req).then(hit => {
         const net = fetch(req).then(res => {
@@ -59,8 +59,8 @@ self.addEventListener('push', e => {
   const title = d.title || 'رادار تحلیل کریپتو';
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || d.message || '',
-    icon: 'icons/icon-192.png',
-    badge: 'icons/icon-192.png',
+    icon: 'icon-192.png',
+    badge: 'icon-192.png',
     tag: d.tag || ('radar-' + Date.now()),
     renotify: true,
     lang: 'fa',
