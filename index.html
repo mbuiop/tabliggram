@@ -1602,7 +1602,7 @@ function breakdownHTML(s){
 /* ======================================================================
    پنل: تحلیل کامل، چارت، دمو ترید
    ====================================================================== */
-let CT={sym:'BTC',tf:'1h',sig:null,sec:0,n:(innerWidth<560?34:64),off:0,loading:false,K:null,full:null,live:null,err:''};
+let CT={sym:'BTC',tf:'1h',sig:null,sec:0,n:(innerWidth<560?48:120),off:0,loading:false,K:null,full:null,live:null,err:''};
 function liveSigFor(sym){return null;return ALL.filter(s=>s.sym===sym&&!s.closed).sort((a,b)=>b.t-a.t)[0]||ALL.filter(s=>s.sym===sym).sort((a,b)=>b.t-a.t)[0]||null;}
 
 const bookPct=(b,a)=>{const sm=x=>x.reduce((t,r)=>t+ +r[1],0),B=sm(b),A=sm(a);return B+A?B/(B+A)*100:null;};
@@ -2126,7 +2126,7 @@ function bindChartOnce(){
   });
   cv.addEventListener('pointermove',e=>{
     const M=CT;if(!M.K)return;
-    const r=cv.getBoundingClientRect(),step=(r.width-64)/Math.min(M.n,M.K.length);
+    const r=cv.getBoundingClientRect(),step=(r.width-64)/M.n;
     if(ptr.has(e.pointerId))ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptr.size===2&&pinch){      /* زوم دو انگشتی */
       const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);
@@ -2385,8 +2385,9 @@ function srTableHTML(){
 }
 
 /* ---------- چارت حرفه‌ای ---------- */
-const LAY=Object.assign({sr:1,mtf:1,ema:1,smc:0,vol:1},store.get('radar.layers',{}));
-function renderLayers(){const el=$('#layers');if(!el)return;el.innerHTML=[['sr','حمایت/مقاومت'],['mtf','چندتایم‌فریم'],['ema','EMA'],['smc','SMC'],['vol','حجم']].map(([k,t])=>`<button class="btn xs ${LAY[k]?'on':'off'}" data-layer="${k}">${t}</button>`).join('')+'';}
+const LAY=Object.assign({sr:1,mtf:1,ema:1,smc:0,vol:1,macd:1,rsi:1},store.get('radar.layers',{}));
+if(!store.get('radar.cleanChart',0)){Object.assign(LAY,{smc:0,bb:0,sup:0,vwp:0,ich:0,vpr:0,lvl:0,vol:1,ema:1,macd:1,rsi:1});store.set('radar.layers',LAY);store.set('radar.cleanChart',1);}
+function renderLayers(){const el=$('#layers');if(!el)return;el.innerHTML=[['sr','حمایت/مقاومت'],['mtf','چندتایم‌فریم'],['ema','MA'],['vol','حجم'],['macd','MACD'],['rsi','RSI'],['smc','SMC']].map(([k,t])=>`<button class="btn xs ${LAY[k]?'on':'off'}" data-layer="${k}">${t}</button>`).join('')+'';}
 async function refreshSR(){
   const M=CT;if(TAB!=='chart'||M.loading||!M.K||document.hidden||!navigator.onLine)return;
   try{
@@ -2916,53 +2917,88 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='iSym'
 function drawChart(){
   const M=CT,cv=$('#chCv'),box=$('#chBox');if(!M.K||!cv||!box||TAB!=='chart')return;
   const W=box.clientWidth,H=box.clientHeight;if(W<40||H<40)return;
-  const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
-  const dk=isDark(),INK=dk?'#e8f1f4':'#000',GRID=dk?'rgba(255,255,255,.07)':'rgba(12,96,109,.13)',UP='#0ecb81',DN='#f6465d',FONT='Vazirmatn,Tahoma,sans-serif';
-  {const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,dk?'rgba(36,157,197,.10)':'rgba(36,157,197,.06)');bg.addColorStop(1,dk?'rgba(0,0,0,0)':'rgba(255,255,255,0)');x.fillStyle=bg;x.fillRect(0,0,W,H);}
+  const dpr=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  const BG='#101113',INK='#d5d9e0',MUTE='#7d8796',GRID='#1f2227',UP='#1fb774',DN='#f6465d',FONT='Roboto,Vazirmatn,Tahoma,sans-serif',dk=true;
+  x.fillStyle=BG;x.fillRect(0,0,W,H);x.direction='ltr';
   const K=M.K.slice(),li=K.length-1,lp=LP[M.sym]??K[li].c;K[li]={...K[li],c:lp,h:Math.max(K[li].h,lp),l:Math.min(K[li].l,lp)};
-  const N=Math.min(M.n,K.length),end=K.length-M.off,D=K.slice(Math.max(0,end-N),end),off0=Math.max(0,end-N);
-  const padR=W<520?78:90,padT=10,padB=22,volH=LAY.vol?H*.12:0,pw=W-padR,ph=H-padT-padB-volH,step=pw/D.length;
-  let lo=Math.min(...D.map(k=>k.l)),hi=Math.max(...D.map(k=>k.h));const span0=hi-lo||1;
+  const N=Math.min(M.n,K.length),end=K.length-M.off,from=Math.max(0,end-N),D=(window.__rcTf?window.__rcTf(K,from,end):K.slice(from,end)),off0=from;
+  const C=K.map(k=>k.c),V=K.map(k=>k.v);
+  const sma=(a,n)=>{const o=[];let s=0;for(let i=0;i<a.length;i++){s+=a[i];if(i>=n)s-=a[i-n];o.push(i>=n-1?s/n:null);}return o;};
+  const em=(a,n)=>{const k=2/(n+1),o=[];let p=a[0];for(let i=0;i<a.length;i++){p=i?a[i]*k+p*(1-k):a[0];o.push(p);}return o;};
+  const rsiF=(a,n)=>{const o=[null];let g=0,l=0;for(let i=1;i<a.length;i++){const d=a[i]-a[i-1],u=Math.max(d,0),w=Math.max(-d,0);if(i<=n){g+=u/n;l+=w/n;}else{g=(g*(n-1)+u)/n;l=(l*(n-1)+w)/n;}o.push(i<n?null:(l?100-100/(1+g/l):100));}return o;};
+  /* پنل‌ها */
+  const padR=64,pw=W-padR,axisH=20,room=H-axisH;
+  const subs=[];if(LAY.vol)subs.push('vol');if(LAY.macd&&room>=330)subs.push('macd');if(LAY.rsi&&room>=400)subs.push('rsi');
+  const subH=subs.length?Math.round(Math.min(96,room*(subs.length>2?.15:.17))):0,priceBot=room-subH*subs.length;
+  const mas=LAY.ema?[[7,'#f0a23a'],[25,'#3d7bff'],[99,'#d65cf0']].map(([n,c])=>({n,c,v:sma(C,n)})):[];
+  const padT=mas.length?24:10,ph=priceBot-padT-12,step=pw/N;
+  let lo=Math.min(...D.map(k=>k.l)),hi=Math.max(...D.map(k=>k.h));const vLo=lo,vHi=hi,span0=hi-lo||1;
   const s=M.sig&&!M.sig.closed&&M.sig.sym===M.sym?M.sig:null,lines=[];
   if(s)[['ورود',s.entry,'#e0b000'],['TP1',s.tp[0],UP],['TP2',s.tp[1],UP],['TP3',s.tp[2],UP],['SL',s.sl,DN]].forEach(([t,p,c])=>{if(p>lo-span0*.6&&p<hi+span0*.6){lines.push({t,p,c});lo=Math.min(lo,p);hi=Math.max(hi,p);}});
-  for(const p of F.pos.filter(q=>q.sym===M.sym)){lines.push({t:'پوزیشن',p:p.entry,c:dk?'#e8f1f4':'#444'});lo=Math.min(lo,p.entry);hi=Math.max(hi,p.entry);}
-  const srL=[],mtfOn=LAY.sr&&LAY.mtf&&M.mtf&&M.mtfSym===M.sym&&M.mtf.length;if(mtfOn){M.mtf.forEach(q=>srL.push({t:(q.p>lp?'R':'S')+'★'.repeat(q.s),p:q.p,n:q.w,c:q.p>lp?DN:UP,z:q.z,mt:1}));}else if(LAY.sr&&M.sr){M.sr.res.forEach((q,i)=>srL.push({t:'R'+(i+1),p:q.p,n:q.touches,c:DN}));M.sr.sup.forEach((q,i)=>srL.push({t:'S'+(i+1),p:q.p,n:q.touches,c:UP}));}
-  srL.forEach(l=>{if(l.p>lo-span0*.35&&l.p<hi+span0*.35){lo=Math.min(lo,l.p);hi=Math.max(hi,l.p);l.show=true;}});
-  const pad=(hi-lo)*.06;lo-=pad;hi+=pad;const Y=p=>padT+(hi-p)/(hi-lo)*ph;
-  /* برچسب‌ها: همه در ستون قیمت، با فاصلهٔ حداقلی تا روی هم نیفتند */
-  const lastUp=lp>=K[li].o,tags=[];
-  srL.filter(l=>l.show).forEach(l=>tags.push({y:Y(l.p),txt:`${l.t} ${fmt(l.p)}`,col:l.c}));
-  lines.forEach(l=>tags.push({y:Y(l.p),txt:`${l.t} ${fmt(l.p)}`,col:l.c}));
-  tags.push({y:Y(lp),txt:fmt(lp),col:lastUp?UP:DN,last:1});
-  tags.sort((a,b)=>a.y-b.y);let pv=-99;tags.forEach(t=>{t.ty=Math.max(t.y,pv+17);pv=t.ty;});
-  let mx=H-padB-9;for(let q=tags.length-1;q>=0;q--){if(tags[q].ty>mx)tags[q].ty=mx;mx=tags[q].ty-17;}
-  x.font='10.5px '+FONT;x.textBaseline='middle';x.lineWidth=1;
-  /* واترمارک */
-  x.save();x.globalAlpha=dk?.07:.05;x.fillStyle=INK;x.font='800 '+Math.round(Math.min(70,W*.13))+'px '+FONT;x.textAlign='center';x.fillText(M.sym+' · '+M.tf,pw/2,padT+ph/2);x.restore();
-  x.font='10.5px '+FONT;
-  for(let i=0;i<=5;i++){const p=lo+(hi-lo)*i/5,y=Y(p);x.strokeStyle=GRID;x.setLineDash([1,4]);x.beginPath();x.moveTo(0,y);x.lineTo(pw,y);x.stroke();x.setLineDash([]);if(!tags.some(t=>Math.abs(t.ty-y)<13)){x.fillStyle=INK;x.textAlign='left';x.fillText(fmt(p),pw+5,y);}}
+  for(const p of F.pos.filter(q=>q.sym===M.sym)){lines.push({t:'پوزیشن',p:p.entry,c:'#c9ced6'});lo=Math.min(lo,p.entry);hi=Math.max(hi,p.entry);}
+  /* حمایت/مقاومت: فقط دو سطح نزدیک در هر طرف */
+  let srL=[];if(LAY.sr){if(LAY.mtf&&M.mtf&&M.mtfSym===M.sym&&M.mtf.length)srL=M.mtf.map(q=>({p:q.p}));else if(M.sr)srL=[...M.sr.res,...M.sr.sup].map(q=>({p:q.p}));}
+  const near=(a)=>a.sort((p,q)=>Math.abs(p.p-lp)-Math.abs(q.p-lp)).slice(0,2).map((l,i)=>({...l,t:(l.p>lp?'R':'S')+(i+1),c:l.p>lp?DN:UP}));
+  srL=[...near(srL.filter(l=>l.p>lp)),...near(srL.filter(l=>l.p<=lp))].filter(l=>l.p>vLo-span0*.2&&l.p<vHi+span0*.2);
+  srL.forEach(l=>{lo=Math.min(lo,l.p);hi=Math.max(hi,l.p);});
+  const pad=((hi-lo)||1)*.07;lo-=pad;hi+=pad;const Y=p=>padT+(hi-p)/(hi-lo)*ph;
+  const CX=i=>i*step+step/2,bw=Math.max(1,Math.min(18,step*.72));
+  const hl=(y,col,dash,a,w)=>{x.strokeStyle=col;x.globalAlpha=a??1;x.lineWidth=w||1;x.setLineDash(dash||[]);x.beginPath();x.moveTo(0,Math.round(y)+.5);x.lineTo(pw,Math.round(y)+.5);x.stroke();x.setLineDash([]);x.globalAlpha=1;x.lineWidth=1;};
+  const txt=(t,X,y,col,al,f)=>{x.fillStyle=col;x.textAlign=al||'left';x.font=(f||'10.5px ')+FONT;x.fillText(t,X,y);};
+  const curve=(arr,Yf,col,w)=>{x.strokeStyle=col;x.lineWidth=w||1.2;x.lineJoin='round';x.beginPath();let on=false;for(let i=0;i<D.length;i++){const v=arr[off0+i];if(v==null){on=false;continue;}if(!on){x.moveTo(CX(i),Yf(v));on=true;}else x.lineTo(CX(i),Yf(v));}x.stroke();x.lineWidth=1;};
+  const legend=(items,y)=>{let X=6;x.font='10px '+FONT;for(const [t,c] of items){const w=x.measureText(t).width;if(X+w>W-4)break;txt(t,X,y,c,'left','10px ');X+=w+9;}};
+  const compact=v=>{const a=Math.abs(v);return a>=1e9?(v/1e9).toFixed(2)+'B':a>=1e6?(v/1e6).toFixed(2)+'M':a>=1e3?(v/1e3).toFixed(2)+'K':v.toFixed(a>=1?1:4);};
+  x.textBaseline='middle';
+  /* شبکه و محور قیمت */
+  const yl=Y(lp),lastCol=lp>=K[li].o?UP:DN;
+  for(let i=0;i<=4;i++){const y=padT+ph*i/4;hl(y,GRID);if(Math.abs(y-yl)>18)txt(fmt(hi-(hi-lo)*i/4),W-4,y,MUTE,'right','10px ');}
+  x.strokeStyle=GRID;for(let i=1;i<4;i++){const X=Math.round(pw*i/4)+.5;x.beginPath();x.moveTo(X,padT);x.lineTo(X,room);x.stroke();}
+  x.save();x.globalAlpha=.05;txt(M.sym+'USDT',pw/2,padT+ph/2,'#fff','center','800 '+Math.round(Math.min(48,W*.11))+'px ');x.restore();
+  /* ناحیه‌ها و کندل‌ها */
+  x.save();x.beginPath();x.rect(0,0,pw,priceBot);x.clip();
   const sm=LAY.smc&&M.an&&M.an.smc;
-  const zoneDraw=(z,col,label)=>{if(!z||z.hi<lo||z.lo>hi)return;const y1=Y(Math.min(hi,z.hi)),y2=Y(Math.max(lo,z.lo));x.fillStyle=col;x.fillRect(0,y1,pw,Math.max(2,y2-y1));x.fillStyle=INK;x.textAlign='left';x.fillText(label,4,y1+8);};
-  if(sm){zoneDraw(sm.ob.bull,'rgba(14,203,129,.14)','OB↑');zoneDraw(sm.ob.bear,'rgba(246,70,93,.14)','OB↓');zoneDraw(sm.fvg.bull,'rgba(36,157,197,.13)','FVG');zoneDraw(sm.fvg.bear,'rgba(36,157,197,.13)','FVG');}
-  srL.filter(l=>l.show).forEach(l=>{const y=Y(l.p);if(l.mt&&l.z){const bh=Math.max(3,Math.abs(Y(l.p*(1+l.z))-Y(l.p*(1-l.z))));x.globalAlpha=.13;x.fillStyle=l.c;x.fillRect(0,y-bh/2,pw,bh);x.globalAlpha=1;}x.strokeStyle=l.c;x.globalAlpha=.9;x.lineWidth=Math.min(2.5,1+l.n*.3);x.setLineDash([6,5]);x.beginPath();x.moveTo(0,y);x.lineTo(pw,y);x.stroke();x.setLineDash([]);x.globalAlpha=1;x.lineWidth=1;});
-  const vmax=Math.max(...D.map(k=>k.v))||1,bw=Math.max(3,Math.min(20,step*.76));
-  D.forEach((k,i)=>{const cx=i*step+step/2,up=k.c>=k.o,col=up?UP:DN;
-    if(LAY.vol){const vh=k.v/vmax*volH;x.globalAlpha=.38;x.fillStyle=col;x.fillRect(cx-bw/2,H-padB-vh,bw,vh);x.globalAlpha=1;}
-    x.strokeStyle=col;x.lineWidth=Math.max(1,Math.min(2,step*.1));x.beginPath();x.moveTo(cx,Y(k.h));x.lineTo(cx,Y(k.l));x.stroke();
-    const yo=Y(k.o),yc=Y(k.c),by=Math.min(yo,yc),bh=Math.max(1.6,Math.abs(yo-yc)),gr=x.createLinearGradient(0,by,0,by+bh);gr.addColorStop(0,col);gr.addColorStop(1,up?'#0a9f63':'#c7283f');x.fillStyle=gr;if(bw>5&&x.roundRect){x.beginPath();x.roundRect(cx-bw/2,by,bw,bh,Math.min(2.5,bw/3));x.fill()}else x.fillRect(cx-bw/2,by,bw,bh);});
-  x.lineWidth=1;
-  if(LAY.ema){const ln=(arr,col)=>{if(!arr)return;x.strokeStyle=col;x.lineWidth=1.6;x.beginPath();let st=false;D.forEach((k,i)=>{const v=arr[off0+i];if(v==null)return;const cx=i*step+step/2;if(!st){x.moveTo(cx,Y(v));st=true;}else x.lineTo(cx,Y(v));});x.stroke();x.lineWidth=1;};ln(M.e20,'#249dc5');ln(M.e50,'#e0b000');}
-  if(sm){const st=sm.struct;[...st.eqH,...st.eqL].forEach(p=>{if(p<lo||p>hi)return;const y=Y(p);x.setLineDash([2,4]);x.strokeStyle=dk?'rgba(255,255,255,.35)':'rgba(0,0,0,.35)';x.beginPath();x.moveTo(0,y);x.lineTo(pw,y);x.stroke();x.setLineDash([]);});}
-  lines.forEach(l=>{const y=Y(l.p);x.strokeStyle=l.c;x.lineWidth=1.5;x.beginPath();x.moveTo(0,y);x.lineTo(pw,y);x.stroke();x.lineWidth=1;});
-  const yl=Y(lp);x.setLineDash([4,3]);x.strokeStyle=lastUp?UP:DN;x.globalAlpha=.85;x.lineWidth=1.2;x.beginPath();x.moveTo(0,yl);x.lineTo(pw,yl);x.stroke();x.setLineDash([]);x.globalAlpha=1;x.lineWidth=1;
-  tags.forEach(t=>{x.fillStyle=t.col;if(x.roundRect){x.beginPath();x.roundRect(pw+1,t.ty-8,padR-2,16,5);x.fill()}else x.fillRect(pw+1,t.ty-8,padR-2,16);x.fillStyle='#000';x.textAlign='left';x.font=(t.last?'700 ':'')+'10.5px '+FONT;x.fillText(t.txt,pw+4,t.ty);});
+  const zone=(z,col,label)=>{if(!z||z.hi<lo||z.lo>hi)return;const y1=Y(Math.min(hi,z.hi)),y2=Y(Math.max(lo,z.lo));x.fillStyle=col;x.fillRect(0,y1,pw,Math.max(2,y2-y1));txt(label,4,y1+7,MUTE,'left','9px ');};
+  if(sm){zone(sm.ob.bull,'rgba(31,183,116,.09)','OB↑');zone(sm.ob.bear,'rgba(246,70,93,.09)','OB↓');zone(sm.fvg.bull,'rgba(61,123,255,.08)','FVG');zone(sm.fvg.bear,'rgba(61,123,255,.08)','FVG');}
+  srL.forEach(l=>hl(Y(l.p),l.c,[3,4],.6));
+  if(!window.__rcSkip)D.forEach((k,i)=>{const cx=CX(i),col=k.c>=k.o?UP:DN;x.fillStyle=col;x.fillRect(cx-.5,Y(k.h),1,Math.max(1,Y(k.l)-Y(k.h)));const yo=Y(k.o),yc=Y(k.c);x.fillRect(cx-bw/2,Math.min(yo,yc),bw,Math.max(1,Math.abs(yo-yc)));});
+  mas.forEach(m=>curve(m.v,Y,m.c));
+  lines.forEach(l=>{hl(Y(l.p),l.c,[],.9,1.2);txt(l.t,pw-4,Y(l.p)-7,l.c,'right');});
+  /* بیشترین و کمترین بازهٔ دیده‌شده */
+  if(!window.__rcSkip){const mark=(v,key)=>{const i=D.findIndex(k=>k[key]===v);if(i<0)return;const X=CX(i),y=Y(v),r=X<pw/2;x.strokeStyle=INK;x.beginPath();x.moveTo(X,y);x.lineTo(X+(r?16:-16),y);x.stroke();txt(fmt(v),X+(r?19:-19),y,INK,r?'left':'right','10px ');};mark(vHi,'h');mark(vLo,'l');}
+  x.restore();
+  srL.forEach(l=>{const y=Y(l.p);if(Math.abs(y-yl)<12)return;txt(l.t,4,y-6,l.c,'left','700 9.5px ');});
+  const li2=M.hov!=null&&M.hov>=0&&M.hov<D.length?off0+M.hov:Math.min(li,end-1);
+  if(mas.length)legend(mas.map(m=>[`MA(${m.n}):${m.v[li2]!=null?fmt(m.v[li2]):'—'}`,m.c]),11);
+  /* پنل‌های پایین */
+  subs.forEach((kind,n)=>{
+    const top=priceBot+n*subH,bot=top+subH-2,t0=top+17;hl(top,'#2a2e35');
+    x.save();x.beginPath();x.rect(0,top+1,pw,subH-1);x.clip();
+    if(kind==='vol'){const m5=sma(V,5),m10=sma(V,10),mx=Math.max(...D.map(k=>k.v))||1,f=v=>bot-v/mx*(bot-t0);
+      D.forEach((k,i)=>{x.fillStyle=k.c>=k.o?UP:DN;x.fillRect(CX(i)-bw/2,f(k.v),bw,bot-f(k.v));});curve(m5,f,'#d9c07a',1);curve(m10,f,'#5fb3a8',1);x.restore();
+      legend([[`VOL:${compact(V[li2])}`,'#8b6cf0'],[`MA5:${compact(m5[li2]||0)}`,'#d9c07a'],[`MA10:${compact(m10[li2]||0)}`,'#5fb3a8']],top+9);txt(compact(mx),W-4,t0,MUTE,'right','10px ');}
+    else if(kind==='macd'){const a=em(C,12),b=em(C,26),dif=a.map((v,i)=>v-b[i]),dea=em(dif,9),hist=dif.map((v,i)=>v-dea[i]);
+      let mx=0;for(let i=off0;i<off0+D.length;i++)mx=Math.max(mx,Math.abs(dif[i]),Math.abs(dea[i]),Math.abs(hist[i]));mx=mx||1;const mid=(t0+bot)/2,f=v=>mid-v/mx*(bot-t0)/2;
+      D.forEach((k,i)=>{const v=hist[off0+i];x.fillStyle=v>=0?UP:DN;x.fillRect(CX(i)-bw/2,Math.min(mid,f(v)),bw,Math.max(1,Math.abs(f(v)-mid)));});curve(dif,f,'#d9c07a',1);curve(dea,f,'#5fb3a8',1);x.restore();
+      legend([['MACD(12,26,9)',MUTE],[`MACD:${compact(hist[li2])}`,'#8b6cf0'],[`DIF:${compact(dif[li2])}`,'#d9c07a'],[`DEA:${compact(dea[li2])}`,'#5fb3a8']],top+9);txt(compact(mx),W-4,t0,MUTE,'right','10px ');}
+    else{const r=rsiF(C,14),f=v=>bot-v/100*(bot-t0);hl(f(70),'#3a3f48',[3,3]);hl(f(30),'#3a3f48',[3,3]);curve(r,f,'#f0a23a',1.3);x.restore();
+      legend([[`RSI(14):${r[li2]!=null?r[li2].toFixed(1):'—'}`,'#f0a23a']],top+9);txt('70',W-4,f(70),MUTE,'right','10px ');txt('30',W-4,f(30),MUTE,'right','10px ');}
+  });
+  x.strokeStyle='#2a2e35';x.beginPath();x.moveTo(pw+.5,padT);x.lineTo(pw+.5,room);x.moveTo(0,room+.5);x.lineTo(W,room+.5);x.stroke();
+  /* قیمت لحظه‌ای و زمان تا بسته‌شدن کندل */
+  if(yl>=0&&yl<=priceBot){hl(yl,lastCol,[2,3],.9);
+    const left=Math.max(0,Math.floor((K[li].t+TFMS[M.tf]-Date.now())/1000)),z=v=>String(v).padStart(2,'0'),cd=(left>=3600?z(Math.floor(left/3600))+':':'')+z(Math.floor(left/60)%60)+':'+z(left%60);
+    const by=Math.max(1,Math.min(priceBot-32,yl-9));x.fillStyle=lastCol;x.beginPath();if(x.roundRect)x.roundRect(pw+2,by,padR-3,31,4);else x.rect(pw+2,by,padR-3,31);x.fill();
+    txt(fmt(lp),pw+padR/2,by+10,'#fff','center','700 10.5px ');txt(cd,pw+padR/2,by+22,'#fff','center','9.5px ');}
+  /* محور زمان */
+  const z2=v=>String(v).padStart(2,'0'),when=t=>{const d=new Date(t),md=z2(d.getMonth()+1)+'/'+z2(d.getDate());return M.tf==='1d'?md:md+' '+z2(d.getHours())+':'+z2(d.getMinutes());};
+  [.12,.5,.86].forEach(q=>{const i=Math.floor((N-1)*q),k=D[i];if(k)txt(when(k.t),CX(i),H-9,MUTE,'center','10px ');});
   const info=$('#chInfo');
-  if(M.hov!=null&&M.hov>=0&&M.hov<D.length){const k=D[M.hov],cx=M.hov*step+step/2;x.strokeStyle=INK;x.globalAlpha=.35;x.setLineDash([3,3]);x.beginPath();x.moveTo(cx,padT);x.lineTo(cx,H-padB);x.moveTo(0,Y(k.c));x.lineTo(pw,Y(k.c));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+  if(M.hov!=null&&M.hov>=0&&M.hov<D.length){const k=D[M.hov],cx=CX(M.hov);x.strokeStyle='#8a93a3';x.setLineDash([3,3]);x.beginPath();x.moveTo(cx,padT);x.lineTo(cx,room);x.moveTo(0,Y(k.c));x.lineTo(pw,Y(k.c));x.stroke();x.setLineDash([]);
     if(info)info.textContent=`O ${fmt(k.o)}  H ${fmt(k.h)}  L ${fmt(k.l)}  C ${fmt(k.c)}  ${pct(k.c,k.o)}`;}
   else if(info)info.textContent=`${M.sym}/USDT · ${M.tf} · ${fmt(lp)} · ${pct(lp,K[li].o)}`;
-  x.font='10.5px '+FONT;x.fillStyle=INK;x.textAlign='center';[0,Math.floor(D.length/2),D.length-1].forEach(i=>{const k=D[i];if(!k)return;const d=new Date(k.t);x.fillText(d.toLocaleString('fa-IR',M.tf==='1d'?{month:'numeric',day:'numeric'}:{day:'numeric',hour:'2-digit',minute:'2-digit'}),Math.min(pw-34,Math.max(34,i*step+step/2)),H-9);});
   const st=$('#srStamp');if(st&&M.chk)st.textContent='S/R '+new Date(M.chk).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+  try{if(window.__rcDraw)window.__rcDraw(x,{W,H:priceBot,pw,ph,padT,lo,hi,step,off0,D,M,dk,INK,FONT,Y,UP,DN,ms:TFMS[M.tf]});}catch(e){}
 }
 
 /* ---------- ترس و طمع ---------- */
@@ -6475,10 +6511,14 @@ host.innerHTML='<div class="r"><span class="sp"></span><b id="rcAnT">در حال
 var tk=$('#tickers');if(tk&&tk.parentNode)tk.parentNode.insertBefore(host,tk.nextSibling);
 var t0=0,last='';
 var STEPS=['دریافت قیمت و کندل‌ها از صرافی‌ها','محاسبهٔ ۲۸ اندیکاتور روی هر ارز','بررسی ساختار بازار و نقدینگی','ترکیب تایم‌فریم‌ها و امتیازدهی','بک‌تست دوره‌های قبل و فیلتر کیفیت'];
+function miniBar(){var m=document.getElementById('rcAnMini');if(!m){m=document.createElement('div');m.id='rcAnMini';m.style.cssText='position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:rgba(36,157,197,.18);z-index:60;pointer-events:none;display:none;direction:rtl';m.innerHTML='<i style="display:block;height:100%;width:0;background:#249dc5;transition:width .4s"></i>';document.body.appendChild(m)}return m}
 function tick(){
- var busy=!!window.__rb;
- if(!busy){if(!host.hidden){host.hidden=true;t0=0}return}
- if(host.hidden){host.hidden=false;t0=Date.now()}
+ var busy=!!window.__rb,calm=typeof TAB!=='undefined'&&(TAB==='chart'||TAB==='ind'||TAB==='demo'),mini=miniBar();
+ if(!busy){if(!host.hidden){host.hidden=true}t0=0;mini.style.display='none';return}
+ if(!t0)t0=Date.now();
+ if(calm){host.hidden=true;var pf=window.__rp||{},ff=Math.max(0,Math.min(1,+pf.f||0));mini.style.display='block';mini.firstChild.style.width=(ff>0?Math.round(ff*100):35)+'%';return}
+ mini.style.display='none';
+ if(host.hidden){host.hidden=false}
  var p=window.__rp||{},f=Math.max(0,Math.min(1,+p.f||0)),sec=Math.round((Date.now()-t0)/1000),bar=$('#rcAnB');
  var title=(p.t&&p.t!=='شروع تحلیل…')?p.t:'در حال تحلیل بازار…',step=STEPS[Math.floor(sec/6)%STEPS.length];
  var key=title+'|'+Math.round(f*100)+'|'+sec+'|'+step;if(key===last)return;last=key;
@@ -7933,5 +7973,627 @@ document.head.appendChild(st)}catch(e){}})();
  };
 })();
 </script>
+
+<script id="rcDraw">
+/* ===== ابزار ترسیم روی نمودار: خط روند، خط افقی، مستطیل، فیبوناچی ===== */
+(function(){
+ var KEY='rc.draw.v1',CTX=null,mode=null,cur=null,all={};
+ try{all=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){all={}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}}
+ function list(sym){return all[sym]||(all[sym]=[])}
+ function redraw(){if(typeof drawChart==='function')drawChart()}
+ var FIB=[0,.236,.382,.5,.618,.786,1],COL={tl:'#e0b000',hl:'#249dc5',rc:'#9b6bff',fib:'#ff9f43',av:'#ff4fa3'};
+ function X(t){return((t-CTX.D0)/CTX.ms-CTX.off0)*CTX.step+CTX.step/2}
+ function Yp(p){return CTX.padT+(CTX.hi-p)/(CTX.hi-CTX.lo)*CTX.ph}
+ function T(px){return CTX.D0+(px/CTX.step-.5+CTX.off0)*CTX.ms}
+ function P(py){return CTX.hi-(py-CTX.padT)/CTX.ph*(CTX.hi-CTX.lo)}
+ function fm(p){return typeof fmt==='function'?fmt(p):String(+p.toFixed(4))}
+ function paint(x,d){
+  var c=COL[d.k],a=d.a,b=d.b;x.save();x.beginPath();x.rect(0,0,CTX.pw,CTX.H);x.clip();
+  x.strokeStyle=c;x.fillStyle=c;x.lineWidth=1.8;x.font='10.5px '+CTX.FONT;x.textBaseline='middle';
+  if(d.k==='hl'){var y=Yp(a.p);x.setLineDash([6,4]);x.beginPath();x.moveTo(0,y);x.lineTo(CTX.pw,y);x.stroke();x.setLineDash([]);x.textAlign='left';x.fillText(fm(a.p),4,y-8)}
+  else if(d.k==='tl'){var x1=X(a.t),y1=Yp(a.p),x2=X(b.t),y2=Yp(b.p);
+   if(x2!==x1){var m=(y2-y1)/(x2-x1);x.beginPath();x.moveTo(x1,y1);x.lineTo(CTX.pw,y1+m*(CTX.pw-x1));x.stroke()}
+   [[x1,y1],[x2,y2]].forEach(function(q){x.beginPath();x.arc(q[0],q[1],3.5,0,6.3);x.fill()})}
+  else if(d.k==='av'){var i0=Math.max(0,Math.round((a.t-CTX.D0)/CTX.ms)),KK=CTX.K,pv=0,vv=0,st=false,i;x.beginPath();
+   for(i=i0;i<KK.length;i++){var tp=(KK[i].h+KK[i].l+KK[i].c)/3;pv+=tp*KK[i].v;vv+=KK[i].v;var vx=(i-CTX.off0)*CTX.step+CTX.step/2;if(vx<-CTX.step)continue;var vy=Yp(vv?pv/vv:tp);if(!st){x.moveTo(vx,vy);st=true}else x.lineTo(vx,vy);if(vx>CTX.pw+CTX.step)break}
+   x.stroke();var ax=X(a.t);x.beginPath();x.arc(ax,Yp(a.p),3.5,0,6.3);x.fill();x.textAlign='left';x.fillText('AVWAP',Math.max(4,ax+6),Yp(a.p)-9)}
+  else if(d.k==='rc'){var l=Math.min(X(a.t),X(b.t)),r=Math.max(X(a.t),X(b.t)),t=Math.min(Yp(a.p),Yp(b.p)),h=Math.abs(Yp(a.p)-Yp(b.p));
+   x.globalAlpha=.16;x.fillRect(l,t,r-l,h);x.globalAlpha=1;x.strokeRect(l,t,r-l,h)}
+  else if(d.k==='fib'){var xs=Math.min(X(a.t),X(b.t));x.textAlign='left';
+   FIB.forEach(function(f){var p=b.p+(a.p-b.p)*f,y=Yp(p);x.globalAlpha=f===0||f===1?.9:.6;x.beginPath();x.moveTo(xs,y);x.lineTo(CTX.pw,y);x.stroke();x.globalAlpha=1;x.fillText((f*100).toFixed(1)+'%  '+fm(p),xs+4,y-7)});
+   x.globalAlpha=.4;x.beginPath();x.moveTo(X(a.t),Yp(a.p));x.lineTo(X(b.t),Yp(b.p));x.setLineDash([3,3]);x.stroke();x.setLineDash([])}
+  x.restore();
+ }
+ window.__rcDrawAPI={all:function(){return all},save:save,redraw:redraw};
+ window.__rcDraw=function(x,c){
+  var K=c.M.K;if(!K||!K.length)return;
+  CTX={K:K,D0:K[0].t,ms:c.ms,off0:c.off0,step:c.step,padT:c.padT,ph:c.ph,hi:c.hi,lo:c.lo,pw:c.pw,H:c.H,FONT:c.FONT,sym:c.M.sym};
+  list(c.M.sym).forEach(function(d){paint(x,d)});if(cur)paint(x,cur);
+ };
+ /* رابط کاربری */
+ var TOOLS=[['tl','╱','خط روند'],['hl','—','خط افقی'],['rc','▭','مستطیل'],['fib','Ⓕ','فیبوناچی'],['av','⚓','VWAP لنگرشده (یک ضربه)']];
+ function build(){
+  var box=document.getElementById('chBox');if(!box||document.getElementById('rcDrawBar'))return;
+  function tools(){var box=document.getElementById('chBox'),t=document.getElementById('rcTools');if(!t&&box&&box.parentNode){t=document.createElement('div');t.id='rcTools';t.style.cssText='display:flex;gap:6px;align-items:center;direction:rtl;overflow-x:auto;padding:4px 2px;flex:none;scrollbar-width:none';box.parentNode.insertBefore(t,box)}return t}
+  var TL=tools();if(!TL)return;
+  var bar=document.createElement('div');bar.id='rcDrawBar';
+  bar.style.cssText='display:flex;gap:6px;align-items:center;direction:rtl;flex:none';
+  var row=document.createElement('div');row.style.cssText='display:none;gap:6px;align-items:center;flex:none';
+  function mk(txt,title,fn){var b=document.createElement('button');b.className='btn xs';b.textContent=txt;b.title=title;b.setAttribute('aria-label',title);b.onclick=fn;return b}
+  var tg=mk('✏️','ابزار ترسیم',function(){var on=row.style.display==='none';row.style.display=on?'flex':'none';if(!on){mode=null;sync()}});
+  var btns={};
+  TOOLS.forEach(function(t){btns[t[0]]=mk(t[1],t[2],function(){mode=mode===t[0]?null:t[0];sync()})});
+  function sync(){Object.keys(btns).forEach(function(k){btns[k].style.outline=mode===k?'3px solid #e8384f':'none'});box.style.cursor=mode?'crosshair':''}
+  Object.keys(btns).forEach(function(k){row.appendChild(btns[k])});
+  row.appendChild(mk('🔔','هشدار روی آخرین خط افقی',function(){var sy=CTX&&CTX.sym;if(!sy)return;var h=list(sy).filter(function(d){return d.k==='hl'}).pop();
+   if(!h){if(typeof toast==='function')toast('اول یک خط افقی بکش.');return}
+   if(window.__rcAddAlert)window.__rcAddAlert(sy,h.a.p).then(function(r){if(typeof toast==='function')toast(r===true?'هشدار ساخته شد ✓':r==='dup'?'این هشدار از قبل هست.':'قیمت لحظه‌ای پیدا نشد.')})}));
+  row.appendChild(mk('↶','حذف آخرین',function(){var s=CTX&&CTX.sym;if(s){list(s).pop();save();redraw()}}));
+  row.appendChild(mk('🗑','پاک‌کردن همه',function(){var s=CTX&&CTX.sym;if(s&&list(s).length&&confirm('همه ترسیم‌های '+s+' پاک شود؟')){all[s]=[];save();redraw()}}));
+  bar.appendChild(tg);bar.appendChild(row);TL.appendChild(bar);
+  /* گرفتن اشاره‌ها فقط وقتی ابزار فعال است؛ در غیر این‌صورت جابه‌جایی/زوم عادی */
+  function pt(e){var r=box.querySelector('canvas').getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  function mkpt(q){return{t:T(q.x),p:P(q.y)}}
+  box.addEventListener('pointerdown',function(e){
+   if(!mode||!CTX||e.target.tagName!=='CANVAS')return;
+   e.stopPropagation();e.preventDefault();var q=pt(e);if(q.x>CTX.pw)return;
+   var a=mkpt(q);cur={k:mode,a:a,b:a};
+   if(mode==='hl'||mode==='av'){list(CTX.sym).push(cur);cur=null;save();mode=null;sync()}
+   redraw();
+  },true);
+  box.addEventListener('pointermove',function(e){
+   if(!cur||!CTX)return;e.stopPropagation();e.preventDefault();var q=pt(e);q.x=Math.min(q.x,CTX.pw);cur.b=mkpt(q);redraw();
+  },true);
+  function end(e){
+   if(!cur||!CTX)return;e.stopPropagation();
+   var moved=Math.abs(X(cur.a.t)-X(cur.b.t))+Math.abs(Yp(cur.a.p)-Yp(cur.b.p));
+   if(moved>6){list(CTX.sym).push(cur);save()}
+   cur=null;mode=null;sync();redraw();
+  }
+  box.addEventListener('pointerup',end,true);box.addEventListener('pointercancel',end,true);
+ }
+ var iv=setInterval(function(){if(document.getElementById('chBox')){build();if(document.getElementById('rcDrawBar'))clearInterval(iv)}},600);
+})();
+</script>
+
+<script id="rcPro">
+/* ===== انواع نمودار، اشتراک‌گذاری، مقایسه، بک‌تست، اسکنر ===== */
+(function(){
+ var $=function(i){return document.getElementById(i)},dk=function(){return document.documentElement.dataset.theme==='dark'};
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function pd(s){return String(s).replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})}
+ function fp(p){return typeof fmt==='function'?fmt(p):String(+(+p).toFixed(4))}
+ function f2(v,d){return isFinite(v)?pd((+v).toFixed(d==null?2:d)):'—'}
+ /* ---------- محاسبات ---------- */
+ function EMA(a,n){var k=2/(n+1),o=[],e=a[0],i;for(i=0;i<a.length;i++){e=i?a[i]*k+e*(1-k):a[0];o.push(e)}return o}
+ function RSI(c,n){n=n||14;var o=new Array(c.length).fill(null),g=0,l=0,i,d;if(c.length<=n)return o;
+  for(i=1;i<=n;i++){d=c[i]-c[i-1];if(d>0)g+=d;else l-=d}g/=n;l/=n;o[n]=l===0?100:100-100/(1+g/l);
+  for(i=n+1;i<c.length;i++){d=c[i]-c[i-1];g=(g*(n-1)+(d>0?d:0))/n;l=(l*(n-1)+(d<0?-d:0))/n;o[i]=l===0?100:100-100/(1+g/l)}return o}
+ function backtest(K,o){
+  var n=K.length,c=K.map(function(k){return k.c}),fee=(o.fee==null?.1:o.fee)/100,sl=o.sl?o.sl/100:0,tp=o.tp?o.tp/100:0,both=!!o.both;
+  var f=EMA(c,o.fast||20),s=EMA(c,o.slow||50),r=RSI(c,14),tg=new Array(n).fill(0),st=0,w=Math.max(o.slow||50,(o.n||20)+2,30),i,j;
+  if(n<w+10)return null;
+  for(i=w;i<n;i++){
+   if(o.strat==='ema'){st=f[i]>s[i]?1:(both?-1:0)}
+   else if(o.strat==='rsi'){var v=r[i];if(st===0){if(v<(o.lo||30))st=1;else if(both&&v>(o.hi||70))st=-1}else if(st===1&&v>50)st=0;else if(st===-1&&v<50)st=0}
+   else{var N=o.n||20,M=Math.max(2,N>>1),hh=-Infinity,ll=Infinity,l2=Infinity,h2=-Infinity;
+    for(j=i-N;j<i;j++){hh=Math.max(hh,K[j].h);ll=Math.min(ll,K[j].l)}
+    for(j=i-M;j<i;j++){l2=Math.min(l2,K[j].l);h2=Math.max(h2,K[j].h)}
+    if(c[i]>hh)st=1;else if(both&&c[i]<ll)st=-1;else if(st===1&&c[i]<l2)st=0;else if(st===-1&&c[i]>h2)st=0}
+   tg[i]=st}
+  var pos=0,ep=0,eq=1,tr=[],cv=[],peak=1,mdd=0,lock=0,gp=0,gl=0;
+  function close(px){var ret=pos*(px/ep-1)-2*fee;eq*=1+ret;tr.push(ret);if(ret>0)gp+=ret;else gl-=ret;pos=0}
+  for(j=w+1;j<n;j++){
+   var t=tg[j-1],k=K[j];if(lock&&t!==lock)lock=0;
+   if(pos!==0&&t!==pos)close(k.o);
+   if(pos===0&&t!==0&&t!==lock){pos=t;ep=k.o}
+   if(pos!==0){var d=pos,slp=d>0?ep*(1-sl):ep*(1+sl),tpp=d>0?ep*(1+tp):ep*(1-tp);
+    if(sl&&(d>0?k.l<=slp:k.h>=slp)){close(slp);lock=d}else if(tp&&(d>0?k.h>=tpp:k.l<=tpp)){close(tpp);lock=d}}
+   var m=pos?eq*(1+pos*(k.c/ep-1)):eq;cv.push(m);peak=Math.max(peak,m);mdd=Math.max(mdd,(peak-m)/peak)}
+  if(pos!==0)close(K[n-1].c);
+  var wins=tr.filter(function(x){return x>0}).length;
+  return{trades:tr.length,win:tr.length?wins/tr.length*100:0,ret:(eq-1)*100,mdd:mdd*100,pf:gl>0?gp/gl:(gp>0?99:0),
+   bh:(c[n-1]/c[w]-1)*100,avg:tr.length?tr.reduce(function(a,b){return a+b},0)/tr.length*100:0,curve:cv,base:c.slice(w+1).map(function(x){return x/c[w]})};
+ }
+ function scanOne(K,tf){
+  var n=K.length;if(n<60)return null;var c=K.map(function(k){return k.c}),r=RSI(c,14),e20=EMA(c,20),e50=EMA(c,50),e12=EMA(c,12),e26=EMA(c,26),i=n-1,j;
+  var va=0,hh=0,ll=Infinity,trs=0;for(j=n-21;j<n-1;j++){va+=K[j].v;hh=Math.max(hh,K[j].h);ll=Math.min(ll,K[j].l)}va/=20;
+  for(j=n-14;j<n;j++)trs+=Math.max(K[j].h-K[j].l,Math.abs(K[j].h-K[j-1].c),Math.abs(K[j].l-K[j-1].c));
+  var vr=va?K[i].v/va:1,atrp=trs/14/c[i]*100,bars={'15m':96,'1h':24,'4h':6,'1d':1}[tf]||24,ch=(c[i]/c[Math.max(0,i-bars)]-1)*100,macd=e12[i]-e26[i],rv=r[i];
+  var sc=(e20[i]>e50[i]?20:-20)+(c[i]>e50[i]?15:-15)+(macd>0?15:-15)+(rv>55?15:rv<45?-15:0)+(c[i]>hh?20:c[i]<ll?-20:0);
+  if(vr>1.5)sc+=sc>=0?10:-10;sc=Math.max(-100,Math.min(100,sc));
+  var tags=[];if(rv<30)tags.push('اشباع فروش');if(rv>70)tags.push('اشباع خرید');if(vr>2)tags.push('حجم ×'+f2(vr,1));if(c[i]>hh)tags.push('شکست سقف');if(c[i]<ll)tags.push('شکست کف');
+  return{p:c[i],ch:ch,rsi:rv,vr:vr,atrp:atrp,score:sc,tags:tags,spark:c.slice(-40),brk:c[i]>hh?1:c[i]<ll?-1:0};
+ }
+ window.__rcCalc={EMA:EMA,RSI:RSI,backtest:backtest,scanOne:scanOne};
+ /* ---------- انواع نمودار ---------- */
+ var TYPES=[['candle','🕯 کندل'],['ha','🔶 هیکن‌آشی'],['line','📈 خطی'],['area','🏔 ناحیه‌ای'],['bars','▮ میله‌ای']],TYPE=localStorage_get('rc.ctype')||'candle';
+ function localStorage_get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+ function applyType(){window.__rcSkip=(TYPE==='line'||TYPE==='area'||TYPE==='bars')}applyType();
+ var HAC={key:'',o:null};
+ window.__rcTf=function(K,a,b){
+  if(TYPE!=='ha'||!K.length)return K.slice(a,b);
+  var L=K[K.length-1],key=K.length+'|'+L.t+'|'+L.c+'|'+L.h+'|'+L.l;if(HAC.key===key)return HAC.o.slice(a,b);
+  var o=[],po=0,pc=0,i,k,hc,ho;
+  for(i=0;i<K.length;i++){k=K[i];hc=(k.o+k.h+k.l+k.c)/4;ho=i?(po+pc)/2:(k.o+k.c)/2;o.push({t:k.t,o:ho,c:hc,h:Math.max(k.h,ho,hc),l:Math.min(k.l,ho,hc),v:k.v});po=ho;pc=hc}
+  HAC.key=key;HAC.o=o;return o.slice(a,b)};
+ var prev=window.__rcDraw;
+ window.__rcDraw=function(x,c){
+  if(window.__rcSkip&&c.D&&c.D.length){
+   var D=c.D,st=c.step,Y=c.Y,i,k,cx;x.save();x.beginPath();x.rect(0,0,c.pw,c.H);x.clip();
+   if(TYPE==='bars'){x.lineWidth=Math.max(1,Math.min(2.2,st*.14));D.forEach(function(k,i){cx=i*st+st/2;var col=k.c>=k.o?c.UP:c.DN,t=Math.max(2,Math.min(8,st*.35));x.strokeStyle=col;x.beginPath();x.moveTo(cx,Y(k.h));x.lineTo(cx,Y(k.l));x.moveTo(cx-t,Y(k.o));x.lineTo(cx,Y(k.o));x.moveTo(cx,Y(k.c));x.lineTo(cx+t,Y(k.c));x.stroke()})}
+   else{x.beginPath();D.forEach(function(k,i){var X=i*st+st/2;if(i)x.lineTo(X,Y(k.c));else x.moveTo(X,Y(k.c))});
+    if(TYPE==='area'){var g=x.createLinearGradient(0,c.padT,0,c.padT+c.ph);g.addColorStop(0,'rgba(36,157,197,.35)');g.addColorStop(1,'rgba(36,157,197,0)');
+     x.save();x.lineTo((D.length-1)*st+st/2,c.padT+c.ph);x.lineTo(st/2,c.padT+c.ph);x.closePath();x.fillStyle=g;x.fill();x.restore();
+     x.beginPath();D.forEach(function(k,i){var X=i*st+st/2;if(i)x.lineTo(X,Y(k.c));else x.moveTo(X,Y(k.c))})}
+    x.strokeStyle='#249dc5';x.lineWidth=2.2;x.lineJoin='round';x.stroke()}
+   x.restore()}
+  if(prev)prev(x,c)};
+ /* ---------- اشتراک‌گذاری تحلیل ---------- */
+ function share(btn){
+  if(window.__rcDrawNow)window.__rcDrawNow();
+  var cv=$('chCv');if(!cv||!cv.width)return;var M=typeof CT!=='undefined'?CT:{sym:'',tf:''},dpr=cv.width/Math.max(1,cv.clientWidth),hh=Math.round(54*dpr),ft=Math.round(30*dpr);
+  var o=document.createElement('canvas');o.width=cv.width;o.height=cv.height+hh+ft;var g=o.getContext('2d'),d=dk(),ink=d?'#e8f1f4':'#0b1b2b';
+  g.fillStyle=d?'#0d171c':'#ffffff';g.fillRect(0,0,o.width,o.height);
+  g.fillStyle=ink;g.textBaseline='middle';g.textAlign='right';g.font='800 '+Math.round(20*dpr)+'px Vazirmatn,Tahoma,sans-serif';
+  g.fillText('رادیکا · '+M.sym+'/USDT · '+M.tf,o.width-14*dpr,hh/2);
+  g.textAlign='left';g.font=Math.round(13*dpr)+'px Vazirmatn,Tahoma,sans-serif';g.globalAlpha=.7;g.fillText(new Date().toLocaleString('fa-IR'),14*dpr,hh/2);g.globalAlpha=1;
+  g.drawImage(cv,0,hh);g.textAlign='center';g.font=Math.round(12*dpr)+'px Vazirmatn,Tahoma,sans-serif';g.globalAlpha=.65;g.fillText('⚠️ توصیه مالی نیست · تحلیل با رادیکا',o.width/2,hh+cv.height+ft/2);
+  var old=btn.textContent;btn.textContent='…';
+  o.toBlob(function(b){
+   btn.textContent=old;if(!b)return;var name='radika-'+M.sym+'-'+M.tf+'.png';
+   try{var file=new File([b],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'تحلیل '+M.sym,text:'تحلیل '+M.sym+' در رادیکا'}).catch(function(){});return}}catch(e){}
+   var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},2000);
+  },'image/png');
+ }
+ /* ---------- نمودار خطی ساده ---------- */
+ function lineChart(cv,series,pct){
+  var W=cv.clientWidth||320,H=cv.clientHeight||220,dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
+  var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  var all=[];series.forEach(function(s){all=all.concat(s.data)});var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all);if(hi===lo){hi+=1;lo-=1}
+  var pr=44,pt=8,pb=8,Y=function(v){return pt+(hi-v)/(hi-lo)*(H-pt-pb)},ink=dk()?'#e8f1f4':'#222';
+  x.font='10.5px Vazirmatn,Tahoma,sans-serif';x.textBaseline='middle';x.textAlign='left';
+  for(var i=0;i<=4;i++){var v=lo+(hi-lo)*i/4,y=Y(v);x.strokeStyle=dk()?'rgba(255,255,255,.08)':'rgba(0,0,0,.08)';x.beginPath();x.moveTo(0,y);x.lineTo(W-pr,y);x.stroke();x.fillStyle=ink;x.fillText(pct?pd(v.toFixed(1))+'٪':pd(v.toFixed(2)),W-pr+4,y)}
+  series.forEach(function(s){var n=s.data.length;x.strokeStyle=s.color;x.lineWidth=2;x.lineJoin='round';x.beginPath();s.data.forEach(function(v,i){var X=i/(n-1||1)*(W-pr);if(i)x.lineTo(X,Y(v));else x.moveTo(X,Y(v))});x.stroke()});
+  if(pct&&lo<0&&hi>0){x.strokeStyle=ink;x.globalAlpha=.4;x.setLineDash([4,4]);x.beginPath();x.moveTo(0,Y(0));x.lineTo(W-pr,Y(0));x.stroke();x.setLineDash([]);x.globalAlpha=1}
+ }
+ function spark(a,up){var lo=Math.min.apply(null,a),hi=Math.max.apply(null,a),n=a.length,pts=a.map(function(v,i){return(i/(n-1)*80).toFixed(1)+','+(22-(v-lo)/((hi-lo)||1)*20).toFixed(1)}).join(' ');
+  return'<svg viewBox="0 0 80 24" width="80" height="24" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+(up?'#0ecb81':'#f6465d')+'" stroke-width="1.8" stroke-linejoin="round"/></svg>'}
+ /* ---------- پنل ابزارهای پیشرفته ---------- */
+ var css=document.createElement('style');css.textContent=
+ '#rcProOv{position:fixed;inset:0;z-index:2147482000;display:none;flex-direction:column;background:#f5fafc;color:#0b1b2b;direction:rtl;font-family:Vazirmatn,Tahoma,sans-serif;padding-top:env(safe-area-inset-top,0)}'+
+ 'html[data-theme=dark] #rcProOv{background:#0d171c;color:#e8f1f4}#rcProOv.on{display:flex}'+
+ '#rcProOv .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-weight:800;font-size:17px}'+
+ '#rcProOv .tb{display:flex;gap:6px;padding:0 12px 8px}#rcProOv .tb button{flex:1;padding:10px 4px;border-radius:12px;border:2px solid #000;background:#fff;color:#000;font:inherit;font-weight:700;font-size:13px}'+
+ '#rcProOv .tb button.on{background:#249dc5;color:#fff}html[data-theme=dark] #rcProOv .tb button{background:#1b2a33;color:#e8f1f4;border-color:#3a4b55}html[data-theme=dark] #rcProOv .tb button.on{background:#249dc5;color:#fff}'+
+ '#rcProOv .bd{flex:1;overflow:auto;padding:4px 12px calc(20px + env(safe-area-inset-bottom,0))}'+
+ '#rcProOv .fr{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#rcProOv .fr label{display:flex;flex-direction:column;font-size:11.5px;gap:3px;flex:1 1 90px}'+
+ '#rcProOv input,#rcProOv select{padding:9px 10px;border-radius:10px;border:1.5px solid #8aa;background:#fff;color:#000;font:inherit;font-size:16px;width:100%}'+
+ 'html[data-theme=dark] #rcProOv input,html[data-theme=dark] #rcProOv select{background:#1b2a33;color:#e8f1f4;border-color:#3a4b55}'+
+ '#rcProOv .go{flex:1 1 100%;padding:12px;border:0;border-radius:12px;background:#0c606d;color:#fff;font:inherit;font-weight:800;font-size:15px}#rcProOv .go:disabled{opacity:.6}'+
+ '#rcProOv canvas{width:100%;height:220px;display:block;border-radius:12px;background:rgba(36,157,197,.06)}'+
+ '#rcProOv .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}#rcProOv .st div{background:rgba(36,157,197,.10);border-radius:12px;padding:8px;text-align:center;font-size:11.5px}#rcProOv .st b{display:block;font-size:16px;margin-top:2px}'+
+ '#rcProOv .rr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(36,157,197,.08);border-radius:14px;padding:10px;margin-bottom:8px;cursor:pointer}'+
+ '#rcProOv .rr>b{width:52px}#rcProOv .bar{flex:1 1 100%;height:7px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden}#rcProOv .bar i{display:block;height:100%}'+
+ '#rcProOv .tg{font-size:10.5px;padding:2px 7px;border-radius:8px;background:rgba(235,235,0,.35)}#rcProOv .nt{font-size:11.5px;opacity:.75;margin:6px 0;line-height:1.8}'+
+ '#rcProBar{display:flex;gap:6px;flex:none;direction:rtl}';
+ document.head.appendChild(css);
+ var OV=null;
+ function opts(sel){return TYPES&&['15m','1h','4h','1d'].map(function(t){return'<option value="'+t+'"'+(t===sel?' selected':'')+'>'+t+'</option>'}).join('')}
+ function build(){
+  if(OV)return;OV=document.createElement('div');OV.id='rcProOv';
+  OV.innerHTML='<div class="hd"><span>🧰 ابزارهای پیشرفته</span><button class="btn xs" id="rpX" aria-label="بستن">✕</button></div>'+
+  '<div class="tb"><button data-v="cmp" class="on">⚖️ مقایسه</button><button data-v="bt">🧪 بک‌تست</button><button data-v="sc">📡 اسکنر</button></div><div class="bd">'+
+  '<datalist id="rpSyms">'+((typeof UNIVERSE!=='undefined'?UNIVERSE:['BTC','ETH']).map(function(s){return'<option value="'+esc(s)+'">'}).join(''))+'</datalist>'+
+  '<div data-p="cmp"><div class="fr"><label>دارایی اول<input id="cA" list="rpSyms" value="BTC" autocapitalize="characters"></label><label>دارایی دوم<input id="cB" list="rpSyms" value="ETH" autocapitalize="characters"></label><label>تایم‌فریم<select id="cT">'+opts('1h')+'</select></label><button class="go" id="cGo">مقایسه کن</button></div><canvas id="cCv"></canvas><div class="st" id="cSt"></div></div>'+
+  '<div data-p="bt" hidden><div class="fr"><label>نماد<input id="bS" list="rpSyms" value="BTC" autocapitalize="characters"></label><label>تایم‌فریم<select id="bT">'+opts('1h')+'</select></label><label>استراتژی<select id="bG"><option value="ema">تقاطع EMA</option><option value="rsi">برگشت RSI</option><option value="don">شکست دونچین</option></select></label>'+
+  '<label><span id="bL1">EMA سریع</span><input id="bP1" type="number" value="20"></label><label><span id="bL2">EMA کند</span><input id="bP2" type="number" value="50"></label><label>حد ضرر ٪<input id="bSL" type="number" value="3" step="0.5"></label><label>حد سود ٪<input id="bTP" type="number" value="6" step="0.5"></label><label>کارمزد ٪<input id="bF" type="number" value="0.1" step="0.05"></label><label>شورت هم باشد؟<select id="bB"><option value="0">فقط خرید</option><option value="1">خرید و فروش</option></select></label><button class="go" id="bGo">اجرای بک‌تست</button></div><canvas id="bCv"></canvas><div class="st" id="bSt"></div><div class="nt" id="bNt"></div></div>'+
+  '<div data-p="sc" hidden><div class="fr"><label>تایم‌فریم<select id="sT">'+opts('1h')+'</select></label><label>فیلتر<select id="sF"><option value="all">همه (به ترتیب امتیاز)</option><option value="bull">صعودی قوی</option><option value="bear">نزولی قوی</option><option value="os">اشباع فروش</option><option value="ob">اشباع خرید</option><option value="vol">افزایش حجم</option><option value="brk">شکست سقف/کف</option></select></label><button class="go" id="sGo">اسکن بازار</button></div><div class="nt" id="sNt"></div><div id="sRs"></div></div></div>';
+  document.body.appendChild(OV);
+  $('rpX').onclick=function(){OV.classList.remove('on')};
+  OV.querySelectorAll('.tb button').forEach(function(b){b.onclick=function(){OV.querySelectorAll('.tb button').forEach(function(x){x.classList.toggle('on',x===b)});OV.querySelectorAll('[data-p]').forEach(function(p){p.hidden=p.dataset.p!==b.dataset.v})}});
+  $('bG').onchange=function(){var v=this.value,L={ema:['EMA سریع','EMA کند',20,50],rsi:['RSI ورود خرید','RSI ورود فروش',30,70],don:['طول کانال','—',20,0]}[v];$('bL1').textContent=L[0];$('bL2').textContent=L[1];$('bP1').value=L[2];$('bP2').value=L[3]};
+  $('cGo').onclick=runCmp;$('bGo').onclick=runBt;$('sGo').onclick=runScan;
+ }
+ function sym(id){return String($(id).value||'').trim().toUpperCase().replace(/USDT$/,'').replace(/[^A-Z0-9]/g,'')}
+ async function runCmp(){
+  var a=sym('cA'),b=sym('cB'),tf=$('cT').value,btn=$('cGo'),st=$('cSt');if(!a||!b||a===b){st.textContent='دو نماد متفاوت وارد کن.';return}
+  btn.disabled=true;btn.textContent='در حال دریافت…';
+  try{var r=await Promise.all([klines(a,tf,300),klines(b,tf,300)]),n=Math.min(r[0].length,r[1].length),A=r[0].slice(-n).map(function(k){return k.c}),B=r[1].slice(-n).map(function(k){return k.c});
+   var pa=A.map(function(v){return(v/A[0]-1)*100}),pb=B.map(function(v){return(v/B[0]-1)*100}),ra=[],rb=[],i;
+   for(i=1;i<n;i++){ra.push(A[i]/A[i-1]-1);rb.push(B[i]/B[i-1]-1)}
+   var ma=ra.reduce(function(s,v){return s+v},0)/ra.length,mb=rb.reduce(function(s,v){return s+v},0)/rb.length,sxy=0,sx=0,sy=0;
+   for(i=0;i<ra.length;i++){sxy+=(ra[i]-ma)*(rb[i]-mb);sx+=Math.pow(ra[i]-ma,2);sy+=Math.pow(rb[i]-mb,2)}
+   var cor=sx&&sy?sxy/Math.sqrt(sx*sy):0;
+   lineChart($('cCv'),[{data:pa,color:'#e0b000'},{data:pb,color:'#249dc5'}],true);
+   st.innerHTML='<div><span style="color:#e0b000">● '+esc(a)+'</span><b>'+f2(pa[n-1],1)+'٪</b></div><div><span style="color:#249dc5">● '+esc(b)+'</span><b>'+f2(pb[n-1],1)+'٪</b></div><div>همبستگی<b>'+f2(cor,2)+'</b></div>'}
+  catch(e){st.textContent='دریافت داده انجام نشد. نماد یا اینترنت را بررسی کن.'}
+  btn.disabled=false;btn.textContent='مقایسه کن';
+ }
+ async function runBt(){
+  var s=sym('bS'),tf=$('bT').value,btn=$('bGo'),st=$('bSt'),nt=$('bNt');if(!s)return;btn.disabled=true;btn.textContent='در حال اجرا…';
+  try{var K=await klines(s,tf,typeof LIM!=='undefined'?LIM[tf]:500);K=K.slice(0,-1);var g=$('bG').value,p1=+$('bP1').value,p2=+$('bP2').value;
+   var o={strat:g,sl:+$('bSL').value,tp:+$('bTP').value,fee:+$('bF').value,both:$('bB').value==='1'};
+   if(g==='ema'){o.fast=Math.max(2,p1);o.slow=Math.max(o.fast+1,p2)}else if(g==='rsi'){o.lo=p1;o.hi=p2}else o.n=Math.max(5,p1);
+   var r=backtest(K,o);if(!r){st.textContent='کندل کافی برای این تنظیمات نیست.';nt.textContent=''}
+   else{lineChart($('bCv'),[{data:r.base.map(function(v){return(v-1)*100}),color:'#8895a0'},{data:r.curve.map(function(v){return(v-1)*100}),color:'#0ecb81'}],true);
+    var cl=function(v){return v>=0?'#0ecb81':'#f6465d'};
+    st.innerHTML='<div>بازده استراتژی<b style="color:'+cl(r.ret)+'">'+f2(r.ret,1)+'٪</b></div><div>نگه‌داری (Buy&amp;Hold)<b style="color:'+cl(r.bh)+'">'+f2(r.bh,1)+'٪</b></div><div>حداکثر افت<b>'+f2(r.mdd,1)+'٪</b></div><div>تعداد معامله<b>'+pd(r.trades)+'</b></div><div>درصد برد<b>'+f2(r.win,0)+'٪</b></div><div>Profit Factor<b>'+f2(r.pf,2)+'</b></div>';
+    nt.textContent='خط سبز عملکرد استراتژی و خط خاکستری نگه‌داری ساده است. سیگنال در بسته‌شدن کندل و ورود در باز‌شدن کندل بعد انجام می‌شود. نتایج گذشته تضمین آینده نیست و توصیه مالی نیست.'}}
+  catch(e){st.textContent='دریافت داده انجام نشد.'}
+  btn.disabled=false;btn.textContent='اجرای بک‌تست';
+ }
+ var SCANBUSY=false;
+ async function runScan(){
+  if(SCANBUSY)return;SCANBUSY=true;var tf=$('sT').value,btn=$('sGo'),rs=$('sRs'),nt=$('sNt'),U=(typeof UNIVERSE!=='undefined'?UNIVERSE:[]).slice(0,80),rows=[],n=0;
+  btn.disabled=true;btn.textContent='در حال اسکن…';rs.textContent='';
+  try{await pool(U,6,async function(s){try{var K=await klines(s,tf,220),o=scanOne(K.slice(0,-1),tf);if(o){o.s=s;rows.push(o)}}catch(e){}n++;nt.textContent='اسکن '+pd(n)+' از '+pd(U.length)+'…'})}catch(e){}
+  window.__rcScan=rows;btn.disabled=false;btn.textContent='اسکن بازار';SCANBUSY=false;showScan();
+ }
+ function showScan(){
+  var rows=(window.__rcScan||[]).slice(),f=$('sF').value,rs=$('sRs'),nt=$('sNt');if(!rows.length){nt.textContent='داده‌ای دریافت نشد. اینترنت یا VPN را بررسی کن.';return}
+  var bull=rows.filter(function(r){return r.score>=30}).length,bear=rows.filter(function(r){return r.score<=-30}).length;
+  rows=rows.filter(function(r){return f==='bull'?r.score>=40:f==='bear'?r.score<=-40:f==='os'?r.rsi<30:f==='ob'?r.rsi>70:f==='vol'?r.vr>2:f==='brk'?r.brk!==0:true});
+  rows.sort(function(a,b){return f==='bear'?a.score-b.score:b.score-a.score});
+  nt.textContent='از '+pd((window.__rcScan||[]).length)+' ارز: '+pd(bull)+' صعودی، '+pd(bear)+' نزولی · نمایش '+pd(Math.min(rows.length,40))+' مورد. روی هر ارز بزن تا نمودارش باز شود.';
+  rs.innerHTML=rows.slice(0,40).map(function(r){var up=r.score>=0,col=up?'#0ecb81':'#f6465d';
+   return'<div class="rr" data-s="'+esc(r.s)+'"><b>'+esc(r.s)+'</b>'+spark(r.spark,r.ch>=0)+'<span>'+esc(fp(r.p))+'</span><span style="color:'+(r.ch>=0?'#0ecb81':'#f6465d')+'">'+(r.ch>=0?'+':'')+f2(r.ch,1)+'٪</span><span>RSI '+f2(r.rsi,0)+'</span><span style="margin-inline-start:auto;font-weight:800;color:'+col+'">'+pd(Math.round(r.score))+'</span>'+
+    '<div class="bar"><i style="width:'+Math.abs(r.score)+'%;background:'+col+';margin-inline-start:'+(up?'0':(100-Math.abs(r.score))+'%')+'"></i></div>'+r.tags.map(function(t){return'<span class="tg">'+esc(t)+'</span>'}).join('')+'</div>'}).join('');
+  rs.querySelectorAll('.rr').forEach(function(el){el.onclick=function(){OV.classList.remove('on');if(typeof openAnalysis==='function')openAnalysis(el.dataset.s)}});
+ }
+ /* ---------- نوار دکمه‌ها روی نمودار ---------- */
+ function bar(){
+  var box=$('chBox');if(!box||$('rcProBar'))return;function tools(){var box=$('chBox'),t=$('rcTools');if(!t&&box&&box.parentNode){t=document.createElement('div');t.id='rcTools';t.style.cssText='display:flex;gap:6px;align-items:center;direction:rtl;overflow-x:auto;padding:4px 2px;flex:none;scrollbar-width:none';box.parentNode.insertBefore(t,box)}return t}var TL=tools();if(!TL)return;var b=document.createElement('div');b.id='rcProBar';
+  function mk(t,title,fn){var e=document.createElement('button');e.className='btn xs';e.textContent=t;e.title=title;e.setAttribute('aria-label',title);e.onclick=fn;b.appendChild(e);return e}
+  var ty=mk(TYPES.filter(function(t){return t[0]===TYPE})[0][1],'نوع نمودار',function(){var i=(TYPES.findIndex(function(t){return t[0]===TYPE})+1)%TYPES.length;TYPE=TYPES[i][0];try{localStorage.setItem('rc.ctype',TYPE)}catch(e){}applyType();ty.textContent=TYPES[i][1];if(typeof drawChart==='function')drawChart()});
+  var sh=mk('📤','اشتراک‌گذاری تحلیل',function(){share(sh)});
+  TL.appendChild(b);
+ }
+ var iv=setInterval(function(){if($('chBox')){bar();if($('rcProBar'))clearInterval(iv)}},600);
+})();
+</script>
+
+<script id="rcInd">
+/* ===== اندیکاتورهای روی چارت، سطوح زمانی، هشدار روی خط، روان‌سازی رسم ===== */
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function pd(s){return String(s).replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})}
+ function fp(p){return typeof fmt==='function'?fmt(p):String(+(+p).toFixed(4))}
+ function tst(m){if(typeof toast==='function')toast(m)}
+ /* ---------- روان‌سازی: رسم نمودار حداکثر یک‌بار در هر فریم ---------- */
+ var _dc=window.drawChart,raf=0;
+ if(typeof _dc==='function'){
+  window.__rcDrawNow=function(){if(raf){cancelAnimationFrame(raf);raf=0}_dc()};
+  window.drawChart=function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;try{_dc()}catch(e){console.error(e)}})};
+ }
+ /* ---------- محاسبات ---------- */
+ var CA={};function memo(name,K,tf,fn){var n=K.length,l=K[n-1],key=tf+'|'+n+'|'+l.t+'|'+l.h+'|'+l.l+'|'+l.c,e=CA[name];if(e&&e.key===key)return e.v;var v=fn();CA[name]={key:key,v:v};return v}
+ function bb(K){var n=K.length,m=[],u=[],l=[],i,j,s,q;for(i=0;i<n;i++){if(i<19){m.push(null);u.push(null);l.push(null);continue}s=0;for(j=i-19;j<=i;j++)s+=K[j].c;s/=20;q=0;for(j=i-19;j<=i;j++)q+=(K[j].c-s)*(K[j].c-s);q=Math.sqrt(q/20);m.push(s);u.push(s+2*q);l.push(s-2*q)}return{m:m,u:u,l:l}}
+ function sup(K){var n=K.length,per=10,mul=3,atr=[],fu=[],fl=[],dir=[],st=[],i,tr;
+  for(i=0;i<n;i++){tr=i?Math.max(K[i].h-K[i].l,Math.abs(K[i].h-K[i-1].c),Math.abs(K[i].l-K[i-1].c)):K[i].h-K[i].l;atr.push(i<per?(i?(atr[i-1]*i+tr)/(i+1):tr):(atr[i-1]*(per-1)+tr)/per)}
+  for(i=0;i<n;i++){var h=(K[i].h+K[i].l)/2,bu=h+mul*atr[i],bl=h-mul*atr[i];
+   if(i===0){fu[i]=bu;fl[i]=bl;dir[i]=1}else{fu[i]=(bu<fu[i-1]||K[i-1].c>fu[i-1])?bu:fu[i-1];fl[i]=(bl>fl[i-1]||K[i-1].c<fl[i-1])?bl:fl[i-1];dir[i]=dir[i-1]===1?(K[i].c<fl[i]?-1:1):(K[i].c>fu[i]?1:-1)}
+   st[i]=i<per?null:(dir[i]===1?fl[i]:fu[i])}
+  return{st:st,dir:dir}}
+ function vwap(K,tf){var o=[],pv=0,vv=0,key=null,i,k,kk,tp;for(i=0;i<K.length;i++){k=K[i];kk=tf==='1d'?Math.floor((k.t/864e5+3)/7):Math.floor(k.t/864e5);if(kk!==key){key=kk;pv=0;vv=0}tp=(k.h+k.l+k.c)/3;pv+=tp*k.v;vv+=k.v;o.push(vv?pv/vv:tp)}return o}
+ function hl(K,i,p){var a=-Infinity,b=Infinity,j;for(j=Math.max(0,i-p+1);j<=i;j++){if(K[j].h>a)a=K[j].h;if(K[j].l<b)b=K[j].l}return[a,b]}
+ function ich(K){var n=K.length,t=[],kj=[],sa=[],sb=[],i,a,s;for(i=0;i<n;i++){a=hl(K,i,9);t.push(i>=8?(a[0]+a[1])/2:null);a=hl(K,i,26);kj.push(i>=25?(a[0]+a[1])/2:null)}
+  for(i=0;i<n;i++){s=i-26;sa.push(s>=25&&t[s]!=null&&kj[s]!=null?(t[s]+kj[s])/2:null);if(s>=51){a=hl(K,s,52);sb.push((a[0]+a[1])/2)}else sb.push(null)}
+  return{t:t,k:kj,a:sa,b:sb}}
+ /* ---------- سطوح زمانی ---------- */
+ function calcLv(K){
+  var n=K.length;if(n<40)return null;var wk=function(t){return Math.floor((t/864e5+3)/7)},mo=function(t){var d=new Date(t);return d.getUTCFullYear()*12+d.getUTCMonth()};
+  function grp(f){var g=[],key=null,i,k;for(i=0;i<n;i++){k=K[i];var kk=f(k.t);if(kk!==key){key=kk;g.push({o:k.o,h:k.h,l:k.l})}else{var q=g[g.length-1];if(k.h>q.h)q.h=k.h;if(k.l<q.l)q.l=k.l}}return g}
+  var W=grp(wk),M=grp(mo),pd1=K[n-2],pw=W[W.length-2],pm=M[M.length-2],B='#249dc5',H='#f6465d',G='#0ecb81',o=[];
+  o.push({k:'DO',n:'باز امروز',p:K[n-1].o,c:B},{k:'PDH',n:'سقف دیروز',p:pd1.h,c:H},{k:'PDL',n:'کف دیروز',p:pd1.l,c:G});
+  if(pw)o.push({k:'WO',n:'باز هفته',p:W[W.length-1].o,c:B},{k:'PWH',n:'سقف هفته قبل',p:pw.h,c:H},{k:'PWL',n:'کف هفته قبل',p:pw.l,c:G});
+  if(pm)o.push({k:'MO',n:'باز ماه',p:M[M.length-1].o,c:B},{k:'PMH',n:'سقف ماه قبل',p:pm.h,c:H},{k:'PML',n:'کف ماه قبل',p:pm.l,c:G});
+  return o}
+ var LV={};
+ function lvLoad(sym){var e=LV[sym];if(e&&(e.busy||Date.now()-e.t<18e5))return;LV[sym]={busy:1,t:Date.now(),v:e&&e.v};
+  klines(sym,'1d',200).then(function(K){LV[sym]={t:Date.now(),v:calcLv(K)};if(typeof drawChart==='function')drawChart()}).catch(function(){LV[sym]={t:Date.now(),v:e&&e.v}})}
+ window.__rcInd={bb:bb,sup:sup,vwap:vwap,ich:ich,calcLv:calcLv};
+ /* ---------- رسم اندیکاتورها روی نمودار ---------- */
+ var NEW=[['bb','بولینگر'],['sup','سوپرترند'],['vwp','VWAP'],['ich','ایچیموکو'],['vpr','پروفایل حجم'],['lvl','سطوح زمانی']];
+ function paintInd(x,c){
+  if(typeof LAY==='undefined'||!(LAY.bb||LAY.sup||LAY.vwp||LAY.ich||LAY.vpr||LAY.lvl))return;
+  var M=c.M,K=M.K;if(!K||K.length<30||!c.D||!c.D.length)return;
+  var D=c.D,s=c.step,Y=c.Y,o=c.off0,tf=M.tf,leg=[],i,v,st;
+  x.save();x.beginPath();x.rect(0,0,c.pw,c.H);x.clip();x.lineJoin='round';
+  function line(arr,col,w,dash){x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash||[]);x.beginPath();st=false;for(i=0;i<D.length;i++){v=arr[o+i];if(v==null){st=false;continue}var X=i*s+s/2;if(!st){x.moveTo(X,Y(v));st=true}else x.lineTo(X,Y(v))}x.stroke();x.setLineDash([])}
+  if(LAY.vpr){
+   var mn=Infinity,mx=-Infinity;D.forEach(function(k){if(k.l<mn)mn=k.l;if(k.h>mx)mx=k.h});
+   var nb=Math.max(16,Math.min(48,Math.floor(c.ph/9))),bh=(mx-mn)/nb||1,vb=new Array(nb).fill(0),b0,b1,j,t,tot=0;
+   D.forEach(function(k){b0=Math.max(0,Math.min(nb-1,Math.floor((k.l-mn)/bh)));b1=Math.max(0,Math.min(nb-1,Math.floor((k.h-mn)/bh)));t=k.v/(b1-b0+1);for(j=b0;j<=b1;j++){vb[j]+=t;tot+=t}});
+   var poc=0;vb.forEach(function(q,j){if(q>vb[poc])poc=j});var vm=vb[poc]||1,lo=poc,hi=poc,acc=vb[poc];
+   while(acc<tot*.7&&(lo>0||hi<nb-1)){var dn=lo>0?vb[lo-1]:-1,up=hi<nb-1?vb[hi+1]:-1;if(up>=dn){hi++;acc+=vb[hi]}else{lo--;acc+=vb[lo]}}
+   vb.forEach(function(q,j){var y1=Y(mn+(j+1)*bh),y2=Y(mn+j*bh);x.fillStyle=j===poc?'rgba(232,56,79,.55)':(j>=lo&&j<=hi?'rgba(36,157,197,.34)':'rgba(136,149,160,.22)');x.fillRect(0,y1,q/vm*c.pw*.26,Math.max(1,y2-y1-1))});
+   var yp=Y(mn+(poc+.5)*bh);x.strokeStyle='rgba(232,56,79,.7)';x.lineWidth=1;x.setLineDash([5,4]);x.beginPath();x.moveTo(0,yp);x.lineTo(c.pw,yp);x.stroke();x.setLineDash([]);leg.push(['VPVR','#e8384f'])}
+  if(LAY.ich){var I=memo('ich',K,tf,function(){return ich(K)});
+   for(i=1;i<D.length;i++){var a0=I.a[o+i-1],a1=I.a[o+i],b0_=I.b[o+i-1],b1_=I.b[o+i];if(a0==null||a1==null||b0_==null||b1_==null)continue;
+    var x0=(i-1)*s+s/2,x1=i*s+s/2;x.fillStyle=a1>=b1_?'rgba(14,203,129,.14)':'rgba(246,70,93,.14)';x.beginPath();x.moveTo(x0,Y(a0));x.lineTo(x1,Y(a1));x.lineTo(x1,Y(b1_));x.lineTo(x0,Y(b0_));x.closePath();x.fill()}
+   line(I.t,'#2962ff',1.3);line(I.k,'#e0b000',1.3);line(I.a,'rgba(14,203,129,.8)',1);line(I.b,'rgba(246,70,93,.8)',1);leg.push(['Ichimoku','#2962ff'])}
+  if(LAY.bb){var B=memo('bb',K,tf,function(){return bb(K)});
+   x.fillStyle='rgba(155,107,255,.07)';x.beginPath();st=false;for(i=0;i<D.length;i++){v=B.u[o+i];if(v==null)continue;var X=i*s+s/2;if(!st){x.moveTo(X,Y(v));st=true}else x.lineTo(X,Y(v))}
+   for(i=D.length-1;i>=0;i--){v=B.l[o+i];if(v==null)continue;x.lineTo(i*s+s/2,Y(v))}x.closePath();x.fill();
+   line(B.u,'#9b6bff',1.2);line(B.l,'#9b6bff',1.2);line(B.m,'rgba(155,107,255,.7)',1,[4,3]);leg.push(['BB 20·2','#9b6bff'])}
+  if(LAY.vwp){var Vw=memo('vw',K,tf,function(){return vwap(K,tf)});line(Vw,'#ff9f43',1.8);leg.push(['VWAP','#ff9f43'])}
+  if(LAY.sup){var S=memo('sup',K,tf,function(){return sup(K)});
+   [1,-1].forEach(function(dr){x.strokeStyle=dr===1?'#0ecb81':'#f6465d';x.lineWidth=2;x.beginPath();for(i=1;i<D.length;i++){var p0=S.st[o+i-1],p1=S.st[o+i];if(p0==null||p1==null||S.dir[o+i]!==dr||S.dir[o+i-1]!==dr)continue;x.moveTo((i-1)*s+s/2,Y(p0));x.lineTo(i*s+s/2,Y(p1))}x.stroke()});
+   leg.push(['Supertrend','#0ecb81'])}
+  if(LAY.lvl){var e=LV[M.sym];lvLoad(M.sym);
+   if(e&&e.v){x.font='10px Vazirmatn,Tahoma,sans-serif';x.textBaseline='bottom';x.textAlign='left';
+    e.v.forEach(function(l){if(l.p<c.lo||l.p>c.hi)return;var y=Y(l.p);x.strokeStyle=l.c;x.globalAlpha=.75;x.lineWidth=1;x.setLineDash([2,3]);x.beginPath();x.moveTo(0,y);x.lineTo(c.pw,y);x.stroke();x.setLineDash([]);x.globalAlpha=1;x.fillStyle=l.c;x.fillText(l.k,c.pw-24,y-2)});leg.push(['Levels','#249dc5'])}}
+  x.restore();
+  x.save();x.font='10px Vazirmatn,Tahoma,sans-serif';x.textBaseline='middle';x.textAlign='left';var ly=c.padT+8;leg.forEach(function(l){x.fillStyle=l[1];x.fillRect(5,ly-3,6,6);x.fillStyle=c.INK;x.globalAlpha=.8;x.fillText(l[0],15,ly);x.globalAlpha=1;ly+=13});x.restore();
+ }
+ var prev=window.__rcDraw;
+ window.__rcDraw=function(x,c){try{paintInd(x,c)}catch(e){console.error(e)}if(prev)prev(x,c)};
+ /* ---------- دکمه‌های اندیکاتور کنار لایه‌ها ---------- */
+ var _rl=window.renderLayers;
+ window.renderLayers=function(){if(_rl)_rl.apply(this,arguments);var el=$('layers');if(!el||typeof LAY==='undefined')return;
+  el.insertAdjacentHTML('beforeend',NEW.map(function(a){return'<button class="btn xs '+(LAY[a[0]]?'on':'off')+'" data-layer="'+a[0]+'">'+a[1]+'</button>'}).join(''))};
+ /* ---------- هشدار روی خط ترسیم‌شده ---------- */
+ window.__rcAddAlert=async function(sym,p){
+  var cur=(typeof LP!=='undefined'&&LP&&LP[sym])||(typeof priceOf==='function'?await priceOf(sym):null);if(!(cur>0))return false;
+  var al=store.get('radar.alerts',[]);if(al.some(function(a){return a.sym===sym&&!a.done&&Math.abs(a.p-p)/p<1e-6}))return'dup';
+  al.push({id:'a'+Date.now()+Math.floor(Math.random()*99),sym:sym,p:p,dir:p>=cur?'up':'dn',done:false});store.set('radar.alerts',al);return true};
+ /* ---------- ابزارهای منوی ☰ ---------- */
+ var KIND={tl:'خط روند',hl:'خط افقی',rc:'مستطیل',fib:'فیبوناچی',av:'VWAP لنگرشده'};
+ function drwHTML(){
+  var api=window.__rcDrawAPI;if(!api)return'<div class="box"><p class="note">ابزار ترسیم هنوز آماده نیست. یک بار صفحه‌ی چارت را باز کن.</p></div>';
+  var all=api.all(),syms=Object.keys(all).filter(function(k){return all[k]&&all[k].length}),h='';
+  if(!syms.length)return'<div class="box"><p class="note">هنوز چیزی نکشیده‌ای. در صفحه‌ی چارت دکمه‌ی ✏️ را بزن و ترسیم کن.</p></div>';
+  syms.forEach(function(sy){h+='<div class="box"><b>'+esc(sy)+'</b>'+all[sy].map(function(d,i){
+   var txt=KIND[d.k]||d.k,pr=d.k==='hl'||d.k==='av'?fp(d.a.p):fp(d.a.p)+' ← '+fp(d.b.p);
+   return'<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(127,127,127,.25)"><span style="flex:1;font-size:13px">'+esc(txt)+' · <span style="direction:ltr;display:inline-block">'+esc(pr)+'</span></span>'+
+    (d.k==='hl'?'<button class="btn xs" data-rcal="'+esc(sy)+':'+i+'">🔔 هشدار</button>':'')+'<button class="btn xs" data-rcdel="'+esc(sy)+':'+i+'">🗑</button></div>'}).join('')+'</div>'});
+  return h+'<p class="note">هشدار روی خط افقی در بخش «دیده‌بان و هشدار» هم دیده می‌شود.</p>'}
+ function lvHTML(L,px,sym){
+  if(!L)return'<div class="box"><p class="note">داده کافی نیست.</p></div>';
+  var on=typeof LAY!=='undefined'&&LAY.lvl;
+  return'<div class="box"><b>سطوح زمانی '+esc(sym)+'</b><p class="note">قیمت فعلی: '+esc(fp(px))+' · سطوح مهم روز، هفته و ماه که معامله‌گران زیاد روی آن‌ها نگاه می‌کنند.</p>'+
+   '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">'+L.slice().sort(function(a,b){return b.p-a.p}).map(function(l){var d=(l.p/px-1)*100;
+    return'<tr style="border-top:1px solid rgba(127,127,127,.25)"><td style="padding:7px 0;color:'+l.c+';font-weight:700">'+esc(l.k)+'</td><td>'+esc(l.n)+'</td><td style="direction:ltr;text-align:left">'+esc(fp(l.p))+'</td><td style="direction:ltr;text-align:left;color:'+(d>=0?'#0ecb81':'#f6465d')+'">'+(d>=0?'+':'')+pd(d.toFixed(2))+'٪</td></tr>'}).join('')+'</table></div>'+
+   '<button class="btn" data-rclv="1" style="margin-top:10px">'+(on?'🙈 پنهان‌کردن از چارت':'👁 نمایش روی چارت')+'</button></div>'}
+ if(typeof TOOLS!=='undefined'&&typeof TFN!=='undefined'){
+  TOOLS.push(['lvl','🕰️','سطوح زمانی','باز، سقف و کف روز/هفته/ماه قبل','ابزار چارت'],['drw','✏️','ترسیم‌ها و هشدار','فهرست خط‌هایم + هشدار روی خط','ابزار چارت']);
+  var _tb=toolBar;toolBar=function(id){return id==='lvl'?symBar(0):id==='drw'?'':_tb(id)};
+  TFN.lvl=async function(){var K=await klines(TS.sym,'1d',200);return lvHTML(calcLv(K),K[K.length-1].c,TS.sym)};
+  TFN.drw=async function(){return drwHTML()};
+  document.addEventListener('click',function(e){
+   var t=e.target.closest&&e.target.closest('[data-rcdel],[data-rcal],[data-rclv]');if(!t)return;var out=$('tOut'),api=window.__rcDrawAPI;
+   if(t.dataset.rclv){if(typeof LAY!=='undefined'){LAY.lvl=LAY.lvl?0:1;store.set('radar.layers',LAY);if(typeof renderLayers==='function')renderLayers();if(typeof drawChart==='function')drawChart();TFN.lvl().then(function(h){if(out&&TS.tool==='lvl')out.innerHTML=h})}return}
+   if(!api)return;var a=(t.dataset.rcdel||t.dataset.rcal).split(':'),sy=a[0],i=+a[1],arr=api.all()[sy];if(!arr||!arr[i])return;
+   if(t.dataset.rcdel){arr.splice(i,1);api.save();api.redraw();if(out)out.innerHTML=drwHTML();return}
+   window.__rcAddAlert(sy,arr[i].a.p).then(function(r){tst(r===true?'هشدار ساخته شد ✓':r==='dup'?'این هشدار از قبل هست.':'قیمت لحظه‌ای پیدا نشد.')})
+  });
+ }
+})();
+</script>
+<style id="rcChartDark">
+#tab-chart .chartbox{background:#101113!important;border:1px solid #24272d!important;min-height:260px}
+#tab-chart .chmsg{color:#d5d9e0}
+</style>
+<style id="rcLayoutCss">
+/* ===== چیدمان جدید: خانه، نقشه بازار، حساب کاربری ===== */
+body .pabar,body .cmlt,body #fgCard{display:none!important}
+body #tab-acc #cmbar{display:flex!important;width:100%;margin:0 0 12px}
+body[data-page=home] .rcHeroOn{display:flex}
+body:not([data-page=home]) #tickers,body:not([data-page=home]) header.top.hero{display:none!important}
+body[data-page=home] #tickers{display:flex!important;margin:2px 0 8px;padding:2px 0 4px}
+body[data-page=home] .tickers .tk{white-space:nowrap}
+/* هدر جمع‌وجور */
+html body header.top.hero{flex-wrap:nowrap!important;gap:8px!important;padding:8px 10px!important;margin:0 0 12px!important;border-radius:18px!important}
+html body header.top.hero .brand{order:0!important;flex:1 1 auto!important;min-width:0}
+html body header.top.hero .brand p{display:none!important}
+html body header.top.hero .brand h1{font-size:19px;margin:0}
+html body header.top.hero .logo{width:34px;height:34px;flex:0 0 auto}
+html body header.top.hero #btnTheme{margin-inline-start:0!important}
+html body header.top.hero .chip{max-width:112px;padding:4px 9px;font-size:11px}
+html body header.top.hero #srcName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* نوار بازگشت صفحه‌های دیگر */
+#rcBack{display:none;align-items:center;gap:10px;padding:8px 0;margin:0 0 6px}
+body[data-page]:not([data-page=home]):not([data-page=chart]) #rcBack{display:flex}
+#rcBack button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+#rcBack b{flex:1;font-size:16px}
+#rcBack #rcBkMenu{width:42px;padding:0;justify-content:center}
+#rcBack svg{width:18px;height:18px}
+/* صفحهٔ خانه */
+.rcSec{font-size:13px;font-weight:800;opacity:.75;margin:14px 4px 8px}
+.rcGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rcTile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:112px;padding:14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:start;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+.rcTile i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:6px;background:rgba(36,157,197,.16);color:#249dc5;font-style:normal}
+.rcTile i svg{width:22px;height:22px}
+.rcTile b{font-size:15px;line-height:1.4}
+.rcTile small{font-size:11.5px;line-height:1.55;opacity:.7}
+.rcTile:active{transform:scale(.98)}
+/* صفحهٔ حساب */
+.rcList{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.rcList button{display:flex;align-items:center;gap:12px;padding:14px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;text-align:start;cursor:pointer}
+.rcList button:first-child{border-top:0}
+.rcList button i{font-style:normal;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(36,157,197,.16);font-size:17px}
+.rcList button span{flex:1}
+.rcList button em{font-style:normal;opacity:.45}
+/* نوار پایین: سه دکمه */
+html body .nav{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+html body .nav button{font-size:12px!important}
+/* دکمهٔ هوش مصنوعی کوچک */
+html body .aifab{padding:0!important;width:48px;height:48px;min-height:48px!important;justify-content:center;border-radius:50%!important}
+html body .aifab span{display:none}
+html body .aifab i{font-size:22px}
+</style>
+<script id="rcLayout">
+(function(){
+try{
+var $=function(i){return document.getElementById(i)},W=document.querySelector('.wrap');if(!W)return;
+var S=function(p){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'};
+var IC={map:S('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>'),home:S('<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),user:S('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),chart:S('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),demo:S('<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),pf:S('<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'),pa:S('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),bk:S('<path d="m9 6 6 6-6 6"/>'),menu:S('<path d="M4 7h16M4 12h16M4 17h16"/>')};
+/* قیمت ارزها بالای صفحه */
+var tk=$('tickers');if(tk)W.insertBefore(tk,W.firstChild);
+/* نوار بازگشت */
+var bk=document.createElement('div');bk.id='rcBack';bk.innerHTML='<button data-tab="home" aria-label="خانه">'+IC.home+'<span>خانه</span></button><b id="rcBkT"></b><button id="rcBkMenu" aria-label="منو">'+IC.menu+'</button>';W.insertBefore(bk,W.firstChild);
+$('rcBkMenu').onclick=function(){if(typeof openTools==='function')openTools()};
+/* صفحهٔ خانه */
+var home=document.createElement('section');home.id='tab-home';home.className='pane';
+home.innerHTML='<div class="rcSec">میانبرها</div><div class="rcGrid">'+
+ '<button class="rcTile" data-tab="chart"><i>'+IC.chart+'</i><b>چارت تحلیلی</b><small>کندل، اندیکاتور و ابزار ترسیم</small></button>'+
+ '<button class="rcTile" data-tab="demo"><i>'+IC.demo+'</i><b>فیوچرز دمو</b><small>معامله آزمایشی بدون ریسک</small></button>'+
+ '<button class="rcTile" data-px="pfOpen"><i>'+IC.pf+'</i><b>پرتفوی من</b><small>تحلیل دارایی‌هایت</small></button>'+
+ '<button class="rcTile" data-px="paOpen"><i>'+IC.pa+'</i><b>تحلیل شخصی</b><small>تنظیم تحلیل مخصوص خودت</small></button></div>';
+W.insertBefore(home,$('tab-free'));
+/* صفحهٔ حساب کاربری */
+var acc=document.createElement('section');acc.id='tab-acc';acc.className='pane';
+acc.innerHTML='<div id="rcAccTop"></div><div class="rcSec">تنظیمات</div><div class="rcList">'+
+ '<button data-ac="theme"><i>🌓</i><span>تغییر حالت روز و شب</span><em>‹</em></button>'+
+ '<button data-ac="tool:watch"><i>⭐</i><span>دیده‌بان و هشدار قیمت</span><em>‹</em></button>'+
+ '<button data-ac="tool:set"><i>⚙️</i><span>تنظیمات برنامه</span><em>‹</em></button>'+
+ '<button data-ac="tool:data"><i>💾</i><span>پشتیبان و خروجی</span><em>‹</em></button></div>';
+W.insertBefore(acc,$('tab-free'));
+var cb=$('cmbar');if(cb)$('rcAccTop').appendChild(cb);
+/* نوار پایین */
+var nv=$('nav');if(nv){nv.innerHTML='<button class="btn off" data-tab="free"><i>'+IC.map+'</i>نقشه بازار</button><button class="btn on" data-tab="home"><i>'+IC.home+'</i>خانه</button><button class="btn off" data-tab="acc"><i>'+IC.user+'</i>حساب کاربری</button>'}
+/* عنوان صفحه */
+var TT={free:'نقشه بازار',sig:'سیگنال رایگان',demo:'فیوچرز دمو',ind:'اندیکاتورها',acc:'حساب کاربری'};
+var _s=window.setTab;
+window.setTab=function(t){var r=_s.apply(this,arguments);document.body.dataset.page=t;var e=$('rcBkT');if(e)e.textContent=TT[t]||'';return r};
+/* منوی سه‌خط */
+var _tm=window.toolMenu;
+window.toolMenu=function(){_tm.apply(this,arguments);var b=$('tBody');if(!b)return;var o=b.querySelector('[data-tool="go-ind"]');if(o)o.remove();
+ var T=function(a,i,t,s){return'<button class="btn tile" '+a+'><i>'+i+'</i><b>'+t+'</b><span>'+s+'</span></button>'};
+ b.insertAdjacentHTML('afterbegin','<h3 class="sub">بخش‌ها</h3><div class="tgrid">'+T('data-tab="sig"','🆓','سیگنال رایگان','سیگنال‌های هر دوره')+T('data-tab="ind"','🧪','اندیکاتورها','فهرست کامل اندیکاتورها')+'</div>'+
+ '<h3 class="sub">ابزارهای سریع</h3><div class="tgrid">'+T('data-px="cxOpenS"','🧠','روانشناسی ترید','کنترل احساسات')+T('data-px="cxOpenP"','🕯️','الگوهای کندلی','شناسایی الگوها')+T('data-px="pxOpen"','🧰','ابزارهای پیشرفته','واگرایی، فشردگی، تقویم، ژورنال')+T('data-px="shareBtn"','📤','اشتراک‌گذاری','ارسال تحلیل')+'</div>')};
+/* کلیک‌ها */
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-px],[data-ac],#tools [data-tab]');if(!t)return;
+ if(t.dataset.px){var id=t.dataset.px,inT=!!t.closest('#tools');if(inT&&typeof closeTools==='function')closeTools();setTimeout(function(){var el=$(id);if(el)el.click()},inT?150:0);return}
+ if(t.dataset.ac){var a=t.dataset.ac;if(a==='theme'){var th=$('btnTheme');if(th)th.click()}else if(a.indexOf('tool:')===0&&typeof openTools==='function')openTools(a.slice(5));return}
+ if(typeof closeTools==='function')closeTools()});
+window.setTab('home');
+}catch(err){console.error('rcLayout',err)}
+})();
+</script>
+
+<style id="rcFeatCss">
+.rcCard{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.rcCard h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:15px}
+.rcCard h3 button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:32px;padding:0 10px;font:inherit;font-size:12px;cursor:pointer}
+.rcGrid{margin-bottom:12px}.rcStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rcSt{background:rgba(36,157,197,.12);border-radius:14px;padding:10px 4px;text-align:center;min-width:0}
+.rcSt b{display:block;font-size:15px;line-height:1.5;direction:ltr}
+.rcSt span{display:block;font-size:11px;opacity:.75;line-height:1.5}
+.rcSt small{display:block;font-size:10.5px;opacity:.7;direction:ltr}
+.rcUp{color:#0ecb81}.rcDn{color:#f6465d}
+.rcMood{margin:10px 2px 0;font-size:13px;line-height:1.9}
+.rcLink{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(36,157,197,.12);border:0;color:var(--ink);font:inherit;font-size:13px;width:100%;cursor:pointer;text-align:start}
+.rcChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rcChip{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.rcChip.w{color:#0ecb81;border-color:#0ecb8166}.rcChip.l{color:#f6465d;border-color:#f6465d66}
+.rcDv{display:flex;flex-direction:column;gap:10px}
+.rcDv .r{padding:10px 12px;border-radius:14px;background:rgba(36,157,197,.10)}
+.rcDv .r div{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:13.5px}
+.rcDv .r p{margin:4px 0 0;font-size:12.5px;line-height:1.8;opacity:.85}
+.rcBar{height:8px;border-radius:99px;background:#f6465d55;overflow:hidden;margin-top:6px}.rcBar i{display:block;height:100%;background:#0ecb81}
+body:not([data-page=home]) #rcFx{display:none!important}
+.rcFx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
+.rcFxc{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 8px;border-radius:18px;border:1px solid var(--line);color:var(--ink);font:inherit;text-align:start;cursor:pointer;background:linear-gradient(145deg,rgba(255,196,50,.16),rgba(36,157,197,.10));box-shadow:0 6px 16px rgba(0,0,0,.10)}
+.rcFxc:active{transform:scale(.97)}
+.rcFxc i{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:16px;background:rgba(255,255,255,.14)}
+.rcFxc div{min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.rcFxc span{font-size:11px;opacity:.8;white-space:nowrap}
+.rcFxc b{font-size:12.5px;direction:ltr;text-align:start;white-space:nowrap}
+.rcFxc small{font-size:9.5px;opacity:.65;white-space:nowrap}
+.rcFxn{grid-column:1/-1;text-align:center;font-size:11px;opacity:.65}
+</style>
+<script id="rcFeatures">
+(function(){
+try{
+var $=function(i){return document.getElementById(i)},ls=localStorage;
+var fa=function(n){return String(n).replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})},nf=function(n,d){return fa(Number(n).toLocaleString('en-US',{maximumFractionDigits:d==null?0:d}))};
+var J=function(u,ms){return(typeof jget==='function'?jget(u,ms||9000):fetch(u).then(function(r){return r.json()}))};
+var rd=function(k,d){try{return JSON.parse(ls.getItem(k))||d}catch(e){return d}},wr=function(k,v){try{ls.setItem(k,JSON.stringify(v))}catch(e){}};
+var pc=function(v){return v==null?'—':(v>=0?'+':'')+v.toFixed(2)+'٪'};
+var cls=function(v){return v>=0?'rcUp':'rcDn'};
+/* ========== ۱ و ۳) خلاصه امروز + تتر به تومان ========== */
+var home=$('tab-home');if(!home)return;
+var sum=document.createElement('div');sum.className='rcCard';sum.id='rcSum';
+sum.innerHTML='<h3><span>📌 خلاصه امروز</span><button id="rcSumR">به‌روزرسانی</button></h3><div class="rcStats" id="rcSumS"></div><div class="rcMood" id="rcMood"></div><div id="rcTop"></div>';
+home.insertBefore(sum,home.firstChild);
+var perf=document.createElement('div');perf.className='rcCard';perf.id='rcPerf';
+perf.innerHTML='<h3><span>🏆 سابقهٔ عملکرد سیگنال‌ها</span></h3><div class="rcStats" id="rcPerfS"></div><div class="rcChips" id="rcPerfC"></div><button class="rcLink" data-tab="sig"><span>جزئیات و نتیجهٔ همهٔ سیگنال‌ها</span><span>‹</span></button>';
+home.appendChild(perf);
+var D={btc:null,chg:null,eth:null,echg:null,fng:null,fl:'',fx:rd('rc.fx',{})};
+var fxEl=document.createElement('div');fxEl.id='rcFx';fxEl.className='rcFx';
+var tk=$('tickers');if(tk&&tk.parentNode)tk.parentNode.insertBefore(fxEl,tk.nextSibling);else home.parentNode.insertBefore(fxEl,home);
+var num=function(v){if(v==null)return null;var x=+String(v).replace(/,/g,'');return isNaN(x)?null:x};
+async function first(list){for(var i=0;i<list.length;i++){try{var v=await list[i]();if(v>0)return v}catch(e){}}return null}
+async function iran(){
+ var tj=null;
+ var pTj=(async function(){try{var d=await J('https://call5.tgju.org/ajax.json',8000),c=d.current||{},g=function(k){return c[k]&&c[k].p?num(c[k].p)/10:null};tj={usd:g('price_dollar_rl'),g18:g('geram18'),coin:g('sekee')}}catch(e){}})();
+ var usdt=await first([
+  function(){return J('https://api.nobitex.ir/v3/orderbook/USDTIRT',7000).then(function(d){return num(d.lastTradePrice)/10})},
+  function(){return J('https://api.wallex.ir/v1/markets',7000).then(function(d){return num(d.result.symbols.USDTTMN.stats.lastPrice)})},
+  function(){return J('https://api.bitpin.ir/api/v1/mkt/tickers/',7000).then(function(d){var x=d.filter(function(t){return t.symbol==='USDT_IRT'})[0];return num(x.price)/10})}]);
+ await pTj;
+ var f=D.fx,now=Date.now();
+ if(usdt==null&&tj&&tj.usd)usdt=tj.usd;
+ var g18=tj&&tj.g18,gest=false;
+ if(!g18&&usdt){try{var pg=await J('https://data-api.binance.vision/api/v3/ticker/price?symbol=PAXGUSDT',7000);g18=+pg.price/31.1035*.75*usdt;gest=true}catch(e){}}
+ if(usdt)f.usdt=usdt;if(g18){f.g18=g18;f.gest=gest}if(tj&&tj.coin)f.coin=tj.coin;
+ if(usdt||g18)f.t=now;D.fx=f;wr('rc.fx',f);drawFx()}
+function drawFx(){
+ var f=D.fx||{},age=f.t?Math.round((Date.now()-f.t)/6e4):null,old=age!=null&&age>15;
+ var c=function(ic,t,v,sub){return'<button class="rcFxc" data-fxr="1"><i>'+ic+'</i><div><span>'+t+'</span><b>'+(v?nf(v):'—')+'</b><small>'+(v?sub:'ناموجود')+'</small></div></button>'};
+ fxEl.innerHTML=c('💵','تتر',f.usdt,'تومان')+c('🥇','طلا ۱۸ عیار',f.g18,f.gest?'تومان · تخمینی':'تومان / گرم')+c('🪙','سکه امامی',f.coin,'تومان')+(old?'<div class="rcFxn">آخرین قیمت ذخیره‌شده؛ '+fa(age)+' دقیقه پیش</div>':'')}
+window.__rcIran=iran;
+async function loadSum(){
+ await Promise.allSettled([
+  (async function(){var u=['https://data-api.binance.vision','https://api.binance.com'];for(var i=0;i<u.length;i++){try{var d=await J(u[i]+'/api/v3/ticker/24hr?symbol=BTCUSDT'),e=await J(u[i]+'/api/v3/ticker/24hr?symbol=ETHUSDT');D.btc=+d.lastPrice;D.chg=+d.priceChangePercent;D.eth=+e.lastPrice;D.echg=+e.priceChangePercent;return}catch(x){}}})(),
+  (async function(){try{var d=(await J('https://api.alternative.me/fng/?limit=1')).data[0];D.fng=+d.value;D.fl=d.value_classification}catch(e){try{var o=store.get('radar.fng2',null);if(o&&o.arr&&o.arr.length)D.fng=o.arr[o.arr.length-1].v}catch(e2){}}})(),
+  iran()]);
+ drawSum()}
+var FL=function(v){return v<25?'ترس شدید':v<45?'ترس':v<56?'خنثی':v<75?'طمع':'طمع شدید'};
+function drawSum(){
+ var b=D.btc,c=D.chg,f=D.fng;
+ $('rcSumS').innerHTML=
+  '<div class="rcSt"><span>بیت‌کوین</span><b>'+(b?'$'+nf(b):'—')+'</b><small class="'+(c==null?'':cls(c))+'">'+pc(c)+'</small></div>'+
+  '<div class="rcSt"><span>اتریوم</span><b>'+(D.eth?'$'+nf(D.eth):'—')+'</b><small class="'+(D.echg==null?'':cls(D.echg))+'">'+pc(D.echg)+'</small></div>'+
+  '<div class="rcSt"><span>ترس و طمع</span><b>'+(f==null?'—':fa(f))+'</b><small style="direction:rtl">'+(f==null?'':FL(f))+'</small></div>';
+ var m='';
+ if(f!=null||c!=null){
+  if(f!=null&&f<=25)m=(c!=null&&c<0)?'بازار در ترس شدید است؛ فعلاً احتیاط کن و حجم را کم نگه دار.':'ترس هنوز بالاست ولی قیمت برگشته؛ مراقب برگشت فریبنده باش.';
+  else if(f!=null&&f>=75)m='طمع بالاست؛ ریسک اصلاح زیاد است و خرید هیجانی خطرناک است.';
+  else if(c!=null&&c>3)m='بازار امروز صعودی است؛ دنبال ورود پله‌ای در اصلاح‌ها باش.';
+  else if(c!=null&&c<-3)m='بازار امروز نزولی است؛ بدون تأیید وارد نشو.';
+  else m='بازار آرام است و جهت مشخصی ندارد؛ صبر هم یک تصمیم است.';}
+ $('rcMood').textContent=m;
+ var top='';try{var o=(typeof ALL!=='undefined'?ALL:[]).filter(function(s){return!s.closed&&!s.pending}).sort(function(x,y){return(y.score||0)-(x.score||0)})[0];
+  if(o)top='<button class="rcLink" data-tab="sig"><span>قوی‌ترین سیگنال باز: <b>'+o.sym+'</b> '+(o.dir==='LONG'?'🟢 خرید':'🔴 فروش')+' · قدرت '+fa(o.score||0)+'</span><span>‹</span></button>'}catch(e){}
+ $('rcTop').innerHTML=top}
+$('rcSumR').onclick=function(){loadSum();drawPerf()};
+fxEl.addEventListener('click',function(e){if(e.target.closest('[data-fxr]'))iran()});
+/* ========== ۲) سابقهٔ عملکرد ========== */
+function drawPerf(){
+ var pool=[];try{pool=Object.values(HIST||{});if(typeof ALL!=='undefined')ALL.forEach(function(s){if(!HIST||!HIST[s.id])pool.push(s)})}catch(e){}
+ var done=pool.filter(function(s){return s.closed||(s.stage>=1)}).sort(function(a,b){return(b.t||0)-(a.t||0)});
+ var W=done.filter(function(s){return s.stage>=1}),L=done.filter(function(s){return s.closed&&s.result==='SL'&&!(s.stage>=1)});
+ var n=W.length+L.length,box=$('rcPerfS'),ch=$('rcPerfC');
+ if(!n){box.innerHTML='<div class="rcSt" style="grid-column:1/-1"><span>هنوز سیگنال بسته‌شده‌ای ثبت نشده؛ بعد از چند سیگنال، نتیجه‌ها اینجا می‌آیند.</span></div>';ch.innerHTML='';return}
+ var rate=Math.round(W.length/n*100),pf=null,tot=null;
+ try{var p=perfStats();if(p){pf=p.profitFactor;tot=p.total}}catch(e){}
+ box.innerHTML='<div class="rcSt"><span>نرخ برد</span><b class="'+(rate>=50?'rcUp':'rcDn')+'">'+fa(rate)+'٪</b><small>'+fa(W.length)+' برد · '+fa(L.length)+' ضرر</small></div>'+
+  '<div class="rcSt"><span>سیگنال بسته‌شده</span><b>'+fa(n)+'</b><small>۲۱ روز اخیر</small></div>'+
+  (pf!=null?'<div class="rcSt"><span>Profit Factor</span><b class="'+(pf>=1?'rcUp':'rcDn')+'">'+pf.toFixed(2)+'</b><small>بیشتر از ۱ یعنی سودده</small></div>':'<div class="rcSt"><span>رسیدن به هدف ۲+</span><b class="rcUp">'+fa(W.filter(function(s){return s.stage>=2}).length)+'</b><small>از '+fa(W.length)+' برد</small></div>');
+ ch.innerHTML=done.slice(0,10).map(function(s){var w=s.stage>=1;return'<span class="rcChip '+(w?'w':'l')+'">'+(w?'✅ ':'❌ ')+s.sym+' '+(s.dir==='LONG'?'↑':'↓')+'</span>'}).join('')}
+setInterval(function(){drawPerf();var t=$('tab-home');if(t&&t.classList.contains('on'))drawSum()},25000);
+/* شروع */
+drawFx();drawSum();drawPerf();loadSum();setTimeout(function(){drawPerf();drawSum()},4000);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#nav [data-tab=home]');if(b){drawPerf();if(Date.now()-(D.fx.t||0)>6e4||D.btc==null)loadSum()}});
+}catch(err){console.error('rcFeatures',err)}
+})();
+</script>
 </body>
+
 </html>
