@@ -6046,18 +6046,38 @@ let AC=null;
 const unlock=()=>{try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}};
 ['click','touchend'].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
 function beep(){try{if(!AC)return;const t=AC.currentTime;[0,.18,.36].forEach((d,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.35,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.16);o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+.18)})}catch(e){}}
-function sysNotify(msg){
+function rcChartImg(a){return new Promise(function(res){try{
+ var sym=(a&&a.sym&&a.sym!=='TEST')?a.sym:'BTC';
+ jget('https://data-api.binance.vision/api/v3/klines?symbol='+sym+'USDT&interval=1h&limit=48').then(function(K){
+  var c=K.map(function(k){return+k[4]}),W=720,Hh=380,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;var x=cv.getContext('2d');
+  x.fillStyle='#0f1115';x.fillRect(0,0,W,Hh);
+  var tg=(a&&(!a.type||a.type==='price')&&a.p>0)?+a.p:null,all=tg?c.concat([tg]):c,mn=Math.min.apply(0,all),mx=Math.max.apply(0,all),r=(mx-mn)||1;mn-=r*.12;mx+=r*.12;r=mx-mn;
+  var L=22,R=118,T=74,B=28,X=function(i){return L+i*(W-L-R)/(c.length-1)},Y=function(v){return T+(mx-v)/r*(Hh-T-B)};
+  x.strokeStyle='#23262d';x.lineWidth=1;x.fillStyle='#7d8796';x.font='20px Roboto,Tahoma,sans-serif';x.textAlign='left';x.textBaseline='middle';
+  for(var i=0;i<=4;i++){var v=mx-r*i/4,y=Y(v);x.beginPath();x.moveTo(L,y);x.lineTo(W-R+8,y);x.stroke();x.fillText(typeof fmt==='function'?fmt(v):v.toFixed(2),W-R+14,y)}
+  var up=c[c.length-1]>=c[0],col=up?'#1fb774':'#f6465d',g=x.createLinearGradient(0,T,0,Hh-B);g.addColorStop(0,up?'rgba(31,183,116,.38)':'rgba(246,70,93,.38)');g.addColorStop(1,'rgba(0,0,0,0)');
+  x.beginPath();c.forEach(function(v,i){i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v))});x.lineTo(X(c.length-1),Hh-B);x.lineTo(X(0),Hh-B);x.closePath();x.fillStyle=g;x.fill();
+  x.beginPath();c.forEach(function(v,i){i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v))});x.strokeStyle=col;x.lineWidth=4;x.lineJoin='round';x.stroke();
+  if(tg){var ty=Y(tg);x.setLineDash([10,8]);x.strokeStyle='#e0b84a';x.lineWidth=2.5;x.beginPath();x.moveTo(L,ty);x.lineTo(W-R+8,ty);x.stroke();x.setLineDash([]);x.fillStyle='#e0b84a';x.fillRect(W-R+10,ty-15,R-12,30);x.fillStyle='#000';x.font='bold 19px Roboto,Tahoma,sans-serif';x.fillText(typeof fmt==='function'?fmt(tg):String(tg),W-R+14,ty)}
+  var lx=X(c.length-1),ly=Y(c[c.length-1]);x.fillStyle=col;x.beginPath();x.arc(lx,ly,7,0,7);x.fill();
+  x.fillStyle='#e8ebf0';x.font='bold 30px Roboto,Tahoma,sans-serif';x.textBaseline='alphabetic';x.fillText(sym+'/USDT',L,44);
+  x.font='20px Roboto,Tahoma,sans-serif';x.fillStyle='#7d8796';x.textAlign='right';x.fillText('48h · 1h  RADIKA',W-L,44);
+  res(cv.toDataURL('image/jpeg',.86))}).catch(function(){res(null)})}catch(e){res(null)}})}
+function sysNotify(msg,a){
   try{if(!('Notification' in window)||Notification.permission!=='granted')return;
-    const opt={body:msg,tag:'radar-alert-'+Date.now(),renotify:true,lang:'fa',dir:'rtl'};
-    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(r=>{if(r&&r.showNotification)r.showNotification('رادیکا',opt);else new Notification('رادیکا',opt)}).catch(()=>{try{new Notification('رادیکا',opt)}catch(e){}})}
-    else new Notification('رادیکا',opt);
+    rcChartImg(a).then(function(img){
+      const opt={body:msg,tag:'radar-alert-'+Date.now(),renotify:true,lang:'fa',dir:'rtl',vibrate:[200,100,200]};if(img)opt.image=img;
+      const ttl='رادیکا'+(a&&a.sym&&a.sym!=='TEST'?' · '+a.sym:'');
+      try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(r=>{if(r&&r.showNotification)r.showNotification(ttl,opt);else new Notification(ttl,opt)}).catch(()=>{try{new Notification(ttl,opt)}catch(e){}})}
+      else new Notification(ttl,opt)}catch(e){}
+    });
   }catch(e){}
 }
 let titleT=null;const T0=document.title;
-function banner(msg){
+function banner(msg,a){
   let w=document.querySelector('.al-ban-w');if(!w){w=document.createElement('div');w.className='al-ban-w';document.body.appendChild(w)}
   const b=document.createElement('div');b.className='al-ban';b.innerHTML=`<span>${H(msg)}</span><button>باشه</button>`;
-  b.querySelector('button').onclick=()=>b.remove();w.appendChild(b);while(w.children.length>3)w.firstChild.remove();
+  b.querySelector('button').onclick=()=>b.remove();w.appendChild(b);if(a)rcChartImg(a).then(img=>{if(img&&b.isConnected){const im=document.createElement('img');im.src=img;im.alt='';im.style.cssText='grid-column:1/-1;width:100%;border-radius:10px;border:2px solid #000;display:block';b.appendChild(im)}});while(w.children.length>3)w.firstChild.remove();
   setTimeout(()=>{try{b.remove()}catch(e){}},45000);
   if(document.hidden){clearInterval(titleT);let f=0;titleT=setInterval(()=>{document.title=(f++%2?'🔔 ':'')+(f%2?'هشدار!':T0);if(!document.hidden){clearInterval(titleT);document.title=T0}},900)}
 }
@@ -6066,9 +6086,10 @@ function fire(a){
   if(!a.type||a.type==='price')m=`🔔 ${a.sym} ${up?'بالاتر از':'پایین‌تر از'} ${fmt(a.p)} رسید (اکنون ${fmt(v)})`;
   else if(a.type==='rsi')m=`🔔 RSI ${a.sym} (${a.tf||'1h'}) ${up?'بالای':'زیر'} ${a.p} رسید (اکنون ${num(v)?v.toFixed(1):'—'})`;
   else m=`🔔 تغییر ۲۴ساعتهٔ ${a.sym} ${up?'بالای':'زیر'} ${a.p}٪ رسید (اکنون ${num(v)?v.toFixed(1):'—'}٪)`;
-  try{toast(m)}catch(e){}banner(m);beep();try{navigator.vibrate&&navigator.vibrate([250,120,250,120,400])}catch(e){}sysNotify(m);
+  if(a.note)m+=' — 📝 '+a.note;try{toast(m)}catch(e){}banner(m,a);beep();try{navigator.vibrate&&navigator.vibrate([250,120,250,120,400])}catch(e){}sysNotify(m,a);
 }
 
+window.__rcFire=function(a){fire(a)};
 /* ---------- موتور هشدار ---------- */
 let busyA=false;
 async function wick(sym,since){
@@ -6108,7 +6129,7 @@ setTimeout(()=>runAlerts(true),2500);
 
 /* ---------- رابط دیده‌بان و هشدار ---------- */
 const tn={price:'قیمت',rsi:'RSI',chg:'تغییر ۲۴س'};
-const desc=a=>{const up=a.dir==='up';return (a.sym)+' · '+(!a.type||a.type==='price'?(up?'قیمت ≥ ':'قیمت ≤ ')+fmt(a.p):a.type==='rsi'?'RSI('+(a.tf||'1h')+') '+(up?'≥ ':'≤ ')+a.p:'تغییر ۲۴س '+(up?'≥ ':'≤ ')+a.p+'٪')};
+const desc=a=>{const up=a.dir==='up',w=up?'بالاتر از':'پایین‌تر از';return a.sym+': وقتی '+(!a.type||a.type==='price'?'قیمت '+w+' '+fmt(a.p)+' برسد':a.type==='rsi'?'RSI ('+(a.tf||'1h')+') '+w+' '+a.p+' برسد':'تغییر ۲۴ساعته '+w+' '+a.p+'٪ برسد')};
 const nowTxt=a=>{const c=(!a.type||a.type==='price')?LP[a.sym]:a.cur;if(!num(c))return '—';if(!a.type||a.type==='price')return fmt(c)+' ('+((a.p/c-1)*100>=0?'+':'')+((a.p/c-1)*100).toFixed(1)+'٪ تا هدف)';return c.toFixed(1)+(a.type==='chg'?'٪':'')};
 function notifState(){if(!('Notification' in window))return 'این مرورگر اعلان سیستمی ندارد؛ هشدار داخل برنامه (بنر + صدا + لرزش) کار می‌کند.';const p=Notification.permission;return p==='granted'?'اعلان سیستمی فعال است ✓':p==='denied'?'اعلان در تنظیمات مرورگر بسته شده؛ هشدار داخل برنامه همچنان کار می‌کند.':'اعلان سیستمی هنوز فعال نشده.'}
 watchHTML=function(){
@@ -6120,11 +6141,11 @@ watchHTML=function(){
    <select class="c2" id="nDir"><option value="auto">جهت خودکار</option><option value="up">بالاتر از</option><option value="dn">پایین‌تر از</option></select>
    <input class="c3" id="nVal" inputmode="decimal" placeholder="قیمت هدف" style="direction:ltr">
    <select class="c3" id="nTf" style="display:none"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select>
-   <button class="btn c6" id="nAdd" style="width:100%">🔔 ثبت هشدار</button></div></div>`;
-  h+=`<div class="box"><h4>⏳ هشدارهای فعال (${act.length})</h4>${act.length?act.map(a=>`<div class="al-r"><div><b dir="ltr">${H(desc(a))}</b><small>اکنون: ${H(nowTxt(a))}</small></div><div class="bt"><button class="btn xs" data-an="${H(a.sym)}">📈</button><button class="btn xs off" data-ndel="${a.id}">🗑</button></div></div>`).join(''):'<p class="note" style="margin:0">هشدار فعالی نداری.</p>'}</div>`;
-  if(dn.length)h+=`<div class="box"><h4>✅ رسیده</h4>${dn.slice(0,12).map(a=>`<div class="al-r"><div><b dir="ltr">${H(desc(a))}</b><small>${a.at?new Date(a.at).toLocaleString('fa-IR'):''}${num(a.hitv)?' · مقدار '+(a.type&&a.type!=='price'?(+a.hitv).toFixed(1):fmt(a.hitv)):''}</small></div><div class="bt"><button class="btn xs" data-nre="${a.id}">🔁</button><button class="btn xs off" data-ndel="${a.id}">🗑</button></div></div>`).join('')}<button class="btn xs off" data-nclr style="width:100%;margin-top:6px">🧹 پاک‌کردن رسیده‌ها</button></div>`;
+   <input class="c6" id="nNote" maxlength="140" placeholder="توضیح (اختیاری)؛ مثلاً: حمایت مهم، اگر رسید پله‌ای بخر" style="direction:rtl"><button class="btn c6" id="nAdd" style="width:100%">🔔 ثبت هشدار</button></div></div>`;
+  h+=`<div class="box"><h4>⏳ هشدارهای فعال (${act.length})</h4>${act.length?act.map(a=>`<div class="al-r"><div><b>${H(desc(a))}</b>${a.note?`<small class="al-note">📝 ${H(a.note)}</small>`:''}<small>اکنون: ${H(nowTxt(a))}</small></div><div class="bt"><button class="btn xs" data-an="${H(a.sym)}">📈</button><button class="btn xs off" data-ndel="${a.id}">🗑</button></div></div>`).join(''):'<p class="note" style="margin:0">هشدار فعالی نداری.</p>'}</div>`;
+  if(dn.length)h+=`<div class="box"><h4>✅ رسیده</h4>${dn.slice(0,12).map(a=>`<div class="al-r"><div><b>${H(desc(a))}</b>${a.note?`<small class="al-note">📝 ${H(a.note)}</small>`:''}<small>${a.at?new Date(a.at).toLocaleString('fa-IR'):''}${num(a.hitv)?' · مقدار '+(a.type&&a.type!=='price'?(+a.hitv).toFixed(1):fmt(a.hitv)):''}</small></div><div class="bt"><button class="btn xs" data-nre="${a.id}">🔁</button><button class="btn xs off" data-ndel="${a.id}">🗑</button></div></div>`).join('')}<button class="btn xs off" data-nclr style="width:100%;margin-top:6px">🧹 پاک‌کردن رسیده‌ها</button></div>`;
   h+=`<div class="box"><h4>⭐ دیده‌بان</h4><div class="tbar"><input id="wSym" list="symlist" placeholder="مثلاً SOL" autocomplete="off" spellcheck="false" style="direction:ltr"><button class="btn xs" id="wAdd">افزودن</button></div>${w.length?w.map(s=>`<div class="al-r"><div><button class="btn xs" data-an="${H(s)}">${H(s)}</button> <b class="num" dir="ltr">${LP[s]?fmt(LP[s]):'—'}</b></div><div class="bt"><button class="btn xs off" data-wdel="${H(s)}">حذف</button></div></div>`).join(''):'<p class="note" style="margin:6px 0 0">فهرست خالی است.</p>'}</div>`;
-  h+=`<div class="box"><h4>📲 اعلان و نصب</h4><p class="note" style="margin:0 0 6px" id="nSt">${H(notifState())}</p><div class="al-st"><button class="btn xs" id="nPerm">🔔 فعال‌سازی اعلان</button><button class="btn xs" id="nTest">🧪 تست هشدار</button><button class="btn xs" id="nInst" style="grid-column:1/-1">📲 نصب روی گوشی (آیکون صفحهٔ اصلی)</button></div><p class="note" style="margin:6px 0 0">هشدارها هر ۳۰ ثانیه وقتی برنامه باز است بررسی می‌شوند. اگر برنامه بسته یا در پس‌زمینه بود، با باز کردن دوباره، شکست‌های این فاصله هم (با شمع‌های ۱ دقیقه‌ای) بررسی می‌شود. برای هشدار وقتی برنامه کاملاً بسته است، سرویس اعلان سرور لازم است که در یک فایل ساده ممکن نیست.</p></div>`;
+  h+=`<div class="box"><h4>📲 اعلان و نصب</h4><p class="note" style="margin:0 0 6px" id="nSt">${H(notifState())}</p><div class="al-st"><button class="btn xs" id="nPerm">🔔 فعال‌سازی اعلان</button><button class="btn xs" id="nTest">🧪 تست هشدار</button><button class="btn xs" id="nInst" style="grid-column:1/-1">📲 نصب روی گوشی (آیکون صفحهٔ اصلی)</button></div><p class="note" style="margin:6px 0 0">چطور کار می‌کند: تا وقتی برنامه باز است، هشدارها هر ۳۰ ثانیه بررسی می‌شوند و با بنر، صدا، لرزش و اعلان همراه نمودار خبرت می‌کنند. اگر برنامه را ببندی و دوباره باز کنی، شکست‌هایی که در این فاصله رخ داده هم پیدا می‌شود. برای نصب برنامه روی گوشی از صفحهٔ «حساب کاربری» استفاده کن.</p></div>`;
   return h+'</div>';
 };
 let DEF=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEF=e});
@@ -6135,7 +6156,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('#nAdd,[data-ndel],[data-nre],[data-nclr],#nPerm,#nTest,#nInst');if(!t)return;
   const re=()=>{const o=$e('tOut');if(o&&TS.tool==='watch')o.innerHTML=watchHTML()};
   if(t.id==='nAdd'){
-    const sym=cleanSym($e('nSym').value),type=$e('nType').value,val=pn($e('nVal').value);let dir=$e('nDir').value,tf=$e('nTf').value;
+    const sym=cleanSym($e('nSym').value),type=$e('nType').value,val=pn($e('nVal').value),note=(($e('nNote')||{}).value||'').trim().slice(0,140);let dir=$e('nDir').value,tf=$e('nTf').value;
     if(!sym||!isFinite(val)){toast('نماد و عدد هدف را درست وارد کن.');return}
     if(type==='price'&&!(val>0)){toast('قیمت هدف باید بزرگ‌تر از صفر باشد.');return}
     if(type==='rsi'&&(val<=0||val>=100)){toast('RSI باید بین ۱ تا ۹۹ باشد.');return}
@@ -6143,14 +6164,14 @@ document.addEventListener('click',e=>{
     unlock();
     const finish=(cur)=>{
       if(dir==='auto'){if(!(cur>0)){toast('قیمت فعلی این نماد پیدا نشد؛ جهت را دستی انتخاب کن.');return}dir=val>=cur?'up':'dn'}
-      const al=gA();al.push({id:'a'+Date.now(),sym,type,dir,p:val,tf:type==='rsi'?tf:undefined,done:false,t:Date.now()});sA(al);re();toast('هشدار ثبت شد ✓');runAlerts(true)};
+      const al=gA();al.push({id:'a'+Date.now(),sym,type,dir,p:val,tf:type==='rsi'?tf:undefined,note:note||undefined,done:false,t:Date.now()});sA(al);re();toast('هشدار ثبت شد ✓');runAlerts(true)};
     if(type==='price'&&dir==='auto')priceOf(sym).then(finish);else{if(dir==='auto')dir='up';finish(null)}
     return}
   if(t.dataset.ndel){sA(gA().filter(a=>a.id!==t.dataset.ndel));re();return}
   if(t.dataset.nre){const al=gA(),a=al.find(x=>x.id===t.dataset.nre);if(a){a.done=false;a.t=Date.now();a.lc=0;delete a.at;delete a.hitv;sA(al);re();runAlerts(true)}return}
   if(t.hasAttribute('data-nclr')){sA(gA().filter(a=>!a.done));re();return}
   if(t.id==='nPerm'){window.__rcNotify();return}
-  if(t.id==='nTest'){unlock();fire({sym:'TEST',type:'price',dir:'up',p:100,hitv:101});return}
+  if(t.id==='nTest'){unlock();(function(){var p=Math.round((LP.BTC||100)*100)/100;fire({sym:'BTC',type:'price',dir:'up',p:p,hitv:p,note:'این یک پیام آزمایشی است'})})();return}
   if(t.id==='nInst'){window.__rcInstall();return}
 });
 
@@ -8426,6 +8447,11 @@ html body .nav button{font-size:12px!important}
 html body .aifab{padding:0!important;width:48px;height:48px;min-height:48px!important;justify-content:center;border-radius:50%!important}
 html body .aifab span{display:none}
 html body .aifab i{font-size:22px}
+
+.rcInstCard{display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(31,183,116,.16),rgba(31,183,116,.04));border:1px solid rgba(31,183,116,.4)}
+.rcInstCard .ic{font-size:28px}.rcInstCard .tx{flex:1;min-width:0}.rcInstCard b{display:block;font-size:14px}.rcInstCard small{display:block;margin-top:3px;font-size:11.5px;opacity:.75;line-height:1.7}
+.rcInstCard button{border:0;border-radius:12px;padding:10px 16px;background:#1fb774;color:#fff;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.al-ban-w .al-ban>span,body .al-ban-w .al-ban>span{color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important}
 </style>
 <script id="rcLayout">
 (function(){
@@ -8448,8 +8474,10 @@ home.innerHTML='<div class="rcSec">میانبرها</div><div class="rcGrid">'+
 W.insertBefore(home,$('tab-free'));
 /* صفحهٔ حساب کاربری */
 var acc=document.createElement('section');acc.id='tab-acc';acc.className='pane';
-acc.innerHTML='<div id="rcAccTop"></div><div class="rcSec">تنظیمات</div><div class="rcList">'+
+acc.innerHTML='<div id="rcAccTop"></div><div class="rcInstCard" id="rcInstCard"><div class="ic">📲</div><div class="tx"><b>نصب رادیکا روی گوشی</b><small id="rcInstSt">در حال بررسی…</small></div><button id="rcInstBtn" type="button">نصب</button></div><div class="rcSec">تنظیمات</div><div class="rcList">'+
  '<button data-ac="theme"><i>🌓</i><span>تغییر حالت روز و شب</span><em>‹</em></button>'+
+ '<button data-ac="notify"><i>🔔</i><span>فعال‌سازی اعلان</span><em>‹</em></button>'+
+ '<button data-ac="ntest"><i>📈</i><span>تست اعلان همراه نمودار</span><em>‹</em></button>'+
  '<button data-ac="tool:watch"><i>⭐</i><span>دیده‌بان و هشدار قیمت</span><em>‹</em></button>'+
  '<button data-ac="tool:set"><i>⚙️</i><span>تنظیمات برنامه</span><em>‹</em></button>'+
  '<button data-ac="tool:data"><i>💾</i><span>پشتیبان و خروجی</span><em>‹</em></button></div>';
@@ -8470,11 +8498,22 @@ window.toolMenu=function(){_tm.apply(this,arguments);var b=$('tBody');if(!b)retu
 /* کلیک‌ها */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-px],[data-ac],#tools [data-tab]');if(!t)return;
  if(t.dataset.px){var id=t.dataset.px,inT=!!t.closest('#tools');if(inT&&typeof closeTools==='function')closeTools();setTimeout(function(){var el=$(id);if(el)el.click()},inT?150:0);return}
- if(t.dataset.ac){var a=t.dataset.ac;if(a==='theme'){var th=$('btnTheme');if(th)th.click()}else if(a.indexOf('tool:')===0&&typeof openTools==='function')openTools(a.slice(5));return}
+ if(t.dataset.ac){var a=t.dataset.ac;if(a==='notify'){if(window.__rcNotify)window.__rcNotify()}else if(a==='ntest'){if(window.__rcNotify&&window.Notification&&Notification.permission!=='granted')window.__rcNotify();var tb=document.getElementById('nTest');if(tb)tb.click();else if(window.__rcFire){var p=Math.round(((window.LP||{}).BTC||100)*100)/100;window.__rcFire({sym:'BTC',type:'price',dir:'up',p:p,hitv:p,note:'تست اعلان'})}}else if(a==='theme'){var th=$('btnTheme');if(th)th.click()}else if(a.indexOf('tool:')===0&&typeof openTools==='function')openTools(a.slice(5));return}
  if(typeof closeTools==='function')closeTools()});
 window.setTab('home');
 }catch(err){console.error('rcLayout',err)}
 })();
+
+(function(){var st=document.getElementById('rcInstSt'),bt=document.getElementById('rcInstBtn');if(!st)return;
+function upd(){var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone||window.__rcDone,web=/^https?:$/.test(location.protocol),ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(sa){st.textContent='نصب شده ✓ — از صفحهٔ اصلی گوشی باز می‌شود';bt.style.display='none'}
+ else if(window.__DEF){st.textContent='آماده نصب؛ با یک لمس نصب می‌شود';bt.textContent='نصب';bt.style.display=''}
+ else if(!web){st.textContent='نصب فقط روی آدرس https کار می‌کند؛ فایل را روی هاست بگذار';bt.style.display='none'}
+ else if(ios){st.textContent='در سافاری: دکمهٔ اشتراک‌گذاری ← «Add to Home Screen»';bt.textContent='کپی لینک';bt.style.display=''}
+ else{st.textContent='از منوی مرورگر گزینهٔ «نصب برنامه» را بزن، یا لینک را کپی کن';bt.textContent='کپی لینک';bt.style.display=''}}
+bt.onclick=function(){if(window.__DEF&&window.__rcInstall){window.__rcInstall();return}
+ var u=location.href.split('#')[0];try{navigator.clipboard.writeText(u).then(function(){bt.textContent='کپی شد ✓'})}catch(e){}if(navigator.share&&/^http/.test(u)){try{navigator.share({title:'رادیکا',url:u})}catch(e){}}};
+addEventListener('rc-installable',upd);addEventListener('rc-installed',function(){window.__rcDone=1;upd()});upd();setTimeout(upd,2500)})();
 </script>
 
 <style id="rcFeatCss">
