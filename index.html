@@ -358,10 +358,6 @@ html[data-theme=dark] .thead{background:linear-gradient(120deg,#0b4a55,#14708a);
 .tbar{display:flex;gap:6px;align-items:center;margin:6px 0 10px;flex-wrap:wrap}
 .tbar input{flex:1 1 90px;direction:ltr;text-align:left}
 .tb td.num,.tb th.num{display:table-cell}
-.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
-.hm{border:2px solid #000;border-radius:12px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;font-size:11px;cursor:pointer;line-height:1.4}
-.hm b{font-size:13px}
-html[data-theme=dark] .hm{background:transparent}
 .vp{margin-top:8px}
 .vrow{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;font-size:11px;direction:ltr;padding:1px 0}
 .vbar{height:10px;border-radius:4px;background:var(--gtrack);overflow:hidden}
@@ -369,8 +365,6 @@ html[data-theme=dark] .hm{background:transparent}
 .vrow.va .vbar i{background:var(--c2)}.vrow.poc .vbar i{background:var(--y)}
 .vrow.va{border-block:1px dashed var(--line)}
 .vrow.cur span::after{content:" ◀"}
-.heat .hm:focus-visible{outline:3px solid #000;outline-offset:2px}
-html[data-theme=dark] .heat .hm:focus-visible{outline-color:#fff}
 
 /* ===== صفحهٔ اندیکاتورها ===== */
 .nav{grid-template-columns:repeat(5,1fr)!important;gap:5px!important}
@@ -480,40 +474,6 @@ body.imm .cdisc2{display:none}
 .sb-total{display:flex;justify-content:space-between;border-top:1px dashed var(--line,#999);margin-top:4px;padding-top:4px;font-weight:700}
 .cpre{white-space:pre-wrap;font:12.5px/1.9 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:right;margin:10px 0;max-height:58vh;overflow-y:auto;background:var(--yp);color:#000;border:2px solid #000;border-radius:12px;padding:10px}
 
-/* ===== نقشهٔ حرارتی حرفه‌ای ===== */
-.hmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-@media(min-width:620px){.hmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:900px){.hmgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.hmt{border:2px solid #000;border-radius:18px;padding:10px 10px 8px;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:var(--ink);transition:transform .12s;min-width:0}
-.hmt:hover{transform:translateY(-2px)}
-.hmt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.hmr{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.hmt .sym{font-size:16px}.hpx{font-size:13px;opacity:.9;text-align:start}
-.hmc{display:inline-block;padding:0 8px;border-radius:99px;border:1.5px solid #000;font-size:11.5px;font-weight:700;color:#000;line-height:1.7}
-.hmc.u{background:#0ecb81}.hmc.d{background:#f6465d}.hmc.big{font-size:15px;padding:2px 14px}
-.hmsp{width:100%;height:46px;display:block;margin:2px 0}
-.hmm{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px}
-.hmm .vt{flex:1}
-.hmdet{display:flex;flex-direction:column;gap:10px}
-.hmhd{align-items:flex-start}
-.hmsym{font-size:26px}.hmsym small{font-size:13px;font-weight:600;opacity:.7;margin-inline-start:4px}
-.hmpx{font-size:20px;font-weight:700}
-.hmchw{border:2px solid #000;border-radius:18px;padding:8px 6px 4px;background:var(--surf,#fff)}
-html[data-theme=dark] .hmchw{border-color:#3d6272}
-.hmch{width:100%;height:auto;display:block;direction:ltr}
-.hmch .hgl{stroke:var(--ink);stroke-opacity:.14;stroke-dasharray:3 4}
-.hmch .hgt{font:600 9.5px Vazirmatn,Tahoma,sans-serif;fill:var(--ink)}
-.hmstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(min-width:620px){.hmstats{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.hmcell{border:2px solid #000;border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:11.5px;background:var(--surf,#fff)}
-html[data-theme=dark] .hmcell{border-color:#3d6272}
-.hmcell b{font-size:14px}
-.hmnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;position:sticky;bottom:-12px;z-index:4;background:var(--bg);padding:10px 0 12px;border-top:2px solid var(--line,#000)}
-#hmSort{margin-top:8px}
-.hmsum{margin-bottom:0}
-.hmb{flex:1;min-height:54px;font-size:16px;border-radius:18px}
-.hmcnt{font-weight:700;font-size:14px}
-@media(min-width:900px){.hmdet{max-width:760px;margin-inline:auto}}
 
 /* ===== نقشهٔ جهت بازار ===== */
 [hidden]{display:none!important}
@@ -573,16 +533,11 @@ html[data-theme=dark] .mp-tf,html[data-theme=dark] .mp-row{border-color:var(--li
 .lvq{gap:6px}.lvq .btn{min-width:46px;min-height:34px}
 .mp-flt button{min-height:36px;padding:4px 14px}
 .mp-row>.btn{justify-self:stretch;min-width:58px}
-.hmnav .hmb{min-height:50px}
 .tile{min-height:92px}
 .nav button{min-height:56px}
 .msg .x{width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
 .fl{gap:6px}.fl .btn.xs{min-width:38px;min-height:38px}
 
-/* ===== دکمهٔ شناور AI ===== */
-.aifab{position:fixed;inset-inline-start:12px;bottom:calc(var(--navh,70px) + 12px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:6px;padding:6px 16px 6px 14px;min-height:46px;border-radius:999px;font-weight:800;font-size:13px}
-.aifab span{line-height:1}
-body:has(#tab-chart.on) .aifab,body.imm .aifab,body.lock .aifab{display:none}
 
 /* ===== دکمه‌های پلاستیکی مدرن — تم روشن (زرد ملایم + متن مشکی) / تم تیره (نئون فیروزه‌ای+زرد + متن سفید) ===== */
 :root{
@@ -725,7 +680,7 @@ html[data-theme=dark] .chip.bad{background:#6b2a2a!important}
 
 /* ---------- لودینگ دکمه‌ها ---------- */
 @keyframes glSpin{to{transform:rotate(360deg)}}
-.btn.gl-loading:not(.aifab),.seg button.gl-loading,.mp-flt button.gl-loading{position:relative}
+.btn.gl-loading,.seg button.gl-loading,.mp-flt button.gl-loading{position:relative}
 .gl-loading{pointer-events:none!important}
 .gl-loading,.gl-loading *{color:transparent!important;text-shadow:none!important}
 .gl-loading>*{opacity:0}
@@ -733,10 +688,7 @@ html[data-theme=dark] .chip.bad{background:#6b2a2a!important}
 .btn.xs.gl-loading::after{width:15px;height:15px;border-width:2px}
 .gl-spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(128,128,128,.35);border-top-color:var(--spin);animation:glSpin .7s linear infinite;vertical-align:-2px;margin-inline-end:6px}
 
-/* دکمهٔ شناور هوش مصنوعی */
-@keyframes glPulse{0%,100%{filter:drop-shadow(0 0 3px var(--pulse))}50%{filter:drop-shadow(0 0 13px var(--pulse))}}
-.aifab{animation:glPulse 2.8s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.aifab,.gl-loading::after,.gl-spin{animation-duration:2s}.btn,.seg button,.nav button,.mp-flt button{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.gl-loading::after,.gl-spin{animation-duration:2s}.btn,.seg button,.nav button,.mp-flt button{transition:none!important}}
 </style>
 <style>
 /* === ماژول مدیریت / قفل / رادار ورودی / فیکس منو === */
@@ -854,13 +806,6 @@ html body #tBody .tgrid>.tile span{display:none!important}
 @media(min-width:600px) and (max-width:899px){html body .grid2{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 <style id="rcFix2">
-.hmtm{position:relative;width:100%;aspect-ratio:100/58;border-radius:16px;overflow:hidden;background:var(--card);border:1.5px solid var(--line);margin:6px 0}
-@media(max-width:699px){.hmtm{aspect-ratio:100/118}}
-.hmtm .hmt.tm{position:absolute;padding:1.5px;min-width:0;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;border-radius:0}
-.tmi{width:100%;height:100%;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden;line-height:1.25;transition:transform .15s,filter .15s}
-.hmtm .hmt.tm:hover .tmi,.hmtm .hmt.tm:focus-visible .tmi{transform:scale(1.04);filter:brightness(1.07);position:relative;z-index:2}
-.tmi .tmc{font-size:11px;font-weight:700;direction:ltr}.tmi .tmp{font-size:10px;opacity:.8;direction:ltr}
-.hmlg{display:flex;align-items:center;gap:8px;justify-content:center;font-size:11px;margin:2px 0 6px}.hmlg i{width:160px;height:8px;border-radius:9px;background:linear-gradient(90deg,#d6304a,#cfdde2,#06a062)}
 </style>
 </head>
 <body><div id="rcSplash"><div>رادیکا</div><i></i></div>
@@ -1579,9 +1524,6 @@ function mergeHist(){
   const cut=Date.now()-21*864e5;for(const id in HIST)if(HIST[id].t<cut)delete HIST[id];
   const ids=Object.keys(HIST).sort((a,b)=>HIST[b].t-HIST[a].t);for(const id of ids.slice(500))delete HIST[id];
   try{localStorage.setItem(HK,JSON.stringify(HIST));}catch(e){}
-}
-async function simulateHistOpen(){
-  const open=Object.values(HIST).filter(s=>!s.closed&&!ALL.some(a=>a.id===s.id));if(open.length)await simulateSigs(open);
 }
 /* نتیجهٔ هر سیگنال بر حسب R با خروج پله‌ای ۴۰٪ در TP1، ۳۰٪ در TP2 و ۳۰٪ در TP3 */
 function realR(s){
@@ -2460,7 +2402,6 @@ function scanHTML(rows,mode){
   return `<div class="seg wrapseg">${SCF.map(([k,t])=>`<button data-scf="${k}" class="${mode===k?'on':''}">${t}</button>`).join('')}</div><div class="scroll"><table class="tb"><thead><tr><th>ارز</th><th>قیمت</th><th>۲۴ ساعت</th><th>RSI</th><th>قدرت</th></tr></thead><tbody>${list.map(r=>`<tr><td><button class="btn xs" data-an="${r.s}">${r.s}</button></td><td class="num">${fmt(r.p)}</td><td class="num">${r.ch>=0?'▲':'▼'} ${Math.abs(r.ch).toFixed(1)}٪</td><td class="num">${r.rsi==null?'—':r.rsi.toFixed(0)}</td><td>${mini(r.net)}</td></tr>`).join('')}</tbody></table></div><p class="note">قدرت = میانگین رأی اندیکاتورها روی تایم‌فریم ۱ ساعته (سبز صعودی، قرمز نزولی). ${fa(rows.length)} ارز از ${fa(UNIVERSE.length)} ارز دریافت شد.</p>`;
 }
 TFN.scan=async out=>scanHTML(await scanData(out),SCM);
-TFN.heat=async out=>{const s=(await scanData(out)).slice().sort((a,b)=>b.ch-a.ch);return `<div class="heat">${s.map(r=>{const a=Math.min(1,Math.abs(r.ch)/8),c=r.ch>=0?`rgba(14,203,129,${(.2+a*.65).toFixed(2)})`:`rgba(246,70,93,${(.2+a*.65).toFixed(2)})`;return `<div class="hm" role="button" tabindex="0" data-an="${r.s}" style="background:${c}"><b>${r.s}</b><span class="num">${r.ch>=0?'▲':'▼'} ${Math.abs(r.ch).toFixed(1)}٪</span></div>`;}).join('')}</div><p class="note">تغییر ۲۴ ساعتهٔ ${fa(s.length)} ارز. روی هر ارز بزن تا چارت و تحلیلش باز شود.</p>`;};
 /* چند تایم‌فریم */
 TFN.mtf=async()=>{
   const rows=[];
@@ -3245,97 +3186,6 @@ document.addEventListener('click',e=>{
   if(lt){store.set('radar.lite',lt.dataset.lite);try{localStorage.removeItem(KEY);}catch(er){}toast('ذخیره شد؛ در حال بارگذاری دوباره…');setTimeout(()=>location.reload(),600);return;}
 });
 
-/* ======================================================================
-   نقشهٔ حرارتی حرفه‌ای: کارت‌های بزرگ با نمودار + مرور «قبلی / بعدی»
-   ====================================================================== */
-const HM={sort:'up',idx:null,show:40,n:48,ct:'c'};
-const HMS=[['up','بیشترین رشد'],['dn','بیشترین ریزش'],['pw','قوی‌ترین'],['vol','پرحجم‌ترین']];
-const hmQV=r=>r.k.slice(-24).reduce((a,x)=>a+x[3]*x[4],0);
-function hmList(){
-  const so={up:(a,b)=>b.ch-a.ch,dn:(a,b)=>a.ch-b.ch,pw:(a,b)=>b.net-a.net,vol:(a,b)=>hmQV(b)-hmQV(a)};
-  return SCAN.rows.filter(r=>r.k&&r.k.length>=24).slice().sort(so[HM.sort]);
-}
-const hmVd=s=>s>.5?'صعودی قوی':s>.15?'صعودی':s>-.15?'خنثی':s>-.5?'نزولی':'نزولی قوی';
-const hmCol=v=>v>=0?'14,203,129':'246,70,93';
-function hmSpark(k,up){
-  const c=k.slice(-48).map(x=>x[3]),mn=Math.min(...c),mx=Math.max(...c),rg=mx-mn||1,W=120,H=46,X=i=>i/(c.length-1)*W,Y=v=>H-4-(v-mn)/rg*(H-8),col=up?'#0ecb81':'#f6465d';
-  const pts=c.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="hmsp" aria-hidden="true"><polygon points="0,${H} ${pts} ${W},${H}" fill="${col}" fill-opacity=".22"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
-}
-function hmTreemap(L){
-  const it=L.map((r,i)=>({r,i,w:Math.sqrt(Math.max(hmQV(r),1))})).sort((a,b)=>b.w-a.w);if(!it.length)return'';
-  const W=100,H=innerWidth<700?118:58,tot=it.reduce((a,b)=>a+b.w,0),sc=W*H/tot;it.forEach(b=>b.a=b.w*sc);
-  let x=0,y=0,w=W,h=H,row=[],rest=it.slice(),R=[];
-  const sm=r=>r.reduce((a,b)=>a+b.a,0),worst=(r,s)=>{const m=sm(r),mx=Math.max(...r.map(b=>b.a)),mn=Math.min(...r.map(b=>b.a));return Math.max(s*s*mx/(m*m),m*m/(s*s*mn))};
-  const lay=r=>{const m=sm(r);if(w>=h){const rw=m/h;let yy=y;r.forEach(b=>{const bh=b.a/rw;R.push({b,x,y:yy,w:rw,h:bh});yy+=bh});x+=rw;w-=rw}else{const rh=m/w;let xx=x;r.forEach(b=>{const bw=b.a/rh;R.push({b,x:xx,y,w:bw,h:rh});xx+=bw});y+=rh;h-=rh}};
-  while(rest.length){const s=Math.min(w,h),b=rest[0];if(!row.length||worst(row.concat(b),s)<=worst(row,s)){row.push(b);rest.shift()}else{lay(row);row=[]}}if(row.length)lay(row);
-  const col=c=>{const a=Math.min(1,Math.abs(c)/8),n=Math.abs(c)<.15;if(n)return['#cfdde2','#000'];const f=(p,q)=>Math.round(p+(q-p)*a);return c>0?['rgb('+f(178,6)+','+f(236,160)+','+f(210,98)+')',a>.5?'#fff':'#04321f']:['rgb('+f(252,214)+','+f(196,48)+','+f(204,70)+')',a>.5?'#fff':'#4a0a14']};
-  return R.map(q=>{const r=q.b.r,u=r.ch>=0,ar=q.w*q.h/(W*H)*100,[bg,fg]=col(r.ch),big=ar>5,mid=ar>1.6;
-    return `<div class="hmt tm" role="button" tabindex="0" data-hm="${q.b.i}" style="left:${(q.x/W*100).toFixed(2)}%;top:${(q.y/H*100).toFixed(2)}%;width:${(q.w/W*100).toFixed(2)}%;height:${(q.h/H*100).toFixed(2)}%"><div class="tmi" style="background:${bg};color:${fg}"><b class="sym" style="font-size:${big?15:mid?12:10}px">${r.s}</b>${mid?`<span class="num tmc">${u?'+':''}${r.ch.toFixed(1)}٪</span>`:''}${big?`<span class="num tmp">${fmt(r.p)}</span>`:''}</div></div>`}).join('');
-}
-function hmGridHTML(){
-  const L=hmList(),n=L.length,up=L.filter(r=>r.ch>=0).length,dn=n-up,avg=L.reduce((a,r)=>a+r.ch,0)/(n||1),best=L.slice().sort((a,b)=>b.ch-a.ch)[0],worst=L.slice().sort((a,b)=>a.ch-b.ch)[0];
-  const tiles=L.slice(0,HM.show).map((r,i)=>{const u=r.ch>=0,a=Math.min(1,Math.abs(r.ch)/8);
-    return `<div class="hmt" role="button" tabindex="0" data-hm="${i}" style="background:linear-gradient(165deg,rgba(${hmCol(r.ch)},${(.26+a*.4).toFixed(2)}),rgba(${hmCol(r.ch)},${(.08+a*.12).toFixed(2)}))"><div class="hmr"><b class="sym">${r.s}</b><span class="hmc ${u?'u':'d'} num">${u?'▲':'▼'} ${Math.abs(r.ch).toFixed(1)}٪</span></div><div class="num hpx">${fmt(r.p)}</div>${hmSpark(r.k,u)}<div class="hmm">${mini(r.net)}<span>RSI ${r.rsi==null?'—':r.rsi.toFixed(0)}</span></div></div>`;}).join('');
-  return `<div class="box hmsum"><div class="between"><b>نقشهٔ حرارتی بازار</b><button class="btn xs" id="hmRef">⟳ به‌روزرسانی</button></div>
-   <div class="ixbar" aria-hidden="true"><i class="b" style="width:${(up/n*100).toFixed(1)}%"></i><i class="r" style="width:${(dn/n*100).toFixed(1)}%"></i></div>
-   <div class="ixcnt"><span><b class="num">${fa(up)}</b> صعودی</span><span><b class="num">${fa(dn)}</b> نزولی</span><span>میانگین <b class="num">${avg>=0?'+':''}${avg.toFixed(2)}٪</b></span></div>
-   <div class="ixcnt"><span>بهترین: <b>${best.s}</b> <span class="num">${best.ch.toFixed(1)}٪</span></span><span>ضعیف‌ترین: <b>${worst.s}</b> <span class="num">${worst.ch.toFixed(1)}٪</span></span></div></div>
-  <div class="seg wrapseg" id="hmSort">${HMS.map(([k,t])=>`<button data-hms="${k}" class="${HM.sort===k?'on':''}">${t}</button>`).join('')}</div>
-  <div class="hmtm">${hmTreemap(L.slice(0,HM.show))}</div><div class="hmlg"><span>−۸٪</span><i></i><span>+۸٪</span></div>${L.length>HM.show?`<div class="acts" style="justify-content:center"><button class="btn" id="hmMore">نمایش بیشتر (${fa(L.length-HM.show)} ارز دیگر)</button></div>`:''}
-  <p class="note">روی هر کارت بزن تا نمودار بزرگ و جزئیاتش باز شود و با «بعدی» ارزها را یکی‌یکی مرور کنی. تغییر ۲۴ ساعته و نمودار ۴۸ کندل ۱ ساعته؛ قدرت = میانگین رأی اندیکاتورها.</p>`;
-}
-function hmChartSVG(k,type){
-  const D=k.slice(-HM.n),W=360,H=250,pl=6,pr=52,pt=10,vh=42,pb=8,pw=W-pl-pr,ph=H-pt-vh-pb-6,n=D.length,step=pw/n;
-  const hi=Math.max(...D.map(x=>x[1])),lo=Math.min(...D.map(x=>x[2])),pad=(hi-lo)*.06||hi*.001,top=hi+pad,bot=lo-pad,Y=p=>pt+(top-p)/(top-bot)*ph,vmax=Math.max(...D.map(x=>x[4]))||1;
-  const up=D.at(-1)[3]>=D[0][0],UP='#0ecb81',DN='#f6465d',col=up?UP:DN;let g='';
-  for(let i=0;i<=4;i++){const p=bot+(top-bot)*i/4,y=Y(p);g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="hgl"/><text x="${pl+pw+4}" y="${(y+3.5).toFixed(1)}" class="hgt">${fmt(p)}</text>`;}
-  let body='';
-  if(type==='c'){D.forEach((x,i)=>{const cx=pl+i*step+step/2,u=x[3]>=x[0],c=u?UP:DN,bw=Math.max(2.2,step*.72),yo=Y(x[0]),yc=Y(x[3]);body+=`<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(x[1]).toFixed(1)}" y2="${Y(x[2]).toFixed(1)}" stroke="${c}" stroke-width="1.3"/><rect x="${(cx-bw/2).toFixed(1)}" y="${Math.min(yo,yc).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.4,Math.abs(yo-yc)).toFixed(1)}" fill="${c}"/>`;});}
-  else{const pts=D.map((x,i)=>(pl+i*step+step/2).toFixed(1)+','+Y(x[3]).toFixed(1)).join(' ');body=`<defs><linearGradient id="hmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".4"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${pl},${pt+ph} ${pts} ${pl+pw},${pt+ph}" fill="url(#hmg)"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>`;}
-  const vols=D.map((x,i)=>{const cx=pl+i*step+step/2,u=x[3]>=x[0],h=x[4]/vmax*vh,bw=Math.max(2.2,step*.72);return `<rect x="${(cx-bw/2).toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${u?UP:DN}" fill-opacity=".4"/>`;}).join('');
-  const last=D.at(-1)[3],yl=Y(last);
-  const tag=`<line x1="${pl}" x2="${pl+pw}" y1="${yl.toFixed(1)}" y2="${yl.toFixed(1)}" stroke="var(--ink)" stroke-opacity=".5" stroke-dasharray="2 3"/><rect x="${pl+pw+1}" y="${(yl-8).toFixed(1)}" width="${pr-2}" height="16" fill="${col}"/><text x="${pl+pw+4}" y="${(yl+3.5).toFixed(1)}" class="hgt" style="fill:#000;font-weight:700">${fmt(last)}</text>`;
-  const hiI=D.findIndex(x=>x[1]===hi),loI=D.findIndex(x=>x[2]===lo),mk=(i,p,t,dy)=>{const cx=pl+i*step+step/2,an=cx>pl+pw-46?'end':cx<pl+46?'start':'middle',xx=an==='end'?pl+pw-2:an==='start'?pl+2:cx;return `<text x="${xx.toFixed(1)}" y="${(Y(p)+dy).toFixed(1)}" text-anchor="${an}" class="hgt" style="font-weight:700">${t}</text>`;};
-  return `<svg viewBox="0 0 ${W} ${H}" class="hmch" role="img" aria-label="نمودار ${D.length} کندل">${g}${body}${vols}${tag}${mk(hiI,hi,'▲ '+fmt(hi),-4)}${mk(loI,lo,'▼ '+fmt(lo),12)}</svg>`;
-}
-function hmDetailHTML(){
-  const L=hmList(),i=Math.max(0,Math.min(L.length-1,HM.idx)),r=L[i],k=r.k,u=r.ch>=0,c3=(k.at(-1)[3]/k[0][0]-1)*100,hi=Math.max(...k.map(x=>x[1])),lo=Math.min(...k.map(x=>x[2])),qv=hmQV(r),pct=Math.round((r.net+1)*50);
-  const cell=(l,v,extra='')=>`<div class="hmcell"><span>${l}</span><b class="num ${extra}">${v}</b></div>`;
-  return `<div class="hmdet"><div class="between hmhd"><div><b class="hmsym">${r.s}<small>/USDT</small></b><div class="num hmpx">${fmt(r.p)}</div></div><div style="text-align:end"><span class="hmc big ${u?'u':'d'} num">${u?'▲':'▼'} ${Math.abs(r.ch).toFixed(2)}٪</span><div class="note">۲۴ ساعت · رتبه ${fa(i+1)} از ${fa(L.length)}</div></div></div>
-   <div class="seg" id="hmCt"><button data-hmct="c" class="${HM.ct==='c'?'on':''}">کندل</button><button data-hmct="l" class="${HM.ct==='l'?'on':''}">خطی</button></div>
-   <div class="seg" id="hmN">${[24,48,72].map(n=>`<button data-hmn="${n}" class="${HM.n===n?'on':''}">${fa(n)} کندل</button>`).join('')}</div>
-   <div class="hmchw">${hmChartSVG(k,HM.ct)}</div>
-   <div class="hmstats">${cell('تغییر ۷۲ ساعته',(c3>=0?'+':'')+c3.toFixed(2)+'٪')}${cell('بالاترین ۷۲ساعت',fmt(hi))}${cell('پایین‌ترین ۷۲ساعت',fmt(lo))}${cell('RSI (14)',r.rsi==null?'—':r.rsi.toFixed(0))}${cell('حجم ۲۴ ساعته',(qv>=1e9?(qv/1e9).toFixed(2)+' B':qv>=1e6?(qv/1e6).toFixed(1)+' M':Math.round(qv/1e3)+' K')+' $')}${cell('جمع‌بندی',hmVd(r.net))}</div>
-   <div class="gauges" style="grid-template-columns:minmax(120px,170px);justify-content:center">${gauge(pct,'قدرت اندیکاتورها')}</div>
-   <div class="hmnav"><button class="btn hmb" data-hmnav="-1" ${i===0?'disabled':''}>قبلی ›</button><span class="num hmcnt">${fa(i+1)} / ${fa(L.length)}</span><button class="btn hmb" data-hmnav="1" ${i===L.length-1?'disabled':''}>‹ بعدی</button></div>
-   <div class="acts" style="justify-content:center"><button class="btn" data-an="${r.s}">📈 چارت و تحلیل کامل</button><button class="btn off" id="hmBack">✕ بازگشت به نقشه</button></div>
-   <p class="note">با کشیدن انگشت روی صفحه (یا کلیدهای ← →) هم می‌توانی بین ارزها جابه‌جا شوی. نمودار از کندل‌های ۱ ساعته است و توصیهٔ مالی نیست.</p></div>`;
-}
-function renderHM(top){const o=$('#tOut');if(!o||TS.tool!=='heat'||!SCAN)return;o.innerHTML=HM.idx==null?hmGridHTML():hmDetailHTML();if(top){const b=$('#tBody');if(b)b.scrollTop=0;}}
-TFN.heat=async out=>{await scanData(out);HM.idx=null;HM.show=40;return hmGridHTML();};
-document.addEventListener('click',e=>{
-  if(TS.tool!=='heat')return;const t=e.target,q=s=>t.closest(s);
-  const tl=q('[data-hm]');if(tl){HM.idx=+tl.dataset.hm;renderHM(true);return;}
-  const nv=q('[data-hmnav]');if(nv&&!nv.disabled){HM.idx+=+nv.dataset.hmnav;renderHM(true);return;}
-  if(q('#hmBack')){HM.idx=null;renderHM(true);return;}
-  const so=q('[data-hms]');if(so){HM.sort=so.dataset.hms;HM.show=40;renderHM(false);return;}
-  const ct=q('[data-hmct]');if(ct){HM.ct=ct.dataset.hmct;renderHM(false);return;}
-  const nn=q('[data-hmn]');if(nn){HM.n=+nn.dataset.hmn;renderHM(false);return;}
-  if(q('#hmMore')){HM.show+=40;renderHM(false);return;}
-  if(q('#hmRef')){SCAN=null;runTool();return;}
-});
-document.addEventListener('keydown',e=>{
-  if(TS.tool!=='heat'||$('#tools').hidden)return;
-  if(e.key==='Enter'||e.key===' '){const tl=e.target.closest&&e.target.closest('[data-hm]');if(tl){e.preventDefault();HM.idx=+tl.dataset.hm;renderHM(true);return;}}
-  if(HM.idx==null)return;const L=hmList();
-  if(e.key==='ArrowLeft'&&HM.idx<L.length-1){HM.idx++;renderHM(true);}
-  else if(e.key==='ArrowRight'&&HM.idx>0){HM.idx--;renderHM(true);}
-  else if(e.key==='Escape'){HM.idx=null;renderHM(true);e.stopPropagation();}
-},true);
-{let sx=null;const o=document.getElementById('tBody');if(o){o.addEventListener('touchstart',e=>{sx=TS.tool==='heat'&&HM.idx!=null?e.touches[0].clientX:null;},{passive:true});
-  o.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;const L=hmList();if(dx<-70&&HM.idx<L.length-1){HM.idx++;renderHM(true);}else if(dx>70&&HM.idx>0){HM.idx--;renderHM(true);}},{passive:true});}}
-
 let polling=false;
 async function pollLive(){
   if(polling)return;polling=true;
@@ -3344,9 +3194,6 @@ async function pollLive(){
     for(let k=0;k<SRC.length;k++){const i=(lpIdx+k)%SRC.length;try{LP=await SRC[i].prices(syms);lpIdx=i;try{localStorage.setItem('radar.lp',JSON.stringify(LP));LPC=LP;}catch(e){}break;}catch(e){}}
     safe(()=>futTick(Date.now()));safe(checkAlerts);renderActive();
   }finally{polling=false;}
-}
-function cacheSave(){
-  try{localStorage.setItem(KEY,JSON.stringify({k:K_NOW,limited,summ:SUMM,signals:ALL.filter(s=>s.cyc>=K_NOW-2).map(slim)}));}catch(e){}
 }
 async function main(){
   if(busy)return;errMsg='';K_NOW=Math.floor(Date.now()/CYC);
@@ -3439,119 +3286,6 @@ document.addEventListener('click',e=>{
   const _rf=renderFree;
   renderFree=function(){try{_rf();}finally{try{mpRender();mpLoad(false);}catch(e){console.error(e);}}};
   mpRender();
-})();
-</script>
-<script>
-/* ======================================================================
-   دکمهٔ شناور AI: ساخت فایل کامل داده + پرامپت تحلیلی قوی + باز کردن ChatGPT
-   ====================================================================== */
-(function(){
-const AI={blob:null,name:'',size:0,info:'',busy:false};
-const PROMPT=`تو یک تحلیلگر ارشد کمّی بازار کریپتو هستی (ترکیب quant و price-action). فایل JSON پیوست‌شده خروجی کامل «رادار سیگنال کریپتو» است: سیگنال‌ها، تاریخچه و عملکرد، اسکن بازار، شاخص ترس و طمع، جهت چند تایم‌فریم، ده‌ها اندیکاتور برای هر ارز و هر تایم‌فریم، ساختار بازار (SMC)، سطوح حمایت و مقاومت، مشتقات (فاندینگ، OI، لانگ/شورت) و کندل‌های خام OHLCV. فیلد _dictionary داخل فایل معنای هر فیلد را توضیح می‌دهد.
-
-قواعد سخت:
-1) فقط از داده‌های داخل فایل استفاده کن. اگر چیزی در فایل نیست یا N/A است، صریح بگو «داده ندارم» و حدس نزن. هیچ قیمتی را از خودت نساز.
-2) قبل از هر نتیجه‌گیری، صحت داده را بررسی کن: زمان تولید فایل (meta.generatedAt)، تازگی قیمت‌ها، اندیکاتورهای N/A، تناقض بین تایم‌فریم‌ها یا بین اندیکاتورها. تناقض‌ها را فهرست کن.
-3) هیچ تضمین سود نده؛ احتمال‌ها را تخمینی و با دلیل بگو. اگر شواهد ضعیف یا متناقض است، نتیجهٔ درست «ورود نکن / صبر کن» است.
-
-روش تحلیل (به همین ترتیب):
-A) سلامت داده و محدودیت‌ها.
-B) رژیم بازار: BTC (و ETH) در 15m/1h/4h/1d، ADX/Hurst/Choppiness/FDI (روندی یا رنج)، نوسان (ATR%, Bandwidth, Squeeze)، ترس و طمع، breadth بازار (A/D، TRIN، High-Low)، فاندینگ/OI/لانگ‌شورت. در یک جمله بگو بازار الان «ریسک‌پذیر / خنثی / ریسک‌گریز» است و چرا.
-C) رتبه‌بندی ارزها با confluence: وزن تایم‌فریم‌ها (1d و 4h بیشتر)، هم‌جهتی گروه‌های روند/مومنتوم/حجم/نوسان/آماری، ساختار (BOS/CHOCH/OB/FVG/شکار نقدینگی)، فاصله تا حمایت/مقاومت، قدرت نسبی در برابر BTC، همبستگی و Beta.
-D) برای هر ارز برتر (حداکثر ۵): جهت، سناریوی اصلی و سناریوی جایگزین، ناحیهٔ ورود، حد ضرر ساختاری، TP1/TP2/TP3، نسبت ریسک به سود، احتمال تقریبی موفقیت با دلیل، شرط ابطال، و تریگر دقیق ورود (مثلاً «بستن کندل 1h بالای X با حجم بالاتر از میانگین»).
-E) مدیریت ریسک هر معامله: ریسک ۱٪ (حداکثر ۲٪) سرمایه، حجم پوزیشن = ریسک ÷ فاصلهٔ SL، اهرم امن، فاصلهٔ قیمت لیکوئید تا SL، و اینکه هم‌زمان چند معامله هم‌جهت ریسک همبسته می‌سازند.
-F) کیفیت و محدودیت داده: کدام بخش‌های داده ناقص یا ضعیف‌اند (N/A، breadth بدون اسکن، تقریبی‌ها) و چه اثری روی اطمینان تحلیل دارد.
-G) برنامهٔ اجرا: «الان چه کنم»، «منتظر چه چیزی باشم» (سطوح و رویدادهای مشخص)، و «چه چیزی تحلیل را باطل می‌کند».
-
-قالب خروجی (فارسی، دقیق، بدون حاشیه):
-1. خلاصهٔ ۵ خطی + نمرهٔ اطمینان کلی (۰ تا ۱۰۰).
-2. جدول رتبه‌بندی ارزها: نماد | جهت | ورود | SL | TP1/2/3 | R:R | اطمینان.
-3. شرح هر ارز (طبق بند D و E).
-4. تناقض‌ها و داده‌های ناقص.
-5. بررسی انتقادی: سه دلیل که ممکن است تحلیل تو اشتباه باشد.
-6. یادآوری: این تحلیل آماری و آموزشی است و توصیهٔ مالی نیست.`;
-const SHORT='فایل JSON پیوست‌شده را دقیقاً طبق دستورالعمل داخل خودش (فیلد _instructions) و بدون حدس‌زدن داده، تحلیل کن.';
-const DICT={
- meta:'زمان تولید، حالت معاملاتی رادار، تنظیمات و منابع داده',
- prices:'آخرین قیمت‌های زندهٔ ارزهای رادار (USDT)',
- market:'وضعیت کلی بازار: fearGreed، btcEthPulse، directionMap (جهت هر ارز در ۴ تایم‌فریم: -1..1)، scan (۲۴ ساعته، RSI، قدرت)، breadth',
- symbols:'تحلیل عمیق هر ارز: timeframes{tf:{summary,meta,indicators}}، comprehensive، structure1h، derivatives، candles',
- 'indicators[]':'هر ردیف: [گروه، نام، مقدار، جهت، قدرت]. جهت: +1 صعودی، -1 نزولی، 0 خنثی. قدرت بین ۰٫۱ و ۱',
- 'summary.pct':'جمع‌بندی وزنی اندیکاتورها از ۰ تا ۱۰۰ (۵۰ خنثی، بالاتر صعودی)',
- 'candles':'هر ردیف [زمان میلی‌ثانیه، open، high، low، close، volume] از قدیمی به جدید؛ آخرین کندل ممکن است در حال تشکیل باشد',
- demoAccount:'حساب فیوچرز دموی کاربر (پوزیشن‌ها، سفارش‌ها و تاریخچه)',
- notes:'هر داده‌ای که null یا N/A است در دسترس نبوده؛ برای فاندینگ/OI معمولاً به VPN نیاز است'
-};
-const rdv=(k,v)=>typeof v==='number'?(isFinite(v)?+v.toPrecision(7):null):v;
-const cnd=(K,m)=>K.slice(-m).map(x=>[x.t,x.o,x.h,x.l,x.c,x.v]);
-const packInd=r=>({px:r.px,summary:{pct:r.sum.pct,verdict:r.sum.vd,bull:r.sum.b,neutral:r.sum.n,bear:r.sum.r,total:r.sum.total,groups:Object.fromEntries(IXG.map(g=>[g,{score:r.sum.g[g].sc,verdict:r.sum.g[g].vd,bull:r.sum.g[g].b,neutral:r.sum.g[g].n,bear:r.sum.g[g].r}]))},
-  meta:{atr:r.meta.atr,atrPct:r.meta.atrPct,adx:r.meta.adx,rsi:r.meta.rsi,mfi:r.meta.mfi,hurst:r.meta.hurst,fractalDimension:r.meta.fdi,choppiness:r.meta.chop,squeeze:!!r.meta.sq,bandwidthPercentile:r.meta.bwp,volRatio:r.meta.volRatio,relStrengthVsBTC:r.meta.rs,fractals:r.meta.fr},
-  indicators:r.list.map(x=>[x.g,x.n,String(x.v),x.s>0?1:x.s<0?-1:0,+x.k.toFixed(2)])});
-const packSig=s=>{const x=slim(s);x.status=statusOf(s);x.fx=s.fx;const lv=LP[s.sym];if(lv&&!s.closed){x.livePrice=lv;x.livePnlPct=+((s.dir==='LONG'?lv/s.entry-1:1-lv/s.entry)*100).toFixed(3);}x.why=s.why;x.createdAt=new Date(s.t).toISOString();return x;};
-
-async function aiCollect(pg){
-  const now=Date.now(),D={_instructions:PROMPT,_dictionary:DICT};
-  if(!SCAN){pg('اسکن بازار (ممکن است ۱ تا ۲ دقیقه طول بکشد)…');try{await scanData({});}catch(e){}}
-  pg('نبض بازار و ترس و طمع…');try{await pulseLoad(false);}catch(e){}
-  const P=PULSE,fg=P&&P.fg?P.fg:null;
-  D.meta={generatedAt:new Date(now).toISOString(),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,app:'رادار تحلیل کریپتو',liteMode:LITE,universeSize:UNIVERSE.length,cycleStart:new Date(K_NOW*CYC).toISOString(),dataSources:'Binance / Bybit / OKX (کندل بسته‌شده + کندل زنده)، alternative.me (Fear&Greed)، CryptoCompare (خبر)',limitedSource:!!limited,indicatorGroups:IXG};
-  D.prices=Object.fromEntries(Object.entries(LP).filter(([k,v])=>typeof v==='number'));
-  const mpRows=(typeof MP!=='undefined'&&MP.rows)||null,sc=SCAN?SCAN.rows:null,B=mktBreadth();
-  D.market={fearGreed:fg&&fg.arr?{now:fg.arr[0].v,label:fgFa(fg.arr[0].v),history30d:fg.arr.map(x=>[x.t,x.v])}:null,
-    btcEthPulse:P?Object.fromEntries([['BTC_1h',P.b1],['BTC_4h',P.b4],['BTC_1d',P.bd],['ETH_4h',P.e4]].filter(x=>x[1]).map(([k,r])=>[k,{pct:r.sum.pct,verdict:r.sum.vd,bull:r.sum.b,neutral:r.sum.n,bear:r.sum.r}])):null,
-    directionMap:mpRows?mpRows.map(r=>({sym:r.s,netScore:r.n})):null,
-    scan:sc?sc.map(r=>({sym:r.s,price:r.p,change24hPct:r.ch,rsi1h:r.rsi,netScore1h:r.net,closes24h:r.k.slice(-24).map(x=>x[3])})):null,
-    breadth:B?{coins:B.n,hours:B.adv.length,advancers:B.adv.slice(-24),decliners:B.dec.slice(-24),newHighs24h:B.nh.slice(-24),newLows24h:B.nl.slice(-24)}:null};
-  /* ارزهای عمیق */
-  const set=new Set(['BTC','ETH']);F.pos.forEach(p=>set.add(p.sym));WL().forEach(s=>set.add(s));
-  const syms=[...set].slice(0,LITE?6:12),tfs=['15m','1h','4h','1d'],CN={'15m':96,'1h':120,'4h':90,'1d':90};
-  D.symbols={};let done=0;
-  await pool(syms,3,async sym=>{
-    const o={price:LP[sym]??null,timeframes:{},candles:{}};
-    for(const tf of tfs){try{o.timeframes[tf]=packInd(await ixGet(sym,tf,false));}catch(e){o.timeframes[tf]={error:'دریافت نشد'};}}
-    try{const f=await ixFull(sym,false);o.comprehensive={composite:f.comp,verdict:f.dirw,direction:f.dir,grade:f.grade,checklist:f.chk.map(x=>({item:x[0],ok:x[1]})),passed:f.ok,total:f.total,
-      levels:{resistance:f.up.map(x=>({price:x.p,timeframes:x.tfs,touches:x.n})),support:f.dn.map(x=>({price:x.p,timeframes:x.tfs,touches:x.n}))}};o.derivatives=f.lm;}catch(e){}
-    try{const K=await klines(sym,'1h',300),an=analyze(K.slice(0,-1).slice(-300));if(an)o.structure1h={regime:an.regime,adx:an.adx,atr:an.atr,atrPct:an.atrPct,support:an.sr.sup,resistance:an.sr.res,smc:{score:an.smc.score,structure:an.smc.struct,sweep:an.smc.sweep,fvg:an.smc.fvg,orderBlocks:an.smc.ob}};}catch(e){}
-    for(const tf of tfs){try{o.candles[tf]=cnd(await klines(sym,tf,LIM[tf]),CN[tf]);}catch(e){}}
-    D.symbols[sym]=o;done++;pg(`تحلیل عمیق ارزها: ${fa(done)} از ${fa(syms.length)}`);
-  });
-  D.demoAccount={start:F.start,wallet:F.wallet,equity:fEquity(),realized:F.realized,fees:F.fees,positions:F.pos,openOrders:F.orders,recentTrades:F.hist.slice(0,40)};
-  D.watchlist=store.get('radar.watch',[]);D.priceAlerts=store.get('radar.alerts',[]).map(a=>({sym:a.sym,price:a.p,dir:a.dir,done:a.done}));
-  D.notes=['اندیکاتورها روی کندل‌های بسته‌شده محاسبه شده‌اند.','برای ارزهای غیر BTC، Correlation/Beta/Relative Strength نسبت به BTC همان تایم‌فریم است.','اندیکاتورهای breadth بازار فقط از ارزهای اسکن‌شدهٔ رادار ساخته می‌شوند (نه کل بازار).','Put/Call و Nicoski برای کریپتو اسپات داده ندارند.'];
-  pg('ساخت فایل…');
-  const txt=JSON.stringify(D,rdv),blob=new Blob([txt],{type:'application/json'}),d=new Date(now),p2=x=>String(x).padStart(2,'0');
-  AI.blob=blob;AI.size=blob.size;AI.name=`radar-data-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}.json`;
-  AI.info=`${fa(syms.length)} ارز (${syms.join('، ')})`;
-}
-function aiDownload(){if(!AI.blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(AI.blob);a.download=AI.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
-const aiIntro=()=>openModal(`<b>🤖 تحلیل با هوش مصنوعی (ChatGPT)</b>
-  <p class="ex">با یک لمس، <b>همهٔ دادهٔ رادار</b> (اسکن بازار، ترس و طمع، اندیکاتورهای ۴ تایم‌فریم، ساختار بازار، سطوح، مشتقات و کندل‌های خام) در یک فایل JSON ساخته می‌شود. دستورالعمل تحلیل حرفه‌ای هم داخل خود فایل و هم در پرامپت هست.</p>
-  <ol class="gl"><li>فایل ساخته و دانلود می‌شود.</li><li>پرامپت تحلیل کپی می‌شود.</li><li>ChatGPT باز می‌شود؛ فایل را پیوست کن (📎) و پرامپت را Paste کن و بفرست.</li></ol>
-  <p class="note">ساخت فایل بسته به اینترنت ۳۰ تا ۹۰ ثانیه طول می‌کشد. توصیهٔ مالی نیست.</p>
-  <div class="two"><button class="btn" id="aiGo">ساخت داده و شروع</button><button class="btn off" id="mCancel">بستن</button></div>`);
-const aiDoneUI=()=>openModal(`<b>✅ فایل آماده است</b>
-  <p class="ex">${esc(AI.name)} · ${(AI.size/1024).toFixed(0)} کیلوبایت</p><p class="note">${esc(AI.info)}</p>
-  <div class="acts"><button class="btn" id="aiDl">📥 دانلود فایل</button><button class="btn" id="aiCp">📋 کپی پرامپت</button><button class="btn" id="aiOpen">🚀 باز کردن ChatGPT</button></div>
-  <p class="note">«باز کردن ChatGPT» پرامپت را هم کپی می‌کند. در ChatGPT فایل JSON را با دکمهٔ 📎 پیوست کن و پرامپت را Paste کن. اگر فایل دانلود نشد، دکمهٔ دانلود را دوباره بزن.</p>
-  <div class="two"><button class="btn off" id="aiAgain">ساخت دوباره</button><button class="btn off" id="mCancel">بستن</button></div>`);
-async function aiRun(){
-  if(AI.busy)return;AI.busy=true;
-  openModal(`<b>در حال ساخت فایل…</b><p class="ex" id="aiMsg">شروع…</p><div class="meter"><i style="width:100%;opacity:.4"></i></div><p class="note">این پنجره را نبند.</p>`);
-  const pg=t=>{const e=document.getElementById('aiMsg');if(e)e.textContent=t;};
-  try{await aiCollect(pg);aiDoneUI();aiDownload();}
-  catch(e){console.error(e);openModal(`<b>ساخت فایل انجام نشد</b><p class="note">اینترنت یا VPN را بررسی کن و دوباره تلاش کن.</p><div class="two"><button class="btn" id="aiGo">تلاش دوباره</button><button class="btn off" id="mCancel">بستن</button></div>`);}
-  AI.busy=false;
-}
-const fab=document.createElement('button');fab.id='aiFab';fab.className='btn aifab';fab.setAttribute('aria-label','تحلیل با هوش مصنوعی');fab.innerHTML='<i style="font-style:normal;font-size:18px">🤖</i><span>تحلیل با AI</span>';document.body.appendChild(fab);
-document.addEventListener('click',e=>{
-  const t=e.target,q=s=>t.closest&&t.closest(s);
-  if(q('#aiFab')){{let w=null;try{w=window.open('https://chatgpt.com/','_blank','noopener')}catch(er){}if(!w)location.href='https://chatgpt.com/';}return;}
-  if(q('#aiGo')){aiRun();return;}
-  if(q('#aiAgain')){aiRun();return;}
-  if(q('#aiDl')){aiDownload();return;}
-  if(q('#aiCp')){copyText(PROMPT,q('#aiCp'));return;}
-  if(q('#aiOpen')){copyText(PROMPT,{textContent:''});toast('پرامپت کپی شد؛ فایل را پیوست کن و Paste کن.');window.open('https://chatgpt.com/?q='+encodeURIComponent(SHORT),'_blank','noopener');return;}
-});
 })();
 </script>
 <script>
@@ -3670,28 +3404,491 @@ E.reg({id:'fib',title:'فیبوناچی و پیوت',tabs:[
 })();
 
 </script>
-<script>
-/* نقشهٔ حرارتی مدرن: ۱۰ نما با نمودار کوچک روی هر کارت */
+<script id="hmx">
+/* ===== نقشهٔ حرارتی نسخهٔ جدید =====
+   تری‌مپ بر اساس حجم، فشار پول، موقعیت در بازه، ساختار روند، تحلیل متنی متنوع و نمای عمیق هر ارز */
 (()=>{
-const bg=(x,s)=>`rgba(${x>=0?'14,203,129':'246,70,93'},${(.18+Math.min(1,Math.abs(x)/s)*.6).toFixed(2)})`;
-const spark=k=>{const c=k.map(x=>x[3]),mn=Math.min(...c),mx=Math.max(...c);return `<svg viewBox="0 0 60 20" width="100%" height="20"><polyline points="${c.map((y,i)=>(i*60/(c.length-1)).toFixed(1)+','+(18-(y-mn)/((mx-mn)||1)*16).toFixed(1)).join(' ')}" fill="none" stroke="#000" stroke-width="1.4" opacity=".7"/></svg>`};
-const tile=(r,v,t,s)=>`<div class="hm" role="button" tabindex="0" data-an="${r.s}" style="background:${bg(v,s)}"><b>${r.s}</b><span class="num">${t}</span>${spark(r.k)}</div>`;
-const grid=a=>a.length?`<div class="heat">${a.join('')}</div>`:'<p class="note">موردی پیدا نشد.</p>';
-const arr=x=>(x>=0?'▲ ':'▼ ')+Math.abs(x).toFixed(1)+'٪';
-const D=async()=>(await scanData($('#eOut'))).map(r=>{const v=r.k.map(x=>x[4]),a=v.slice(-6).reduce((p,q)=>p+q,0)/6,b=v.slice(0,-6).reduce((p,q)=>p+q,0)/(v.length-6)||1,c=r.k.at(-1)[3];return{...r,vr:a/b,vo:r.k.slice(-24).reduce((p,x)=>p+(x[1]-x[2])/x[3],0)/24*100,c6:(c/r.k.at(-7)[3]-1)*100}});
-const srt=(R,f)=>R.slice().sort((a,b)=>f(b)-f(a));
-E.reg({id:'heat',title:'نقشهٔ حرارتی',tabs:[
-{k:'t',t:'کارت‌ها',d:'همهٔ ارزها با نمودار کوچک ۷۲ ساعته؛ روی هر کارت بزن تا تحلیل کامل باز شود.',run:async()=>grid(srt(await D(),r=>r.ch).map(r=>tile(r,r.ch,arr(r.ch),8)))},
-{k:'m',t:'برترین‌ها',d:'۱۰ رشد و ۱۰ ریزش ۲۴ ساعته.',run:async()=>{const R=srt(await D(),r=>r.ch);return E.box('بیشترین رشد',E.bars(R.slice(0,10).map(r=>[r.s,r.ch]),{f:x=>x.toFixed(1)+'٪'}))+E.box('بیشترین ریزش',E.bars(R.slice(-10).reverse().map(r=>[r.s,r.ch]),{f:x=>x.toFixed(1)+'٪'}))}},
-{k:'r',t:'نقشهٔ RSI',d:'سبز یعنی اشباع فروش (فرصت برگشت)، قرمز یعنی اشباع خرید.',run:async()=>grid((await D()).filter(r=>r.rsi!=null).sort((a,b)=>a.rsi-b.rsi).map(r=>tile(r,50-r.rsi,'RSI '+r.rsi.toFixed(0),25)))},
-{k:'s',t:'قدرت سیگنال',d:'میانگین رأی اندیکاتورها برای هر ارز.',run:async()=>grid(srt(await D(),r=>r.net).map(r=>tile(r,r.net,(r.net*100).toFixed(0),.5)))},
-{k:'v',t:'جهش حجم',d:'حجم ۶ ساعت اخیر نسبت به میانگین قبل.',run:async()=>grid(srt(await D(),r=>r.vr).map(r=>tile(r,r.vr-1,'×'+r.vr.toFixed(1),2)))},
-{k:'o',t:'نوسان',d:'میانگین دامنهٔ کندل در ۲۴ ساعت اخیر.',run:async()=>grid(srt(await D(),r=>r.vo).map(r=>tile(r,r.vo,r.vo.toFixed(2)+'٪',2)))},
-{k:'b',t:'عرض بازار',d:'چند ارز صعودی‌اند و توزیع تغییرات.',run:async()=>{const R=await D(),u=R.filter(r=>r.ch>0).length,p=u/R.length*100,B=[-10,-6,-3,-1,0,1,3,6,10],H=B.slice(0,-1).map((b,i)=>[b+' تا '+B[i+1],R.filter(r=>r.ch>=b&&r.ch<B[i+1]).length,'#249dc5']);return E.box('عرض بازار',kv('صعودی / نزولی',fa(u)+' / '+fa(R.length-u))+kv('درصد صعودی',p.toFixed(0)+'٪',p>50?'pos':'neg')+kv('میانگین RSI',(R.reduce((a,r)=>a+(r.rsi||50),0)/R.length).toFixed(0)))+E.bars([['صعودی',u,'#0ecb81'],['نزولی',R.length-u,'#f6465d']],{f:fa})+E.box('توزیع ۲۴ساعته (٪)',E.bars(H,{f:fa}))}},
-{k:'x',t:'پراکندگی',d:'محور افقی: تغییر ۲۴س، محور عمودی: RSI.',run:async()=>{const R=(await D()).filter(r=>r.rsi!=null),m=Math.max(...R.map(r=>Math.abs(r.ch)),1);return `<svg viewBox="0 0 320 220" style="width:100%;direction:ltr;border:2px solid var(--line);border-radius:12px"><line x1="160" x2="160" y1="0" y2="220" stroke="#888" stroke-dasharray="3"/><line x1="0" x2="320" y1="66" y2="66" stroke="#f6465d" stroke-dasharray="3"/><line x1="0" x2="320" y1="154" y2="154" stroke="#0ecb81" stroke-dasharray="3"/>${R.map(r=>`<circle cx="${160+r.ch/m*145}" cy="${214-r.rsi*2.08}" r="4" fill="${r.ch>=0?'#0ecb81':'#f6465d'}" opacity=".75"/>`).join('')}${R.filter(r=>r.rsi<30||r.rsi>70).map(r=>`<text x="${160+r.ch/m*145+5}" y="${214-r.rsi*2.08}" font-size="8" fill="currentColor">${r.s}</text>`).join('')}</svg><p class="note">بالا-راست: صعودی و گران؛ پایین-چپ: ریزش و ارزان.</p>`}},
-{k:'6',t:'شتاب ۶ ساعته',d:'مقایسهٔ تغییر ۶ ساعته با ۲۴ ساعته؛ ارزهایی که تازه شتاب گرفته‌اند.',run:async()=>grid(srt(await D(),r=>r.c6).map(r=>tile(r,r.c6,'۶س '+arr(r.c6),4)))},
-{k:'f',t:'فیلتر دلخواه',in:[['a','حداقل تغییر ۲۴س ٪',-100],['b','حداکثر RSI',100],['c','حداقل ضریب حجم',0]],d:'شرط‌های خودت را بده تا فقط ارزهای مطابق نشان داده شوند.',run:async v=>grid(srt((await D()).filter(r=>r.ch>=v.a&&(r.rsi??50)<=v.b&&r.vr>=v.c),r=>r.ch).map(r=>tile(r,r.ch,arr(r.ch)+' · RSI '+(r.rsi??0).toFixed(0),8)))}
-]});
+'use strict';
+if(typeof E==='undefined'||!E.reg||typeof scanData!=='function')return;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const N=(x,d=1)=>fa(+(+x).toFixed(d));
+const P=(x,d=1)=>{const r=+(+x).toFixed(d);return (r>0?'+':r<0?'−':'')+N(Math.abs(r),d)+'٪'};
+const ea=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const ema=(a,n)=>{const k=2/(n+1);let e=a[0];return a.map(v=>(e=v*k+e*(1-k)))};
+/* انتخاب تصادفی بدون تکرار پشت‌سرهم */
+const lastPick={};
+const pk=(key,a)=>{let i=Math.floor(Math.random()*a.length);if(a.length>1&&i===lastPick[key])i=(i+1+Math.floor(Math.random()*(a.length-1)))%a.length;lastPick[key]=i;return a[i]};
+
+/* ---------- محاسبهٔ شاخص‌های هر ارز از ۷۲ کندل ۱ ساعته ---------- */
+function met(r){
+  const k=r.k,n=k.length,C=k.map(x=>x[3]),lp=C[n-1];
+  const ret=h=>n>h?(lp/C[n-1-h]-1)*100:0;
+  const hi=Math.max(...k.map(x=>x[1])),lo=Math.min(...k.map(x=>x[2]));
+  const k24=k.slice(-24);
+  let mf=0,tv=0,uv=0,pv=0;
+  k24.forEach(x=>{const g=x[1]-x[2],m=g>0?((x[3]-x[2])-(x[1]-x[3]))/g:0;mf+=m*x[4];tv+=x[4];if(x[3]>=x[0])uv+=x[4];pv+=(x[1]+x[2]+x[3])/3*x[4]});
+  const v=k.map(x=>x[4]),a6=v.slice(-6).reduce((p,q)=>p+q,0)/6,b6=v.slice(0,-6).reduce((p,q)=>p+q,0)/Math.max(1,n-6)||1;
+  const y=C.slice(-24).map(Math.log),m=y.length,mx=(m-1)/2,my=y.reduce((p,q)=>p+q,0)/m;
+  let sxy=0,sxx=0,syy=0;y.forEach((q,i)=>{sxy+=(i-mx)*(q-my);sxx+=(i-mx)*(i-mx);syy+=(q-my)*(q-my)});
+  const slope=sxx?sxy/sxx*100:0,r2=sxx&&syy?sxy*sxy/(sxx*syy):0;
+  const vwap=tv?pv/tv:lp,e20=ema(C,20)[n-1];
+  const o={r,s:r.s,p:lp,c1:ret(1),c6:ret(6),c24:r.ch,c72:ret(n-1),hi,lo,hi24:Math.max(...k24.map(x=>x[1])),lo24:Math.min(...k24.map(x=>x[2])),
+    pos:hi>lo?(lp-lo)/(hi-lo):.5,flow:tv?mf/tv:0,buy:tv?uv/tv:.5,vr:a6/b6,atr:k24.reduce((p,x)=>p+(x[1]-x[2])/x[3],0)/k24.length*100,
+    slope,r2,vwap,dv:(lp/vwap-1)*100,e20,de:(lp/e20-1)*100,rsi:r.rsi,net:r.net||0,qv:k24.reduce((p,x)=>p+x[3]*x[4],0)};
+  const mom=.5*Math.tanh(o.c6/2.5)+.5*Math.tanh(o.c24/7),tr=(slope>=0?1:-1)*r2;
+  o.score=cl((.3*mom+.25*cl(o.flow*2.5,-1,1)+.2*tr+.25*cl(o.net*1.6,-1,1))*100,-100,100);
+  o.vd=o.score>45?2:o.score>15?1:o.score>-15?0:o.score>-45?-1:-2;
+  const f=o.fl=[];
+  if(o.rsi!=null&&o.rsi>72&&o.pos>.88)f.push('hot');
+  if(o.rsi!=null&&o.rsi<30&&o.pos<.15)f.push('cold');
+  if(o.c24<-1&&o.flow>.12)f.push('dpos');
+  if(o.c24>1&&o.flow<-.12)f.push('dneg');
+  if(o.vr>1.8)f.push('surge');
+  if(o.vr<.6)f.push('dry');
+  if(o.pos>.97&&o.vr>1.2)f.push('brk');
+  if(o.pos<.03&&o.vr>1.2)f.push('bkd');
+  if(Math.abs(o.dv)>Math.max(3,2.2*o.atr))f.push('ext');
+  if(o.r2<.2)f.push('chop');
+  return o;
+}
+const M=r=>r._m||(r._m=met(r));
+const load=async()=>{const rows=await scanData($('#eOut'));return rows.filter(r=>r.k&&r.k.length>=48).map(M)};
+
+/* ---------- آمار کل بازار ---------- */
+function mk(L){
+  const n=L.length,up=L.filter(m=>m.c24>=0).length,avg=L.reduce((a,m)=>a+m.c24,0)/n;
+  const byV=L.slice().sort((a,b)=>b.qv-a.qv),nb=Math.max(3,Math.round(n*.2)),big=byV.slice(0,nb),sm=byV.slice(nb);
+  const av=a=>a.length?a.reduce((p,m)=>p+m.c24,0)/a.length:0,byC=L.slice().sort((a,b)=>b.c24-a.c24);
+  return {L,n,up,dn:n-up,pu:up/n*100,avg,big:av(big),sm:av(sm),
+    hot:L.filter(m=>m.rsi>70).length,cold:L.filter(m=>m.rsi!=null&&m.rsi<30).length,
+    nh:L.filter(m=>m.pos>.9).length,nl:L.filter(m=>m.pos<.1).length,surge:L.filter(m=>m.vr>1.8).length,
+    fp:L.filter(m=>m.flow>.08).length,fn:L.filter(m=>m.flow<-.08).length,
+    lead:byC.slice(0,3),lag:byC.slice(-3).reverse(),byC,byV};
+}
+const tone=D=>D.avg>1.5&&D.pu>65?'bu':D.avg>.4&&D.pu>52?'u':D.avg<-1.5&&D.pu<35?'bd':D.avg<-.4&&D.pu<48?'d':'m';
+
+/* ---------- بانک جمله‌ها: بازار ---------- */
+const OP={
+ bu:D=>[
+  `بازار این ۲۴ ساعت سبز پررنگ است؛ ${fa(D.up)} ارز از ${fa(D.n)} ارز بالا بسته‌اند و میانگین تغییرات ${P(D.avg)} است.`,
+  `نقشه تقریباً یک‌دست سبز شده: ${fa(D.up)} ارز مثبت، فقط ${fa(D.dn)} ارز منفی و میانگین ${P(D.avg)}.`,
+  `خریدارها دست بالا را دارند؛ ${N(D.pu,0)} درصد ارزها مثبت‌اند و میانگین بازار ${P(D.avg)} جابه‌جا شده است.`,
+  `موج صعودی فقط به چند ارز محدود نیست. ${fa(D.up)} ارز از ${fa(D.n)} ارز رشد کرده‌اند و میانگین ${P(D.avg)} را نشان می‌دهد.`,
+  `حال‌وهوای بازار خوش‌بینانه است: بیشتر ارزها سبزند (${fa(D.up)} از ${fa(D.n)}) و میانگین ${P(D.avg)} ثبت شده.`],
+ u:D=>[
+  `بازار کمی به سمت صعود متمایل است؛ ${fa(D.up)} ارز از ${fa(D.n)} ارز مثبت‌اند و میانگین ${P(D.avg)} است، بی‌آنکه هیجان زیادی دیده شود.`,
+  `رنگ غالب نقشه سبز است ولی پررنگ نیست؛ میانگین ${P(D.avg)} و ${N(D.pu,0)} درصد ارزها مثبت‌اند.`,
+  `صعود ملایمی در جریان است: ${fa(D.up)} ارز رشد کرده، ${fa(D.dn)} ارز افت داشته و میانگین ${P(D.avg)} می‌شود.`,
+  `نگاه کلی مثبت اما محتاطانه است. میانگین تغییر ۲۴ ساعته ${P(D.avg)} و ${fa(D.up)} ارز سبز هستند.`,
+  `خریداران کمی جلوترند؛ ${fa(D.up)} ارز مثبت در برابر ${fa(D.dn)} ارز منفی، با میانگین ${P(D.avg)}.`],
+ bd:D=>[
+  `بازار زیر فشار فروش است؛ ${fa(D.dn)} ارز از ${fa(D.n)} ارز افت کرده‌اند و میانگین تغییرات ${P(D.avg)} است.`,
+  `نقشه قرمز پررنگی دارد: فقط ${fa(D.up)} ارز مثبت مانده و میانگین ${P(D.avg)} است.`,
+  `فروشنده‌ها این ۲۴ ساعت کنترل را در دست داشته‌اند؛ ${N(100-D.pu,0)} درصد ارزها منفی‌اند و میانگین ${P(D.avg)} است.`,
+  `ریزش فراگیر است و به چند ارز خاص محدود نمی‌شود؛ ${fa(D.dn)} ارز افت کرده و میانگین ${P(D.avg)} ثبت شده.`,
+  `حال‌وهوای بازار سنگین است: بیشتر ارزها قرمزند (${fa(D.dn)} از ${fa(D.n)}) و میانگین ${P(D.avg)} است.`],
+ d:D=>[
+  `بازار کمی به سمت نزول متمایل است؛ ${fa(D.dn)} ارز منفی و ${fa(D.up)} ارز مثبت‌اند و میانگین ${P(D.avg)} است.`,
+  `رنگ غالب قرمز است ولی ریزش عمیق نیست؛ میانگین ${P(D.avg)} و ${N(100-D.pu,0)} درصد ارزها منفی‌اند.`,
+  `افت ملایمی در جریان است: ${fa(D.dn)} ارز پایین‌تر و ${fa(D.up)} ارز بالاتر از ۲۴ ساعت پیش‌اند؛ میانگین ${P(D.avg)}.`,
+  `نگاه کلی کمی محتاطانه است. میانگین تغییر ۲۴ ساعته ${P(D.avg)} و ${fa(D.dn)} ارز قرمز هستند.`,
+  `فروشنده‌ها کمی جلوترند؛ ${fa(D.dn)} ارز منفی در برابر ${fa(D.up)} ارز مثبت، با میانگین ${P(D.avg)}.`],
+ m:D=>[
+  `بازار تکلیفش را روشن نکرده؛ ${fa(D.up)} ارز بالا و ${fa(D.dn)} ارز پایین‌اند و میانگین ${P(D.avg)} تقریباً صفر است.`,
+  `نه خریدار غالب است نه فروشنده؛ نقشه ترکیبی از سبز و قرمز است و میانگین تغییرات ${P(D.avg)} می‌شود.`,
+  `بازار در حالت تعادل است: ${N(D.pu,0)} درصد ارزها مثبت‌اند و میانگین ${P(D.avg)}؛ جهت مشخصی دیده نمی‌شود.`,
+  `رنگ‌ها قاطی‌اند و میانگین ${P(D.avg)} است؛ در چنین روزهایی انتخاب ارز مهم‌تر از جهت کل بازار است.`,
+  `حرکت کلی بازار کم‌جان است (میانگین ${P(D.avg)})، ولی بین ارزها تفاوت‌های جالبی هست که پایین‌تر می‌بینی.`]
+};
+const LD=D=>{const d=D.big-D.sm;
+  if(d>.8)return pk('ld1',[
+   `ارزهای بزرگ و پرحجم با میانگین ${P(D.big)} جلوتر از ارزهای کوچک‌ترند (${P(D.sm)}) و پول به سمت امن‌ترها رفته است.`,
+   `بین ارزها فاصله هست: پرحجم‌ترین‌ها ${P(D.big)} و بقیه فقط ${P(D.sm)}؛ نقدینگی روی نام‌های بزرگ جمع شده.`,
+   `ارزهای شاخص بهتر از آلت‌کوین‌ها عمل کرده‌اند (${P(D.big)} در برابر ${P(D.sm)})؛ بازار هنوز ریسک زیادی نمی‌پذیرد.`,
+   `قدرت اصلی دست ارزهای بزرگ است؛ آن‌ها ${P(D.big)} و ارزهای کوچک‌تر ${P(D.sm)} تغییر کرده‌اند.`]);
+  if(d<-.8)return pk('ld2',[
+   `آلت‌کوین‌ها از ارزهای بزرگ جلو افتاده‌اند (${P(D.sm)} در برابر ${P(D.big)}) و این یعنی میل به ریسک بالاتر است.`,
+   `ارزهای کوچک‌تر پرتحرک‌ترند؛ ${P(D.sm)} در برابر ${P(D.big)} برای پرحجم‌ترین‌ها. معمولاً در چنین حالتی نوسان هم بالاست.`,
+   `پول از ارزهای شاخص به سمت ارزهای کوچک‌تر چرخیده است (${P(D.sm)} در برابر ${P(D.big)}).`,
+   `ارزهای کم‌حجم‌تر بازده بهتری داشته‌اند (${P(D.sm)}) تا غول‌های بازار (${P(D.big)})؛ هیجان بیشتر، ریسک بیشتر.`]);
+  return pk('ld3',[
+   `ارزهای بزرگ و کوچک تقریباً هم‌قدم‌اند (${P(D.big)} و ${P(D.sm)})، پس اختلاف معناداری در ریسک‌پذیری دیده نمی‌شود.`,
+   `تفاوت زیادی بین ارزهای شاخص (${P(D.big)}) و بقیه (${P(D.sm)}) نیست.`,
+   `نه ارزهای بزرگ برتری دارند نه کوچک‌ها؛ هر دو گروه نزدیک به هم حرکت کرده‌اند (${P(D.big)} و ${P(D.sm)}).`,
+   `حرکت دو گروه شبیه هم است: ${P(D.big)} برای پرحجم‌ترین‌ها و ${P(D.sm)} برای باقی ارزها.`]);
+};
+const LE=D=>{const a=D.lead,b=D.lag;return pk('le',[
+  `در صدر نقشه ${a[0].s} با ${P(a[0].c24)} است و ${a[1].s} و ${a[2].s} پشت سرش‌اند؛ در سمت مقابل ${b[0].s} با ${P(b[0].c24)} بیشترین افت را دارد.`,
+  `قوی‌ترین‌ها ${a[0].s} (${P(a[0].c24)})، ${a[1].s} (${P(a[1].c24)}) و ${a[2].s} (${P(a[2].c24)}) هستند و ضعیف‌ترین ${b[0].s} با ${P(b[0].c24)}.`,
+  `${a[0].s} بیشترین رشد را ثبت کرده (${P(a[0].c24)}) و ${b[0].s} بیشترین افت را (${P(b[0].c24)}). ${a[1].s} و ${b[1].s} در رتبهٔ بعدی‌اند.`,
+  `اگر فقط یک ارز را بخواهی ببینی، ${a[0].s} با ${P(a[0].c24)} بیشترین تحرک مثبت را دارد و ${b[0].s} با ${P(b[0].c24)} ضعیف‌ترین است.`,
+  `برندهٔ این ۲۴ ساعت ${a[0].s}، ${a[1].s} و ${a[2].s}‌اند؛ بازنده‌ها ${b[0].s}، ${b[1].s} و ${b[2].s}.`])};
+const VF=D=>{
+  if(D.surge>=3)return pk('vf1',[
+   `حجم معاملات در ${fa(D.surge)} ارز از حد معمول بالاتر رفته؛ حرکت‌های همین ارزها قابل‌اعتمادتر از بقیه است.`,
+   `${fa(D.surge)} ارز جهش حجم دارند و معمولاً پول واقعی همان‌جاست؛ نمای «جهش حجم» را ببین.`,
+   `جهش حجم در ${fa(D.surge)} ارز دیده می‌شود. حرکت بدون حجم زود برمی‌گردد، ولی این‌ها پشتوانه دارند.`,
+   `در ${fa(D.surge)} ارز حجم چند برابر میانگین شده و همین‌ها بیشتر از بقیه توجه می‌خواهند.`]);
+  if(D.fp>D.fn*1.5)return pk('vf2',[
+   `جریان پول در ${fa(D.fp)} ارز مثبت است و فقط در ${fa(D.fn)} ارز منفی؛ یعنی کندل‌ها بیشتر نزدیک سقف خود بسته می‌شوند.`,
+   `فشار پول کلی به نفع خریدار است (${fa(D.fp)} ارز مثبت در برابر ${fa(D.fn)} ارز منفی).`,
+   `ورود پول به ${fa(D.fp)} ارز دیده می‌شود، در حالی که خروج پول فقط در ${fa(D.fn)} ارز است.`,
+   `از نظر جریان پول، بازار سالم‌تر از ظاهرش است: ${fa(D.fp)} ارز مثبت و ${fa(D.fn)} ارز منفی.`]);
+  if(D.fn>D.fp*1.5)return pk('vf3',[
+   `جریان پول در ${fa(D.fn)} ارز منفی است و فقط ${fa(D.fp)} ارز ورود پول دارند؛ کندل‌ها بیشتر نزدیک کف بسته می‌شوند.`,
+   `فشار پول به نفع فروشنده است (${fa(D.fn)} ارز منفی در برابر ${fa(D.fp)} ارز مثبت).`,
+   `خروج پول از ${fa(D.fn)} ارز دیده می‌شود و این روی بازار سایه انداخته است.`,
+   `از نظر جریان پول، بازار ضعیف‌تر از چیزی است که قیمت‌ها نشان می‌دهند: ${fa(D.fn)} ارز منفی و ${fa(D.fp)} ارز مثبت.`]);
+  return pk('vf4',[
+   `جریان پول متعادل است؛ ${fa(D.fp)} ارز ورود و ${fa(D.fn)} ارز خروج پول دارند.`,
+   `حجم و فشار پول حرف تازه‌ای نمی‌زنند: نه ورود چشمگیری هست نه خروج مشخصی.`,
+   `پول به‌طور یک‌طرفه جابه‌جا نمی‌شود و بین ارزها پخش شده است.`,
+   `هیچ جهش حجم قابل‌توجهی دیده نمی‌شود، پس حرکت‌های کوچک را زیاد جدی نگیر.`]);
+};
+const RK=D=>{
+  if(D.hot>=4)return pk('rk1',[
+   `${fa(D.hot)} ارز RSI بالای ۷۰ دارند؛ دنبال‌کردن قیمت در این‌ها ریسک برگشت کوتاه‌مدت را بالا می‌برد.`,
+   `چند ارز داغ شده‌اند (${fa(D.hot)} ارز با RSI بالای ۷۰). ورود دیرهنگام در آن‌ها خطرناک‌تر از معمول است.`,
+   `${fa(D.hot)} ارز در منطقهٔ اشباع خریدند؛ معمولاً بعد از چنین جاهایی استراحت یا اصلاح کوتاه می‌آید.`,
+   `هشدار ملایم: ${fa(D.hot)} ارز بیش از حد کشیده شده‌اند و تعقیب‌شان بدون حد ضرر منطقی نیست.`]);
+  if(D.cold>=4)return pk('rk2',[
+   `${fa(D.cold)} ارز زیر RSI سی‌اند و در اشباع فروش هستند؛ برگشت مقطعی ممکن است ولی تا حجم نیاید زود است.`,
+   `چند ارز بسیار ضعیف شده‌اند (${fa(D.cold)} ارز با RSI زیر ۳۰). پیش از خرید، نشانهٔ برگشت را صبر کن.`,
+   `${fa(D.cold)} ارز در اشباع فروش‌اند؛ فرصت برگشت هست ولی گرفتن چاقوی در حال سقوط خطرناک است.`,
+   `ریزش در ${fa(D.cold)} ارز به منطقهٔ اشباع فروش رسیده؛ دنبال تأیید برگشت باش نه حدس زدن کف.`]);
+  if(D.nl>=Math.max(4,D.n*.2))return pk('rk3',[
+   `${fa(D.nl)} ارز نزدیک کف بازهٔ ۷۲ ساعته‌اند؛ شکست کف با حجم می‌تواند ریزش را ادامه دهد.`,
+   `تعداد زیادی ارز (${fa(D.nl)}) کنار کف سه‌روزه ایستاده‌اند و هر شکست پایینی را جدی بگیر.`,
+   `${fa(D.nl)} ارز به کف ۷۲ ساعته چسبیده‌اند؛ یا برگشت می‌زنند یا ریزش بعدی از همین‌جا شروع می‌شود.`,
+   `فشار روی کف بازه است: ${fa(D.nl)} ارز در پایین‌ترین بخش بازهٔ سه‌روزهٔ خود هستند.`]);
+  if(D.nh>=Math.max(4,D.n*.2))return pk('rk4',[
+   `${fa(D.nh)} ارز نزدیک سقف بازهٔ ۷۲ ساعته‌اند؛ شکست سقف با حجم یعنی ادامهٔ حرکت، رد شدن بی‌حجم یعنی احتیاط.`,
+   `تعداد زیادی ارز (${fa(D.nh)}) کنار سقف سه‌روزه‌اند و حالا همه‌چیز به واکنش آن‌جا بستگی دارد.`,
+   `${fa(D.nh)} ارز روی سقف بازه‌اند؛ تعقیب آن‌ها بدون تأیید حجمی ریسک دارد.`,
+   `قدرت بالاست: ${fa(D.nh)} ارز در بخش بالایی بازهٔ سه‌روزهٔ خود هستند.`]);
+  return pk('rk5',[
+   `ارزهای خیلی داغ یا خیلی ضعیف زیاد نیستند؛ از نظر RSI بازار در محدودهٔ معقولی است.`,
+   `نشانهٔ افراط جدی دیده نمی‌شود: نه اشباع خرید گسترده‌ای هست نه اشباع فروش.`,
+   `RSI اکثر ارزها وسط محدوده است و فعلاً هشدار افراطی روشن نشده.`,
+   `هیچ ارز شاخصی در منطقهٔ افراط نیست؛ بازار از این نظر آرام‌تر از ظاهرش است.`]);
+};
+const CL=D=>pk('cl',[
+  `برای قدم بعدی روی ${D.lead[0].s} بزن تا نمودار، فشار پول و سناریوهایش را ببینی.`,
+  `روی هر کاشی بزنی تحلیل کامل همان ارز باز می‌شود؛ از ${D.lead[0].s} یا ${D.lag[0].s} شروع کن.`,
+  `اگر دنبال برگشت هستی ${D.lag[0].s} را ببین و اگر دنبال قدرت هستی ${D.lead[0].s} را.`,
+  `هر ارزی توجهت را گرفت با یک ضربه باز می‌شود و تحلیل متنی مخصوص خودش را دارد.`,
+  `این‌ها تصویر لحظه‌اند نه پیش‌بینی؛ پیش از هر تصمیمی حد ضرر را مشخص کن.`,
+  `اندازهٔ کاشی‌ها به حجم بستگی دارد؛ هرچه بزرگ‌تر، پول بیشتری در آن ارز می‌چرخد.`,
+  `با نمای «فشار پول» می‌توانی ببینی رشد قیمت پشتوانه دارد یا نه.`,
+  `برای مقایسهٔ سریع بین نمای کلی، فشار پول و جهش حجم جابه‌جا شو.`]);
+
+/* ---------- جمله‌های تحلیل هر ارز ---------- */
+function story(m,pos,tot){
+  const s=m.s,sec=[];
+  const st={
+   2:[`${s} الان از قوی‌ترین‌های نقشه است؛ ${P(m.c6)} در ۶ ساعت، ${P(m.c24)} در ۲۴ ساعت و ${P(m.c72)} در ۷۲ ساعت. اندیکاتورها و جریان پول هم‌جهت‌اند.`,
+      `تصویر ${s} روشن و صعودی است: شتاب کوتاه‌مدت (${P(m.c6)}) و روند روزانه (${P(m.c24)}) هر دو مثبت‌اند.`,
+      `خریدار در ${s} کنترل را در دست دارد. بازدهٔ ۷۲ ساعته ${P(m.c72)} و امتیاز کلی ${fa(Math.round(m.score))} از صد است.`,
+      `${s} در گروه پیشرو قرار دارد؛ هم قیمت بالا رفته (${P(m.c24)}) هم شاخص‌های ترکیبی آن را تأیید می‌کنند.`],
+   1:[`${s} متمایل به صعود است، ولی بی‌نقص نیست: ${P(m.c24)} در ۲۴ ساعت و ${P(m.c6)} در ۶ ساعت اخیر.`,
+      `نشانه‌ها برای ${s} بیشتر مثبت‌اند تا منفی (امتیاز ${fa(Math.round(m.score))}). حرکت ۷۲ ساعته ${P(m.c72)} بوده است.`,
+      `${s} آرام‌آرام بالا می‌رود؛ شتاب ۶ ساعته ${P(m.c6)} و ۲۴ ساعته ${P(m.c24)} است، بدون هیجان زیاد.`,
+      `برای ${s} سناریوی صعودی کمی محتمل‌تر است، اما هنوز به تأیید بیشتری نیاز دارد.`],
+   0:[`${s} در حالت خنثی است: ${P(m.c24)} در ۲۴ ساعت و ${P(m.c6)} در ۶ ساعت؛ هیچ طرفی برتری روشنی ندارد.`,
+      `تصویر ${s} مبهم است. امتیاز کلی ${fa(Math.round(m.score))} است و بین خریدار و فروشنده تعادل برقرار است.`,
+      `${s} فعلاً تصمیمش را نگرفته؛ بازدهٔ ۷۲ ساعته ${P(m.c72)} و شتاب کوتاه‌مدت ضعیف است.`,
+      `در ${s} جهت واضحی دیده نمی‌شود و بهتر است منتظر شکست یکی از دو سمت بازه بمانی.`],
+   '-1':[`${s} کمی ضعیف است: ${P(m.c24)} در ۲۴ ساعت و ${P(m.c6)} در ۶ ساعت اخیر، و امتیاز کلی ${fa(Math.round(m.score))}.`,
+      `نشانه‌ها برای ${s} بیشتر منفی‌اند؛ فروشنده کمی جلوتر است و بازدهٔ ۷۲ ساعته ${P(m.c72)} بوده.`,
+      `${s} زیر فشار است ولی ریزش شدیدی نیست؛ شتاب ۶ ساعته ${P(m.c6)} را زیر نظر بگیر.`,
+      `سناریوی نزولی برای ${s} کمی محتمل‌تر است، هرچند هنوز تأیید قوی ندارد.`],
+   '-2':[`${s} از ضعیف‌ترین‌های نقشه است؛ ${P(m.c6)} در ۶ ساعت، ${P(m.c24)} در ۲۴ ساعت و ${P(m.c72)} در ۷۲ ساعت.`,
+      `تصویر ${s} نزولی است: شتاب کوتاه‌مدت و روند روزانه هر دو منفی‌اند و امتیاز کلی ${fa(Math.round(m.score))} است.`,
+      `فروشنده در ${s} کنترل را دارد و بازدهٔ ۷۲ ساعته ${P(m.c72)} نشان می‌دهد فشار تازه نیست.`,
+      `${s} در گروه عقب‌مانده است؛ هم قیمت افت کرده (${P(m.c24)}) هم شاخص‌های ترکیبی آن را تأیید می‌کنند.`]
+  };
+  sec.push(['وضعیت فعلی',pk('st'+m.vd,st[m.vd])]);
+  /* پول و حجم */
+  const fb=m.flow>.15?2:m.flow>.05?1:m.flow<-.15?-2:m.flow<-.05?-1:0,fv=Math.round(m.flow*100);
+  const fl={
+   2:[`در ۲۴ ساعت گذشته کندل‌های ${s} بیشتر نزدیک سقف بسته شده‌اند (فشار پول ${P(fv,0)}) و ${N(m.buy*100,0)}٪ حجم در کندل‌های صعودی بوده؛ یعنی خریدار واقعی حضور دارد.`,
+      `جریان پول به نفع خریدار است: شاخص فشار پول ${P(fv,0)} و سهم حجم صعودی ${N(m.buy*100,0)}٪.`,
+      `پول به ${s} وارد می‌شود؛ بستهٔ کندل‌ها نزدیک سقف است و سهم حجم کندل‌های سبز ${N(m.buy*100,0)}٪ می‌شود.`],
+   1:[`فشار پول ${s} کمی مثبت است (${P(fv,0)}) و ${N(m.buy*100,0)}٪ حجم در کندل‌های صعودی بوده؛ مثبت ولی نه چشمگیر.`,
+      `جریان پول متمایل به خریدار است، با شاخص ${P(fv,0)}؛ هنوز شور و شوق جدی دیده نمی‌شود.`,
+      `خریدارها کمی فعال‌ترند (فشار پول ${P(fv,0)}، سهم حجم صعودی ${N(m.buy*100,0)}٪).`],
+   0:[`فشار پول ${s} تقریباً صفر است (${P(fv,0)})؛ نه ورود محسوسی هست نه خروج.`,
+      `جریان پول متعادل است و سهم حجم صعودی ${N(m.buy*100,0)}٪ نشان می‌دهد خریدار و فروشنده هم‌وزن‌اند.`,
+      `از نظر پول، ${s} حرف تازه‌ای ندارد؛ شاخص فشار پول ${P(fv,0)} است.`],
+   '-1':[`فشار پول ${s} کمی منفی است (${P(fv,0)}) و فقط ${N(m.buy*100,0)}٪ حجم در کندل‌های صعودی بوده.`,
+      `جریان پول کمی به سمت فروشنده خم شده است، با شاخص ${P(fv,0)}.`,
+      `فروشنده‌ها اندکی فعال‌ترند؛ شاخص فشار پول ${P(fv,0)} و سهم حجم صعودی ${N(m.buy*100,0)}٪ است.`],
+   '-2':[`کندل‌های ${s} بیشتر نزدیک کف بسته شده‌اند (فشار پول ${P(fv,0)}) و تنها ${N(m.buy*100,0)}٪ حجم صعودی بوده؛ پول در حال خروج است.`,
+      `جریان پول به نفع فروشنده است: شاخص ${P(fv,0)} و سهم حجم صعودی ${N(m.buy*100,0)}٪.`,
+      `خروج پول از ${s} واضح است؛ بستهٔ کندل‌ها نزدیک کف و شاخص فشار پول ${P(fv,0)} می‌شود.`]
+  };
+  const vl=m.vr>1.8?pk('vl1',[`حجم ۶ ساعت اخیر ${N(m.vr,1)} برابر میانگین است؛ حرکت فعلی با حجم همراه است.`,`جهش حجم ${N(m.vr,1)} برابری دیده می‌شود و حرکت فعلی را جدی‌تر می‌کند.`,`معاملات ۶ ساعت اخیر ${N(m.vr,1)} برابر حالت عادی است؛ علاقهٔ بازار به این ارز بالا رفته.`]):
+   m.vr<.6?pk('vl2',[`حجم فقط ${N(m.vr*100,0)}٪ میانگین قبلی است؛ بی‌حجمی اعتبار هر حرکتی را کم می‌کند.`,`معاملات کم‌جان است (${N(m.vr*100,0)}٪ حالت عادی) و شکست‌ها در این وضعیت زود برمی‌گردند.`,`بازار این ارز خلوت است و حجم به ${N(m.vr*100,0)}٪ میانگین افتاده؛ احتیاط کن.`]):
+   pk('vl3',[`حجم در محدودهٔ عادی است (${N(m.vr,1)} برابر میانگین).`,`ورود یا خروج غیرعادی حجم دیده نمی‌شود؛ نسبت حجم ${N(m.vr,1)} است.`,`حجم معاملات نرمال است و پیام خاصی نمی‌دهد (${N(m.vr,1)} برابر).`]);
+  sec.push(['پول و حجم چه می‌گویند',pk('fl'+fb,fl[fb])+' '+vl]);
+  /* ساختار */
+  const ps=m.pos>.8?pk('ps1',[`قیمت در ${N(m.pos*100,0)}٪ بالای بازهٔ ۷۲ ساعته (از ${fmt(m.lo)} تا ${fmt(m.hi)}) قرار دارد و نزدیک سقف است.`,`${s} در بخش بالایی بازهٔ سه‌روزه است (${N(m.pos*100,0)}٪ از کف تا سقف) و سقف ${fmt(m.hi)} مانع بعدی است.`,`موقعیت قیمت ${N(m.pos*100,0)}٪ بازه است؛ یعنی کف ${fmt(m.lo)} دور و سقف ${fmt(m.hi)} نزدیک است.`]):
+   m.pos<.2?pk('ps2',[`قیمت فقط ${N(m.pos*100,0)}٪ بالاتر از کف بازهٔ ۷۲ ساعته (${fmt(m.lo)}) است و به کف نزدیک است.`,`${s} در بخش پایینی بازهٔ سه‌روزه است (${N(m.pos*100,0)}٪)؛ کف ${fmt(m.lo)} حکم حمایت فوری دارد.`,`موقعیت قیمت ${N(m.pos*100,0)}٪ بازه است؛ سقف ${fmt(m.hi)} دور و کف ${fmt(m.lo)} نزدیک است.`]):
+   pk('ps3',[`قیمت وسط بازهٔ ۷۲ ساعته است (${N(m.pos*100,0)}٪ از ${fmt(m.lo)} تا ${fmt(m.hi)}) و فاصله‌اش با هر دو لبه زیاد است.`,`${s} در میانهٔ بازه حرکت می‌کند (${N(m.pos*100,0)}٪)؛ هنوز به هیچ‌کدام از سقف ${fmt(m.hi)} و کف ${fmt(m.lo)} نرسیده.`,`موقعیت قیمت ${N(m.pos*100,0)}٪ بازه است؛ نه به سقف نزدیک است نه به کف.`]);
+  const tq=m.r2>.6?pk('tq1',[`روند ۲۴ ساعت اخیر تمیز و منظم است (کیفیت روند ${N(m.r2*100,0)}٪).`,`حرکت ${s} نسبتاً خطی بوده و کیفیت روند ${N(m.r2*100,0)}٪ است.`,`شیب روند در ۲۴ ساعت اخیر پایدار است (${N(m.r2*100,0)}٪)، نه پرنوسان و بی‌نظم.`]):
+   m.r2<.25?pk('tq2',[`حرکت اخیر بی‌نظم و رنج‌گونه است (کیفیت روند ${N(m.r2*100,0)}٪)؛ اندیکاتورهای روندی این‌جا کم‌اعتبارترند.`,`روند مشخصی وجود ندارد (${N(m.r2*100,0)}٪) و قیمت بیشتر بالا و پایین می‌شود.`,`کیفیت روند پایین است (${N(m.r2*100,0)}٪)؛ سیگنال‌های شکست در چنین شرایطی بیشتر کاذب‌اند.`]):
+   pk('tq3',[`روند متوسطی در جریان است (کیفیت ${N(m.r2*100,0)}٪).`,`روند ۲۴ ساعته نه خیلی تمیز است نه بی‌نظم (${N(m.r2*100,0)}٪).`,`کیفیت روند ${N(m.r2*100,0)}٪ است؛ قابل‌اتکا ولی نه محکم.`]);
+  const vw=m.dv>=0?pk('vw1',[`قیمت ${N(Math.abs(m.dv),1)}٪ بالاتر از میانگین وزنی حجم (VWAP) ${fmt(m.vwap)} است و خریداران میانگین ۲۴ ساعته را پشت سر گذاشته‌اند.`,`${s} بالای VWAP یعنی ${fmt(m.vwap)} معامله می‌شود، با ${N(Math.abs(m.dv),1)}٪ فاصله.`,`خط VWAP روی ${fmt(m.vwap)} است و قیمت ${N(Math.abs(m.dv),1)}٪ بالای آن قرار دارد.`]):
+   pk('vw2',[`قیمت ${N(Math.abs(m.dv),1)}٪ پایین‌تر از VWAP یعنی ${fmt(m.vwap)} است و بیشتر خریداران ۲۴ ساعت اخیر در ضرراند.`,`${s} زیر میانگین وزنی حجم (${fmt(m.vwap)}) است، با ${N(Math.abs(m.dv),1)}٪ فاصله.`,`خط VWAP روی ${fmt(m.vwap)} است و قیمت ${N(Math.abs(m.dv),1)}٪ زیر آن مانده.`]);
+  sec.push(['ساختار و موقعیت',ps+' '+tq+' '+vw]);
+  /* ریسک */
+  const RS={
+   hot:[`RSI برابر ${N(m.rsi,0)} و قیمت نزدیک سقف است؛ احتمال استراحت یا اصلاح کوتاه بالا رفته.`,`${s} داغ شده (RSI ${N(m.rsi,0)}). ورود دیرهنگام ریسک برگشت دارد.`],
+   cold:[`RSI برابر ${N(m.rsi,0)} و قیمت کنار کف است؛ برگشت مقطعی ممکن است ولی بدون تأیید زود است.`,`${s} در اشباع فروش است (RSI ${N(m.rsi,0)}). منتظر نشانهٔ برگشت بمان نه حدس کف.`],
+   dpos:[`واگرایی مثبت: قیمت ۲۴ ساعت افت کرده ولی پول وارد شده؛ ممکن است فروش رو به پایان باشد.`,`قیمت پایین آمده اما فشار پول مثبت است و این می‌تواند نشانهٔ جمع‌آوری آرام باشد.`],
+   dneg:[`واگرایی منفی: قیمت بالا رفته ولی فشار پول منفی است؛ رشد پشتوانهٔ کافی ندارد.`,`رشد قیمت با خروج پول همراه است و این ترکیب معمولاً پایدار نیست.`],
+   surge:[`جهش حجم هم فرصت است هم خطر؛ جهت کندل‌های پرحجم را بررسی کن.`,`حجم غیرعادی بالاست و نوسان ناگهانی را محتمل‌تر می‌کند.`],
+   dry:[`بی‌حجمی باعث می‌شود شکست‌ها کاذب باشند و حد ضرر راحت‌تر بخورد.`,`حجم کم یعنی هر سفارش درشتی می‌تواند قیمت را جابه‌جا کند.`],
+   brk:[`قیمت روی سقف سه‌روزه با حجم بالا است؛ اگر کندل بالای سقف بسته شود، شکست معتبرتر می‌شود.`,`شکست سقف با حجم در جریان است؛ بستهٔ کندل ۱ ساعته تعیین‌کننده است.`],
+   bkd:[`قیمت روی کف سه‌روزه با حجم بالا است؛ بسته شدن زیر کف ضعف را تأیید می‌کند.`,`شکست کف با حجم در جریان است و بستهٔ کندل ۱ ساعته مهم است.`],
+   ext:[`قیمت ${N(Math.abs(m.dv),1)}٪ از VWAP دور است؛ فاصلهٔ زیاد معمولاً با بازگشت به میانگین جبران می‌شود.`,`کشیدگی نسبت به میانگین زیاد است (${N(Math.abs(m.dv),1)}٪ از VWAP) و ورود جدید ریسک بالاتری دارد.`],
+   chop:[`بازار این ارز رنج و بی‌نظم است و سیگنال‌های روندی را زیاد جدی نگیر.`,`بی‌نظمی قیمت زیاد است؛ حد ضرر باریک اینجا زود می‌خورد.`]
+  };
+  const rs=m.fl.filter(f=>RS[f]).slice(0,3).map(f=>pk('rs'+f,RS[f]));
+  sec.push(['ریسک‌ها و نکته‌ها',rs.length?rs.join(' '):pk('rs0',[`نشانهٔ افراطی یا واگرایی خاصی دیده نمی‌شود؛ نوسان متوسط ساعتی حدود ${N(m.atr,2)}٪ است.`,`هشدار ویژه‌ای روشن نیست و میانگین دامنهٔ کندل ${N(m.atr,2)}٪ است؛ حد ضرر را بر همین اساس بچین.`,`ریسک خاصی در داده‌ها نیست، فقط نوسان ساعتی (${N(m.atr,2)}٪) را در اندازهٔ پوزیشن لحاظ کن.`])]);
+  /* سناریوها */
+  const up=m.hi24,dn=m.lo24,mid=m.vwap;
+  const sc=m.vd>=1?[`اگر ${s} بالای ${fmt(up)} با حجم بسته شود، ادامهٔ صعود محتمل‌تر می‌شود. برگشت زیر ${fmt(mid)} نشانهٔ ضعف خریدار است و ${fmt(dn)} اولین حمایت جدی است.`,
+     `سناریوی اصلی ادامهٔ صعود تا ${fmt(up)} است؛ تا وقتی قیمت بالای ${fmt(mid)} بماند ساختار سالم می‌ماند و زیر ${fmt(dn)} فرض صعودی باطل می‌شود.`,
+     `برای ادامهٔ حرکت، عبور از ${fmt(up)} لازم است. اگر برگردد، ${fmt(mid)} و بعد ${fmt(dn)} محدودهٔ حمایتی‌اند.`]:
+    m.vd<=-1?[`اگر ${s} زیر ${fmt(dn)} بسته شود، ادامهٔ ریزش محتمل‌تر است. بازگشت بالای ${fmt(mid)} نشانهٔ بهبود است و ${fmt(up)} مقاومت اصلی می‌ماند.`,
+     `سناریوی اصلی ادامهٔ افت تا ${fmt(dn)} است؛ تا وقتی قیمت زیر ${fmt(mid)} بماند فشار نزولی ادامه دارد و بالای ${fmt(up)} فرض نزولی باطل می‌شود.`,
+     `برای ادامهٔ ریزش، شکست ${fmt(dn)} لازم است. اگر برگردد، ${fmt(mid)} و بعد ${fmt(up)} مقاومت‌اند.`]:
+    [`قیمت بین ${fmt(dn)} و ${fmt(up)} در رفت‌وآمد است؛ شکست هر طرف با حجم، جهت بعدی را مشخص می‌کند و ${fmt(mid)} خط میانی است.`,
+     `تا وقتی ${s} بین ${fmt(dn)} و ${fmt(up)} است، بازی رنج است؛ از لبه‌ها واکنش بگیر و وسط بازه وارد نشو.`,
+     `منتظر خروج از بازهٔ ${fmt(dn)} تا ${fmt(up)} بمان؛ ${fmt(mid)} نقطهٔ تعادل ۲۴ ساعته است.`];
+  sec.push(['سناریوها',pk('sc'+Math.sign(m.vd),sc)]);
+  const cf=Math.abs(m.score)>45?'بالا':Math.abs(m.score)>15?'متوسط':'کم';
+  sec.push(['جمع‌بندی',pk('sm'+cf,[`اطمینان این برداشت ${cf} است. این تحلیل بر پایهٔ ۷۲ کندل ۱ ساعته و آموزشی است و ${s} رتبهٔ ${fa(pos+1)} از ${fa(tot)} را دارد.`,`درجهٔ اطمینان ${cf}؛ داده‌ها فقط سه روز اخیر را پوشش می‌دهند، پس تصمیم نهایی را با تایم‌فریم بالاتر و حد ضرر بسنج.`,`خلاصه: امتیاز ${fa(Math.round(m.score))} و اطمینان ${cf}. این تصویر لحظه‌ای است و توصیهٔ مالی نیست.`])]);
+  return sec;
+}
+
+/* ---------- ساخت HTML ---------- */
+const ST={sym:null,order:[],rows:[],ct:'c',n:48,host:null,back:null,pos:0};
+const stepT=(t,cls)=>`<p class="hmx-n hmx-wait ${cls||''}" data-hmstep data-hmtype="${ea(t)}"></p>`;
+const stepH=(h,cls)=>`<div class="hmx-wait ${cls||''}" data-hmstep>${h}</div>`;
+const wrap=a=>`<div class="hmx-wrap">${a.join('')}</div>`;
+const autoplay=()=>setTimeout(()=>{const w=document.querySelector('.hmx-wrap:not([data-hmp])');if(w)play(w)},30);
+
+const spark=r=>{const c=r.k.slice(-48).map(x=>x[3]),mn=Math.min(...c),mx=Math.max(...c),rg=mx-mn||1;
+  return `<svg viewBox="0 0 60 20" preserveAspectRatio="none" class="hmx-sp" aria-hidden="true"><polyline points="${c.map((y,i)=>(i*60/(c.length-1)).toFixed(1)+','+(18-(y-mn)/rg*16).toFixed(1)).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/></svg>`};
+const bgc=(x,s)=>`rgba(${x>=0?'14,203,129':'246,70,93'},${(.16+Math.min(1,Math.abs(x)/s)*.58).toFixed(2)})`;
+const tile=(m,v,t,s)=>`<div class="hmx-t" role="button" tabindex="0" data-hmx="${m.s}" style="background:${bgc(v,s)}"><b>${m.s}</b><span class="num">${t}</span>${spark(m.r)}</div>`;
+const grid=a=>a.length?`<div class="hmx-g">${a.join('')}</div>`:'<p class="note">موردی پیدا نشد.</p>';
+
+function treemap(L){
+  const it=L.map(m=>({m,w:Math.sqrt(Math.max(m.qv,1))})).sort((a,b)=>b.w-a.w);if(!it.length)return '';
+  const W=100,H=innerWidth<700?125:62,tot=it.reduce((a,b)=>a+b.w,0),sc=W*H/tot;it.forEach(b=>b.a=b.w*sc);
+  let x=0,y=0,w=W,h=H,row=[],rest=it.slice();const R=[];
+  const sm=r=>r.reduce((a,b)=>a+b.a,0);
+  const worst=(r,s)=>{const t=sm(r),mx=Math.max(...r.map(b=>b.a)),mn=Math.min(...r.map(b=>b.a));return Math.max(s*s*mx/(t*t),t*t/(s*s*mn))};
+  const lay=r=>{const t=sm(r);
+    if(w>=h){const rw=t/h;let yy=y;r.forEach(b=>{const bh=b.a/rw;R.push({b,x,y:yy,w:rw,h:bh});yy+=bh});x+=rw;w-=rw}
+    else{const rh=t/w;let xx=x;r.forEach(b=>{const bw=b.a/rh;R.push({b,x:xx,y,w:bw,h:rh});xx+=bw});y+=rh;h-=rh}};
+  while(rest.length){const s=Math.min(w,h),b=rest[0];if(!row.length||worst(row.concat(b),s)<=worst(row,s)){row.push(b);rest.shift()}else{lay(row);row=[]}}
+  if(row.length)lay(row);
+  return `<div class="hmx-tm" style="aspect-ratio:${W}/${H}">`+R.map(q=>{const m=q.b.m,ar=q.w*q.h/(W*H)*100,big=ar>5,mid=ar>1.6;
+    return `<div class="hmx-q" role="button" tabindex="0" data-hmx="${m.s}" style="left:${(q.x/W*100).toFixed(2)}%;top:${(q.y/H*100).toFixed(2)}%;width:${(q.w/W*100).toFixed(2)}%;height:${(q.h/H*100).toFixed(2)}%"><div class="hmx-qi" style="background:${bgc(m.c24,6)}"><b style="font-size:${big?15:mid?12:10}px">${m.s}</b>${mid?`<span class="num" dir="ltr">${P(m.c24)}</span>`:''}${big?`<span class="num hmx-qp" dir="ltr">${fmt(m.p)}</span>`:''}</div></div>`}).join('')+'</div>';
+}
+const top5=(t,a,f)=>`<div class="hmx-box"><b>${t}</b>${a.map(m=>`<button type="button" class="hmx-r" data-hmx="${m.s}"><span>${m.s}</span><span class="num" dir="ltr">${f(m)}</span></button>`).join('')}</div>`;
+
+async function overview(){
+  const L=await load(),D=mk(L);ST.rows=L;ST.order=D.byV.map(m=>m.s);
+  const t=tone(D),p1=pk('op'+t,OP[t](D))+' '+LD(D),p2=LE(D)+' '+VF(D),p3=RK(D)+' '+CL(D);
+  const bar=`<div class="hmx-bar" aria-hidden="true"><i class="b" style="width:${D.pu.toFixed(1)}%"></i><i class="r" style="width:${(100-D.pu).toFixed(1)}%"></i></div><div class="hmx-cnt"><span><b class="num">${fa(D.up)}</b> صعودی</span><span><b class="num">${fa(D.dn)}</b> نزولی</span><span>میانگین <b class="num" dir="ltr">${P(D.avg,2)}</b></span></div>`;
+  const lists=`<div class="hmx-cols">${top5('بیشترین رشد',D.byC.slice(0,5),m=>P(m.c24))}${top5('بیشترین ریزش',D.byC.slice(-5).reverse(),m=>P(m.c24))}${top5('جهش حجم',L.slice().sort((a,b)=>b.vr-a.vr).slice(0,5),m=>'×'+N(m.vr,1))}</div>`;
+  const h=wrap([stepT(p1),stepH(bar+treemap(D.byV.slice(0,60))+'<div class="hmx-lg"><span>−۶٪</span><i></i><span>+۶٪</span></div>'),stepT(p2),stepH(lists),stepT(p3)]);
+  autoplay();return h;
+}
+/* نماهای شبکه‌ای: هر کدام با جمله‌های تازهٔ خودش */
+function gview(o){return async()=>{const L=await load(),D=mk(L),S=L.slice().sort((a,b)=>o.s(b)-o.s(a));ST.rows=L;ST.order=S.map(m=>m.s);
+  const h=wrap([stepT(pk('g'+o.k,o.lead(D,S))),stepH(grid(S.map(m=>tile(m,o.v(m),o.t(m),o.sc))))]);autoplay();return h}}
+const join=a=>a.map(m=>m.s).join('، ');
+const VIEWS=[
+ {k:'o',t:'نمای کلی',d:['حجم هر ارز اندازهٔ کاشی را تعیین می‌کند و تغییر ۲۴ ساعته رنگش را؛ بالای صفحه هم برداشت متنی بازار را می‌خوانی.','تصویر یک‌جای بازار با اندازهٔ حجمی و رنگ تغییرات؛ هر کاشی را بزنی تحلیل خودش باز می‌شود.','اینجا بازار را از بالا نگاه می‌کنی: بزرگ‌تر یعنی پول بیشتر، سبزتر یعنی رشد بیشتر.','نمای اصلی با خلاصهٔ نوشتاری، تری‌مپ حجمی و فهرست‌های برتر.'],run:overview},
+ {k:'u',t:'رشد و ریزش',d:['همهٔ ارزها از بیشترین رشد تا بیشترین ریزش ۲۴ ساعته به‌همراه نمودار کوچک.','رتبه‌بندی ۲۴ ساعته با نمودار ۴۸ ساعتهٔ هر ارز؛ بزن تا عمیق‌تر بشوی.','ببین چه کسی جلو است و چه کسی عقب مانده، همراه با شکل حرکت هر ارز.'],
+  run:gview({k:'u',s:m=>m.c24,v:m=>m.c24,t:m=>(m.c24>=0?'▲ ':'▼ ')+N(Math.abs(m.c24),1)+'٪',sc:8,lead:(D,S)=>[
+   `بالاترین رشد را ${S[0].s} با ${P(S[0].c24)} دارد و پایین‌ترین را ${S.at(-1).s} با ${P(S.at(-1).c24)}؛ فاصلهٔ این دو ${N(S[0].c24-S.at(-1).c24,1)} درصد است.`,
+   `از ${fa(D.n)} ارز، ${fa(D.up)} تا مثبت‌اند. ${S[0].s} و ${S[1].s} جلودارند و ${S.at(-1).s} عقب‌ترین است.`,
+   `پراکندگی بازار از ${P(S.at(-1).c24)} تا ${P(S[0].c24)} است؛ هرچه این فاصله بیشتر، انتخاب ارز مهم‌تر.`]})},
+ {k:'f',t:'فشار پول',d:['شاخص فشار پول نشان می‌دهد کندل‌ها نزدیک سقف بسته می‌شوند یا کف؛ سبز یعنی ورود پول.','اینجا رشد قیمت را با پشتوانهٔ پول می‌سنجی؛ ارز سبز با فشار پول مثبت قابل‌اعتمادتر است.','بر پایهٔ محل بستهٔ کندل‌ها و حجم، ورود یا خروج پول را در ۲۴ ساعت اخیر می‌بینی.'],
+  run:gview({k:'f',s:m=>m.flow,v:m=>m.flow,t:m=>'پول '+P(m.flow*100,0),sc:.25,lead:(D,S)=>[
+   `بیشترین ورود پول به ${join(S.slice(0,3))} است و بیشترین خروج از ${join(S.slice(-3).reverse())}؛ در کل ${fa(D.fp)} ارز مثبت و ${fa(D.fn)} ارز منفی‌اند.`,
+   `${S[0].s} با فشار پول ${P(S[0].flow*100,0)} پیشتاز است، در مقابل ${S.at(-1).s} با ${P(S.at(-1).flow*100,0)} بیشترین فشار فروش را دارد.`,
+   `اگر قیمت رشد کرده ولی پول وارد نشده باشد، اعتمادش کمتر است؛ همین نما کمک می‌کند آن‌ها را تشخیص بدهی. الان ${fa(D.fp)} ارز ورود پول دارند.`]})},
+ {k:'v',t:'جهش حجم',d:['نسبت حجم ۶ ساعت اخیر به میانگین قبلی؛ عدد بالا یعنی ورود ناگهانی توجه بازار.','ارزهایی را پیدا کن که ناگهان پرمعامله شده‌اند؛ این‌ها معمولاً نوسان بعدی را می‌سازند.','حجم غیرعادی اغلب پیش از حرکت بزرگ می‌آید؛ اینجا ضریبش را می‌بینی.'],
+  run:gview({k:'v',s:m=>m.vr,v:m=>m.vr-1,t:m=>'×'+N(m.vr,1),sc:2,lead:(D,S)=>D.surge===0?[`فعلاً هیچ ارزی جهش حجم محسوسی ندارد؛ بالاترین ضریب ${S[0].s} با ${N(S[0].vr,1)} برابر است و بازار نسبتاً آرام معامله می‌شود.`,`حجم‌ها در محدودهٔ عادی‌اند. ${S[0].s} با ${N(S[0].vr,1)} برابر کمی از بقیه بالاتر است ولی هنوز جهش حساب نمی‌شود.`,`بی‌حجمی نسبی بر بازار حاکم است؛ تا وقتی حجم نیاید، شکست‌ها و حرکت‌های کوچک را جدی نگیر. بیشترین ضریب مال ${S[0].s} (${N(S[0].vr,1)} برابر) است.`]:[
+   `بیشترین جهش حجم برای ${S[0].s} (${N(S[0].vr,1)} برابر) است و بعد ${S[1].s} و ${S[2].s}؛ در کل ${fa(D.surge)} ارز بالای ۱٫۸ برابر هستند.`,
+   `${fa(D.surge)} ارز حجم غیرعادی دارند. ${S[0].s} با ${N(S[0].vr,1)} برابر در صدر است و ${S.at(-1).s} با ${N(S.at(-1).vr,1)} خلوت‌ترین.`,
+   `حجم فقط وقتی معنا دارد که با جهت قیمت جمع شود؛ ${S[0].s} را با ${P(S[0].c24)} تغییر ۲۴ ساعته کنار این ضریب ببین.`]})},
+ {k:'s',t:'قدرت ترکیبی',d:['امتیاز ترکیبی از شتاب قیمت، فشار پول، کیفیت روند و رأی اندیکاتورها؛ از منفی صد تا مثبت صد.','چهار منبع را به یک عدد رساندیم تا ارزهای واقعاً قوی را بدون حدس پیدا کنی.','قدرت ترکیبی یعنی هم قیمت، هم پول و هم اندیکاتورها یک حرف می‌زنند.'],
+  run:gview({k:'s',s:m=>m.score,v:m=>m.score/100,t:m=>fa(Math.round(m.score)),sc:.6,lead:(D,S)=>[
+   `قوی‌ترین امتیاز ترکیبی برای ${S[0].s} با ${fa(Math.round(S[0].score))} است و ضعیف‌ترین ${S.at(-1).s} با ${fa(Math.round(S.at(-1).score))}.`,
+   `${fa(S.filter(m=>m.vd>=1).length)} ارز در منطقهٔ صعودی و ${fa(S.filter(m=>m.vd<=-1).length)} ارز در منطقهٔ نزولی‌اند؛ سر صف ${join(S.slice(0,3))} ایستاده‌اند.`,
+   `وقتی امتیاز بالا و فشار پول مثبت باشد، اعتماد بیشتر است. اینجا ${S[0].s} و ${S[1].s} بهترین ترکیب را دارند.`]})},
+ {k:'p',t:'موقعیت در بازه',d:['صفر یعنی کف سه‌روزه و صد یعنی سقف؛ نشان می‌دهد هر ارز کجای دامنهٔ اخیر ایستاده.','قیمت نزدیک سقف یا کف بازهٔ ۷۲ ساعته چقدر است؟ برای یافتن شکست‌ها و برگشت‌ها مفید است.','اینجا فاصلهٔ هر ارز از کف و سقف سه‌روزه را می‌بینی.'],
+  run:gview({k:'p',s:m=>m.pos,v:m=>m.pos-.5,t:m=>N(m.pos*100,0)+'٪',sc:.5,lead:(D,S)=>[
+   `${fa(D.nh)} ارز در ده درصد بالای بازه‌اند و ${fa(D.nl)} ارز در ده درصد پایین؛ ${S[0].s} نزدیک‌ترین به سقف است.`,
+   `نزدیک سقف: ${join(S.slice(0,3))}. نزدیک کف: ${join(S.slice(-3).reverse())}. این‌ها جاهایی‌اند که شکست یا برگشت اتفاق می‌افتد.`,
+   `بازهٔ سه‌روزه مثل یک قاب است؛ ${S[0].s} به لبهٔ بالا و ${S.at(-1).s} به لبهٔ پایین چسبیده‌اند.`]})},
+ {k:'r',t:'RSI',d:['سبز یعنی اشباع فروش (احتمال برگشت)، قرمز یعنی اشباع خرید (احتمال استراحت).','نقشهٔ RSI را برعکس بخوان: هرچه سبزتر ضعیف‌تر شده و هرچه قرمزتر داغ‌تر.','RSI ۱۴ ساعته؛ زیر ۳۰ اشباع فروش و بالای ۷۰ اشباع خرید.'],
+  run:gview({k:'r',s:m=>-(m.rsi==null?50:m.rsi),v:m=>50-(m.rsi==null?50:m.rsi),t:m=>'RSI '+(m.rsi==null?'—':fa(Math.round(m.rsi))),sc:25,lead:(D,S)=>[
+   `${fa(D.cold)} ارز زیر ۳۰ و ${fa(D.hot)} ارز بالای ۷۰ هستند؛ ضعیف‌ترین ${S[0].s} با RSI ${N(S[0].rsi,0)} و داغ‌ترین ${S.at(-1).s} با ${N(S.at(-1).rsi,0)} است.`,
+   `RSI اکثر بازار در میانه است. ${S[0].s} نزدیک‌ترین به اشباع فروش و ${S.at(-1).s} نزدیک‌ترین به اشباع خرید است.`,
+   `RSI تنها نشان می‌دهد حرکت چقدر کشیده شده؛ ${S.at(-1).s} (${N(S.at(-1).rsi,0)}) را با فشار پولش مقایسه کن.`]})},
+ {k:'a',t:'شتاب ۶ ساعته',d:['تغییر ۶ ساعت اخیر؛ ارزهایی که تازه شتاب گرفته‌اند یا تازه ترمز کرده‌اند.','شتاب کوتاه‌مدت را از روند روزانه جدا می‌کند تا حرکت‌های تازه را زودتر ببینی.','نمای حرکت‌های تازه: هرچه قدرتمندتر، همین چند ساعت اخیر بیشتر تکان خورده.'],
+  run:gview({k:'a',s:m=>m.c6,v:m=>m.c6,t:m=>'۶س '+P(m.c6),sc:4,lead:(D,S)=>[
+   `در ۶ ساعت اخیر ${S[0].s} با ${P(S[0].c6)} بیشترین شتاب مثبت و ${S.at(-1).s} با ${P(S.at(-1).c6)} بیشترین فشار منفی را داشته‌اند.`,
+   `شتاب تازه یعنی ماجرا هنوز ادامه دارد؛ ${join(S.slice(0,3))} در همین چند ساعت جلو افتاده‌اند.`,
+   `${fa(S.filter(m=>m.c6>0&&m.c24<0).length)} ارز در ۲۴ ساعت منفی‌اند ولی در ۶ ساعت اخیر مثبت شده‌اند؛ این‌ها اولین نشانه‌های برگشت‌اند.`]})},
+ {k:'n',t:'نوسان',d:['میانگین دامنهٔ کندل ۱ ساعته؛ برای تعیین اندازهٔ پوزیشن و حد ضرر لازم است.','هرچه نوسان بالاتر، حد ضرر باید دورتر و حجم پوزیشن کوچک‌تر باشد.','اینجا می‌بینی کدام ارز آرام و کدام پرتلاطم است.'],
+  run:gview({k:'n',s:m=>m.atr,v:m=>m.atr,t:m=>N(m.atr,2)+'٪',sc:3,lead:(D,S)=>[
+   `پرنوسان‌ترین ${S[0].s} با میانگین دامنهٔ ${N(S[0].atr,2)}٪ در هر کندل است و آرام‌ترین ${S.at(-1).s} با ${N(S.at(-1).atr,2)}٪.`,
+   `نسبت پرنوسان‌ترین به آرام‌ترین ${N(S[0].atr/(S.at(-1).atr||1),1)} برابر است؛ اندازهٔ پوزیشن‌ها نباید برابر باشد.`,
+   `نوسان بالا هم فرصت می‌سازد هم حد ضرر را می‌خورد؛ ${S[0].s} را فقط با حجم کم و حد ضرر دورتر بررسی کن.`]})},
+ {k:'b',t:'عرض بازار',d:['چند ارز صعودی‌اند و توزیع تغییرات چگونه است.','سلامت بازار را از روی تعداد ارزهای هم‌جهت می‌سنجی، نه فقط چند ارز بزرگ.','توزیع تغییرات ۲۴ ساعته و شمار صعودی و نزولی‌ها.'],
+  run:async()=>{const L=await load(),D=mk(L),u=D.up,p=D.pu,B=[-10,-6,-3,-1,0,1,3,6,10],Hh=B.slice(0,-1).map((b,i)=>[b+' تا '+B[i+1],L.filter(m=>m.c24>=b&&m.c24<B[i+1]).length,'#249dc5']);
+   ST.rows=L;ST.order=D.byV.map(m=>m.s);
+   const lead=pk('gb',[`${N(p,0)} درصد ارزها صعودی‌اند. هرچه این عدد از ۵۰ دورتر باشد، حرکت فراگیرتر است.`,`عرض بازار ${p>60?'قوی':p<40?'ضعیف':'متعادل'} است: ${fa(u)} ارز بالا و ${fa(D.dn)} ارز پایین.`,`پهنای حرکت را ببین: ${fa(u)} از ${fa(D.n)} ارز صعودی‌اند و میانگین RSI ${N(L.reduce((a,m)=>a+(m.rsi||50),0)/L.length,0)} است.`]);
+   const h=wrap([stepT(lead),stepH(E.box('عرض بازار',kv('صعودی / نزولی',fa(u)+' / '+fa(D.dn))+kv('درصد صعودی',N(p,0)+'٪',p>50?'pos':'neg')+kv('میانگین RSI',N(L.reduce((a,m)=>a+(m.rsi||50),0)/L.length,0))+kv('نزدیک سقف / کف',fa(D.nh)+' / '+fa(D.nl)))+E.bars([['صعودی',u,'#0ecb81'],['نزولی',D.dn,'#f6465d']],{f:fa})+E.box('توزیع ۲۴ ساعته (٪)',E.bars(Hh,{f:fa})))]);autoplay();return h}},
+ {k:'x',t:'پراکندگی',d:['محور افقی تغییر ۲۴ ساعت و محور عمودی RSI؛ هر نقطه یک ارز است.','بالا-راست: صعودی و داغ. پایین-چپ: ریزشی و ارزان.','نقشهٔ دو بعدی تغییر و RSI برای دیدن خوشه‌ها و ارزهای دورافتاده.'],
+  run:async()=>{const L=(await load()).filter(m=>m.rsi!=null),mx=Math.max(...L.map(m=>Math.abs(m.c24)),1);ST.rows=L;ST.order=L.map(m=>m.s);
+   const svg=`<svg viewBox="0 0 320 220" style="width:100%;direction:ltr;border:1.5px solid rgba(128,128,128,.5);border-radius:12px"><line x1="160" x2="160" y1="0" y2="220" stroke="#888" stroke-dasharray="3"/><line x1="0" x2="320" y1="66" y2="66" stroke="#f6465d" stroke-dasharray="3"/><line x1="0" x2="320" y1="154" y2="154" stroke="#0ecb81" stroke-dasharray="3"/>${L.map(m=>`<circle cx="${(160+m.c24/mx*145).toFixed(1)}" cy="${(214-m.rsi*2.08).toFixed(1)}" r="4.5" fill="${m.c24>=0?'#0ecb81':'#f6465d'}" opacity=".78" data-hmx="${m.s}" style="cursor:pointer"/>`).join('')}${L.filter(m=>m.rsi<30||m.rsi>70).map(m=>`<text x="${(160+m.c24/mx*145+6).toFixed(1)}" y="${(214-m.rsi*2.08).toFixed(1)}" font-size="8" fill="currentColor">${m.s}</text>`).join('')}</svg>`;
+   const hot=L.filter(m=>m.rsi>70&&m.c24>0),cold=L.filter(m=>m.rsi<30&&m.c24<0);
+   const lead=pk('gx',[`${fa(hot.length)} ارز در گوشهٔ بالا-راست (صعودی و داغ) و ${fa(cold.length)} ارز در پایین-چپ (ریزشی و ارزان) هستند.`,`هرچه نقطه‌ای از مرکز دورتر باشد، افراط بیشتری دارد؛ نقطه‌ها را بزن تا تحلیل همان ارز باز شود.`,`خوشهٔ اصلی بازار نزدیک مرکز است و ارزهای دورافتاده‌اند که ویژگی خاص دارند.`]);
+   const h=wrap([stepT(lead),stepH(svg+'<p class="note">بالا-راست: صعودی و گران؛ پایین-چپ: ریزشی و ارزان.</p>')]);autoplay();return h}},
+ {k:'g',t:'فیلتر دلخواه',d:['شرط‌های خودت را بده تا فقط ارزهای مطابق نشان داده شوند.','با سه عدد بازار را غربال کن: حداقل رشد، حداکثر RSI و حداقل جهش حجم.','ارزهایی را پیدا کن که دقیقاً با شرایط تو جور باشند.'],in:[['a','حداقل تغییر ۲۴س ٪',-100],['b','حداکثر RSI',100],['c','حداقل ضریب حجم',0]],
+  run:async v=>{const L=(await load()).filter(m=>m.c24>=v.a&&(m.rsi==null?50:m.rsi)<=v.b&&m.vr>=v.c).sort((a,b)=>b.c24-a.c24);ST.rows=L;ST.order=L.map(m=>m.s);
+   const lead=L.length?pk('gg',[`${fa(L.length)} ارز با شرط‌های تو جور درمی‌آیند؛ اولی ${L[0].s} با ${P(L[0].c24)} است.`,`فیلتر تو ${fa(L.length)} ارز را نگه داشته است. ${join(L.slice(0,3))} بالای فهرست‌اند.`,`از این شرط‌ها ${fa(L.length)} ارز عبور کرده‌اند؛ برای بررسی عمیق‌تر روی هر کدام بزن.`]):pk('gg0',['هیچ ارزی با این شرط‌ها پیدا نشد؛ شرط‌ها را کمی شل‌تر کن.','فیلتر خیلی سخت‌گیرانه است و چیزی از آن رد نشد.']);
+   const h=wrap([stepT(lead),stepH(grid(L.map(m=>tile(m,m.c24,P(m.c24)+' · RSI '+(m.rsi==null?'—':fa(Math.round(m.rsi))),8))))]);autoplay();return h}}
+];
+E.reg({id:'heat',title:'نقشهٔ حرارتی',tabs:VIEWS.map(x=>({k:x.k,t:x.t,get d(){return pk('d'+x.k,x.d)},in:x.in,run:x.run}))});
+
+/* ---------- نمودار کندلی عمیق با EMA و VWAP ---------- */
+function chart(m,type,nn){
+  const all=m.r.k,D=all.slice(-nn),W=360,H=270,pl=6,pr=54,pt=10,vh=40,pb=8,pw=W-pl-pr,ph=H-pt-vh-pb-8,n=D.length,st=pw/n;
+  const hi=Math.max(...D.map(x=>x[1])),lo=Math.min(...D.map(x=>x[2])),pad=(hi-lo)*.06||hi*.001,top=hi+pad,bot=lo-pad,Y=p=>pt+(top-p)/(top-bot)*ph,vm=Math.max(...D.map(x=>x[4]))||1;
+  const UP='#0ecb81',DN='#f6465d',up=D[n-1][3]>=D[0][0],col=up?UP:DN;let g='';
+  for(let i=0;i<=4;i++){const p=bot+(top-bot)*i/4,y=Y(p);g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 4"/><text x="${pl+pw+4}" y="${(y+3.5).toFixed(1)}" font-size="9" fill="currentColor" opacity=".8">${fmt(p)}</text>`}
+  let body='';
+  if(type==='c'){D.forEach((x,i)=>{const cx=pl+i*st+st/2,u=x[3]>=x[0],c=u?UP:DN,bw=Math.max(2.2,st*.72),yo=Y(x[0]),yc=Y(x[3]);body+=`<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(x[1]).toFixed(1)}" y2="${Y(x[2]).toFixed(1)}" stroke="${c}" stroke-width="1.3"/><rect x="${(cx-bw/2).toFixed(1)}" y="${Math.min(yo,yc).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.4,Math.abs(yo-yc)).toFixed(1)}" fill="${c}"/>`})}
+  else{const pts=D.map((x,i)=>(pl+i*st+st/2).toFixed(1)+','+Y(x[3]).toFixed(1)).join(' ');body=`<defs><linearGradient id="hmxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".4"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="${pl},${pt+ph} ${pts} ${pl+pw},${pt+ph}" fill="url(#hmxg)"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>`}
+  const E20=ema(all.map(x=>x[3]),20).slice(-nn),ep=E20.map((v,i)=>(pl+i*st+st/2).toFixed(1)+','+Y(cl(v,bot,top)).toFixed(1)).join(' ');
+  const ov=`<polyline points="${ep}" fill="none" stroke="#e6b422" stroke-width="1.6" opacity=".95"/>`+(m.vwap>bot&&m.vwap<top?`<line x1="${pl}" x2="${pl+pw}" y1="${Y(m.vwap).toFixed(1)}" y2="${Y(m.vwap).toFixed(1)}" stroke="#7b8cff" stroke-width="1.3" stroke-dasharray="5 3"/>`:'');
+  const vols=D.map((x,i)=>{const cx=pl+i*st+st/2,u=x[3]>=x[0],h=x[4]/vm*vh,bw=Math.max(2.2,st*.72);return `<rect x="${(cx-bw/2).toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${u?UP:DN}" fill-opacity=".4"/>`}).join('');
+  const lp=D[n-1][3],yl=Y(lp),tag=`<line x1="${pl}" x2="${pl+pw}" y1="${yl.toFixed(1)}" y2="${yl.toFixed(1)}" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="2 3"/><rect x="${pl+pw+1}" y="${(yl-8).toFixed(1)}" width="${pr-2}" height="16" fill="${col}"/><text x="${pl+pw+4}" y="${(yl+3.5).toFixed(1)}" font-size="9" fill="#000" font-weight="700">${fmt(lp)}</text>`;
+  const hiI=D.findIndex(x=>x[1]===hi),loI=D.findIndex(x=>x[2]===lo),mkr=(i,p,t,dy)=>{const cx=pl+i*st+st/2,an=cx>pl+pw-46?'end':cx<pl+46?'start':'middle',xx=an==='end'?pl+pw-2:an==='start'?pl+2:cx;return `<text x="${xx.toFixed(1)}" y="${(Y(p)+dy).toFixed(1)}" text-anchor="${an}" font-size="9" font-weight="700" fill="currentColor">${t}</text>`};
+  return `<svg viewBox="0 0 ${W} ${H}" class="hmx-ch" role="img" aria-label="نمودار ${fa(n)} کندل">${g}${body}${ov}${vols}${tag}${mkr(hiI,hi,'▲ '+fmt(hi),-4)}${mkr(loI,lo,'▼ '+fmt(lo),12)}</svg>`;
+}
+function detail(){
+  const L=ST.rows,i=Math.max(0,ST.order.indexOf(ST.sym)),m=L.find(x=>x.s===ST.sym)||L[0];if(!m)return '';
+  const u=m.c24>=0,cell=(l,v,c)=>`<div class="hmx-c"><span>${l}</span><b class="num ${c||''}" dir="ltr">${v}</b></div>`;
+  const tone2=v=>v>0?'pos':v<0?'neg':'';
+  const VD={2:'صعودی قوی',1:'صعودی',0:'خنثی','-1':'نزولی','-2':'نزولی قوی'}[m.vd];
+  const sec=story(m,i,ST.order.length);
+  const scb=`<div class="hmx-sc"><i style="${m.score>=0?'left:50%':'right:50%'};width:${(Math.abs(m.score)/2).toFixed(1)}%;background:${m.score>=0?'#0ecb81':'#f6465d'}"></i></div>`;
+  const nar=sec.map(([h,t])=>`<h4 class="hmx-h hmx-wait" data-hmstep>${h}</h4>`+stepT(t)).join('');
+  return `<div class="hmx-wrap hmx-det"><div class="hmx-hd"><div><b class="hmx-sym">${m.s}<small>/USDT</small></b><div class="num hmx-px" dir="ltr">${fmt(m.p)}</div></div><div style="text-align:end"><span class="hmx-pill ${u?'u':'d'} num" dir="ltr">${u?'▲':'▼'} ${N(Math.abs(m.c24),2)}٪</span><div class="note">${VD} · امتیاز ${fa(Math.round(m.score))} · رتبه ${fa(i+1)} از ${fa(ST.order.length)}</div></div></div>
+  ${scb}
+  <div class="hmx-sg"><div>${[['c','کندل'],['l','خطی']].map(([k,t])=>`<button type="button" data-hmxct="${k}" class="${ST.ct===k?'on':''}">${t}</button>`).join('')}</div><div>${[24,48,72].map(n=>`<button type="button" data-hmxn="${n}" class="${ST.n===n?'on':''}">${fa(n)} کندل</button>`).join('')}</div></div>
+  <div class="hmx-chw">${chart(m,ST.ct,ST.n)}<div class="hmx-key"><span><i style="background:#e6b422"></i>EMA20</span><span><i style="background:#7b8cff"></i>VWAP</span></div></div>
+  <div class="hmx-cg">${cell('۱ ساعته',P(m.c1,2),tone2(m.c1))}${cell('۶ ساعته',P(m.c6,2),tone2(m.c6))}${cell('۲۴ ساعته',P(m.c24,2),tone2(m.c24))}${cell('۷۲ ساعته',P(m.c72,2),tone2(m.c72))}${cell('موقعیت در بازه',N(m.pos*100,0)+'٪')}${cell('فشار پول',P(m.flow*100,0),tone2(m.flow))}${cell('نسبت حجم','×'+N(m.vr,1))}${cell('نوسان ساعتی',N(m.atr,2)+'٪')}${cell('RSI',m.rsi==null?'—':fa(Math.round(m.rsi)))}${cell('کیفیت روند',N(m.r2*100,0)+'٪')}${cell('فاصله از VWAP',P(m.dv,2),tone2(m.dv))}${cell('فاصله از EMA20',P(m.de,2),tone2(m.de))}</div>
+  ${nar}
+  <div class="hmx-nav"><button type="button" class="btn hmx-nb" data-hmxnav="-1" ${i===0?'disabled':''}>قبلی ›</button><span class="num">${fa(i+1)} / ${fa(ST.order.length)}</span><button type="button" class="btn hmx-nb" data-hmxnav="1" ${i>=ST.order.length-1?'disabled':''}>‹ بعدی</button></div>
+  <div class="acts" style="justify-content:center"><button type="button" class="btn" data-an="${m.s}">📈 تحلیل کامل در چت</button><button type="button" class="btn off" data-hmxb="1">✕ بازگشت به نقشه</button></div>
+  <p class="note">نمودار از کندل‌های ۱ ساعته است؛ تحلیل آموزشی است و توصیهٔ مالی نیست.</p></div>`;
+}
+
+/* ---------- پخش تدریجی: متن تایپ می‌شود و بقیه نرم ظاهر می‌شوند ---------- */
+let PT=0,SK=false;
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function finish(root){root.querySelectorAll('[data-hmstep]').forEach(s=>{s.classList.remove('hmx-wait','hmx-typing');if(s.dataset.hmtype!=null)s.textContent=s.dataset.hmtype})}
+async function typeText(el,txt,tok){
+  el.classList.add('hmx-typing');el.textContent='';
+  const w=txt.match(/\S+\s*/g)||[txt],dl=cl(cl(txt.length*15,400,2400)/w.length,16,80);let s='';
+  for(const x of w){if(tok!==PT)return;if(SK)break;s+=x;el.textContent=s;await sleep(dl)}
+  el.textContent=txt;el.classList.remove('hmx-typing');
+}
+async function play(root){
+  const tok=++PT;SK=false;root.dataset.hmp='1';
+  if(RM()){finish(root);return}
+  for(const s of root.querySelectorAll('[data-hmstep]')){
+    if(tok!==PT||!s.isConnected)return;
+    s.classList.remove('hmx-wait');s.classList.add('hmx-in');
+    if(s.dataset.hmtype!=null)await typeText(s,s.dataset.hmtype,tok);
+    if(tok!==PT)return;
+    await sleep(SK?0:230);
+  }
+}
+function show(sym){
+  const host=ST.host;if(!host)return;ST.sym=sym;
+  host.innerHTML=detail();const w=host.querySelector('.hmx-wrap');if(w)play(w);
+  const b=document.getElementById('tBody');if(b)b.scrollTop=0;
+  try{host.scrollIntoView({block:'start'})}catch(e){}
+}
+function rerender(){const host=ST.host;if(!host)return;const w=host.querySelector('.hmx-wrap');if(w)w.dataset.hmp='1';host.innerHTML=detail();const nw=host.querySelector('.hmx-wrap');if(nw){finish(nw);nw.dataset.hmp='1'}}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.hmx-wrap'))SK=true},true);
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-hmx],[data-hmxnav],[data-hmxb],[data-hmxct],[data-hmxn]');if(!t)return;
+  if(t.dataset.hmx){const w=t.closest('.hmx-wrap');if(w&&!w.classList.contains('hmx-det')){ST.host=w.parentElement;ST.back=ST.host.innerHTML}ST.sym=t.dataset.hmx;show(t.dataset.hmx);return}
+  if(t.dataset.hmxnav&&!t.disabled){const i=ST.order.indexOf(ST.sym)+(+t.dataset.hmxnav);if(i>=0&&i<ST.order.length)show(ST.order[i]);return}
+  if(t.dataset.hmxb){const host=ST.host;if(host&&ST.back!=null){host.innerHTML=ST.back;const w=host.querySelector('.hmx-wrap');if(w){finish(w);w.dataset.hmp='1'}const b=document.getElementById('tBody');if(b)b.scrollTop=0;try{host.scrollIntoView({block:'start'})}catch(e){}}return}
+  if(t.dataset.hmxct){ST.ct=t.dataset.hmxct;rerender();return}
+  if(t.dataset.hmxn){ST.n=+t.dataset.hmxn;rerender();return}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.hmx-t,.hmx-q')){e.preventDefault();e.target.click()}});
+{let sx=null;document.addEventListener('touchstart',e=>{sx=e.target.closest&&e.target.closest('.hmx-det')?e.touches[0].clientX:null},{passive:true});
+ document.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;const i=ST.order.indexOf(ST.sym);
+  if(dx<-80&&i<ST.order.length-1)show(ST.order[i+1]);else if(dx>80&&i>0)show(ST.order[i-1])},{passive:true})}
+
+/* ---------- استایل ---------- */
+const css=document.createElement('style');css.id='hmxCss';css.textContent=`
+.hmx-wrap{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hmx-n{margin:0;font-size:13.5px;line-height:2;min-height:2em}
+.hmx-h{margin:8px 0 -6px;font-size:13px;font-weight:800}
+.hmx-wait{display:none!important}
+.hmx-in{animation:hmxIn .5s ease both}
+@keyframes hmxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hmx-typing::after{content:"";display:inline-block;width:2px;height:1em;background:currentColor;margin-inline-start:2px;vertical-align:-2px;animation:hmxB .8s steps(2) infinite}
+@keyframes hmxB{50%{opacity:0}}
+.hmx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.hmx-t{border:1.5px solid rgba(128,128,128,.55);border-radius:12px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;font-size:11px;cursor:pointer;line-height:1.4;min-width:0}
+.hmx-t b{font-size:13px}.hmx-sp{width:100%;height:20px;display:block}
+.hmx-tm{position:relative;width:100%;border-radius:14px;overflow:hidden;border:1.5px solid rgba(128,128,128,.4);margin:6px 0}
+.hmx-q{position:absolute;padding:1.5px;cursor:pointer;min-width:0}
+.hmx-qi{width:100%;height:100%;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;line-height:1.25;gap:1px;transition:transform .15s,filter .15s}
+.hmx-q:hover .hmx-qi{transform:scale(1.04);filter:brightness(1.08);position:relative;z-index:2}
+.hmx-qi span{font-size:10.5px;font-weight:700;direction:ltr}.hmx-qp{font-size:10px!important;opacity:.8}
+.hmx-lg{display:flex;align-items:center;gap:8px;justify-content:center;font-size:11px}.hmx-lg i{width:160px;height:8px;border-radius:9px;background:linear-gradient(90deg,#f6465d,rgba(128,128,128,.35),#0ecb81)}
+.hmx-bar{display:flex;height:8px;border-radius:9px;overflow:hidden;background:rgba(128,128,128,.25)}.hmx-bar .b{background:#0ecb81}.hmx-bar .r{background:#f6465d}
+.hmx-cnt{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin:6px 0}
+.hmx-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.hmx-box{border:1.5px solid rgba(128,128,128,.4);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.hmx-r{display:flex;justify-content:space-between;gap:6px;border:0;background:transparent;font:inherit;padding:5px 2px;border-top:1px solid rgba(128,128,128,.2);cursor:pointer;color:inherit}
+.hmx-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hmx-sym{font-size:26px}.hmx-sym small{font-size:13px;font-weight:600;opacity:.7;margin-inline-start:4px}.hmx-px{font-size:20px;font-weight:700}
+.hmx-pill{display:inline-block;padding:2px 14px;border-radius:99px;font-size:15px;font-weight:700}.hmx-pill.u{background:rgba(14,203,129,.55)}.hmx-pill.d{background:rgba(246,70,93,.55)}
+.hmx-sc{position:relative;height:8px;border-radius:9px;background:rgba(128,128,128,.25);overflow:hidden}.hmx-sc i{position:absolute;top:0;height:100%;border-radius:9px}
+.hmx-sg{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}.hmx-sg>div{display:flex;gap:2px;background:rgba(128,128,128,.18);border-radius:99px;padding:2px}
+.hmx-sg button{border:0;background:transparent;border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;color:inherit}.hmx-sg button.on{background:rgba(128,128,128,.4);box-shadow:inset 0 0 0 1.5px currentColor;font-weight:800}
+.hmx-chw{border:1.5px solid rgba(128,128,128,.4);border-radius:16px;padding:8px 6px 4px}.hmx-ch{width:100%;height:auto;display:block;direction:ltr}
+.hmx-key{display:flex;gap:14px;justify-content:center;font-size:11px;padding:2px 0 4px}.hmx-key i{display:inline-block;width:14px;height:3px;margin-inline-end:5px;vertical-align:middle;border-radius:2px}
+.hmx-cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:620px){.hmx-cg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hmx-c{border:1.5px solid rgba(128,128,128,.4);border-radius:12px;padding:7px 10px;display:flex;flex-direction:column;gap:2px;font-size:11.5px}.hmx-c b{font-size:14px}
+.hmx-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}.hmx-nb{flex:1;min-height:48px;font-size:15px;border-radius:16px}
+@media(prefers-reduced-motion:reduce){.hmx-in{animation:none}.hmx-typing::after{animation:none}}
+`;document.head.appendChild(css);
 })();
 
 </script>
@@ -7934,7 +8131,7 @@ var st=document.createElement('style');st.textContent='#cm{display:none;position
 +'.cmlt,.cmlt *,.cmsl,.cmsl *{color:#111!important}'
 +'html[data-theme=dark] #rcInst button,html[data-theme=dark] .rc-btn,html[data-theme=dark] .rc-btn *,html[data-theme=dark] .logo,html[data-theme=dark] .logo *{color:#111!important}';
 document.head.appendChild(st);
-var st2=document.createElement('style');st2.id='rcHubFix';st2.textContent='\n/* ===== اصلاحات چیدمان: اکسپلور، پنل\u200cها، کشو، ضد لرزش صفحه ===== */\nhtml,body{max-width:100vw;overflow-x:hidden}\nbody.rc-fix{position:fixed;left:0;right:0;width:100%;overflow:hidden}\n#cm,#cmsv,#rcAdmin2,.rc-ov,#cmpv,#cmdr{overscroll-behavior:contain}\n#cm{overflow:hidden;touch-action:pan-y}\n#cm .cmb,#cm .cmpl,#cm .dvs,.rc-adm .rc-ab,.rc-md{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}\n#cm .cmb{min-height:0}\n#cm .cmtabs,#cm .cmst{touch-action:pan-x pan-y}\n#cm .cmb>.cmx,#cm .cmt2>.cmx,#cm .cmt2>.cmk{display:block;width:100%;margin-top:8px;min-height:46px}\n#cm .cmt2>.cmr{display:flex;gap:8px;margin-top:4px}#cm .cmt2>.cmr>*{flex:1;min-height:46px}\n#cm .cmk{min-height:46px}\n#cm textarea{width:100%;border:1.5px solid #c4d6dc;border-radius:14px;padding:11px 12px;background:#fff;font:inherit;resize:none;min-width:0}\n/* --- اکسپلور: سه\u200cتایی مثل اینستاگرام --- */\n#cm .cmb.cmex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px 2px calc(14px + env(safe-area-inset-bottom,0px));align-content:start;grid-auto-rows:max-content}\n#cm .cmb.cmex>.cmn{grid-column:1/-1;padding:28px 12px;text-align:center}\n#cm .cmg3{display:block;width:100%;border-radius:2px;background:#cfdde2;-webkit-tap-highlight-color:transparent}\n#cm .cmg3 img,#cm .cmg3 video{pointer-events:none}\n#cm .cmg3::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}\n#cm .cmg3 .cmgl{position:absolute;bottom:5px;inset-inline-start:7px;z-index:2;font-size:12px;font-weight:800;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)}\n#cm .cmg3 .cmgp{top:6px;bottom:auto;inset-inline-start:auto;inset-inline-end:7px;font-size:13px;z-index:2}\n#cm .cmg3 .cmgn{top:6px;inset-inline-start:7px;z-index:2;font-size:13px}\n#cm .cmg3:active{opacity:.82}\n@media(min-width:900px){#cm .cmb.cmex{width:100%;max-width:935px;margin-inline:auto;gap:4px}}\n/* --- نمای بزرگ پست با لایک کنار پست --- */\n#cm>#cmpv{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#eef6f8;max-width:none;width:auto;padding-top:env(safe-area-inset-top,0px)}\n#cmpv .cmph{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;box-shadow:0 1px 0 #d5e3e8}\n#cmpv .cmph b{flex:1;font-size:15px}\n#cmpv .cmph button{border:0;background:#eef6f8;border-radius:50%;width:42px;height:42px;font-size:16px;cursor:pointer}\n#cmpv .cmpl{flex:1;min-height:0;width:100%;max-width:560px;margin:0 auto;padding:10px 10px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;scroll-snap-type:y proximity}\n#cmpv .cmpi{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);scroll-snap-align:start;flex:none}\n#cmpv .cmpr{display:flex;align-items:stretch}\n#cmpv .cmpm{flex:1;min-width:0;background:#000}\n#cmpv .cmpm .cmmd img,#cmpv .cmpm .cmmd video{max-height:66vh;width:100%;object-fit:contain}\n#cmpv .cmrail{flex:0 0 60px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:10px 4px}\n#cmpv .cmrl{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;padding:8px 0;border-radius:16px;font-size:12px}\n#cmpv .cmrl i{font-style:normal;font-size:25px;line-height:1}\n#cmpv .cmrl.on{background:#ffe0e6}\n#cmpv .cmrv .cmv{display:block;text-align:center;font-size:11px}\n#cmpv .cmrb{border:0;background:#eef6f8;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer}\n#cmpv .cmpd{display:block;padding:0 14px 12px;font-size:11.5px;opacity:.75}\n/* --- پنل مدیریت --- */\n#cm .cmtabs.cmsec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0;background:transparent}\n#cm .cmtabs.cmsec button{min-height:48px;border-radius:14px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.07)}\n#cm .cmtabs.cmsec button.on{background:#ebeb00}\n#cm .cmlg{text-align:center}#cm .cmlg small{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:2px}\n#cm .cmugrid{grid-template-columns:minmax(0,1fr)}\n@media(min-width:900px){#cm .cmugrid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n#cm .cmu{cursor:pointer;-webkit-tap-highlight-color:transparent}#cm .cmu:active{background:#f4fafc}\n#cm .cmu .cmgo{flex:none;width:40px;height:40px;border-radius:50%;background:#eef6f8;display:grid;place-items:center;font-size:17px}\n#cm .cmuf{padding:6px 14px 12px}\n#cm .cmrow{flex-wrap:wrap}\n/* --- کشو (Bottom Sheet) --- */\n#cm>#cmdr{position:fixed;inset:0;z-index:30;display:none;max-width:none;width:auto;align-items:flex-end;justify-content:center}\n#cm>#cmdr.on{display:flex}\n#cmdr .dvb{position:absolute;inset:0;background:rgba(4,18,26,.55);animation:cmfd .2s}\n#cmdr .dvs{position:relative;width:100%;max-width:520px;max-height:90%;background:#fff;border-radius:24px 24px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom,0px));animation:cmup .26s cubic-bezier(.2,.8,.2,1)}\n@media(min-width:700px){#cm>#cmdr{align-items:center}#cmdr .dvs{border-radius:24px}}\n#cmdr .dvg{display:block;width:44px;height:5px;border-radius:3px;background:#cfdde2;margin:2px auto 10px}\n#cmdr .dvh{display:flex;align-items:center;gap:10px}\n#cmdr .dvx{flex:none;border:0;background:#eef6f8;border-radius:50%;width:40px;height:40px;font-size:16px;cursor:pointer}\n#cmdr .dvi{padding:10px 0 0}\n#cmdr .dvt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}\n#cmdr .dvt button{min-height:54px;border:0;border-radius:16px;background:#eef6f8;font-weight:800;font-size:14px;cursor:pointer;padding:8px 6px}\n#cmdr .dvt button.red{background:#ffe0e6}\n#cmdr .dvsub{display:flex;align-items:center;gap:10px;margin:12px 0 4px}\n#cmdr .dvsub b{flex:1}\n#cmdr .dvback{border:0;background:#eef6f8;border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer}\n#cmdr .dvch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}\n#cmdr .dvch button{border:0;border-radius:999px;background:#eef6f8;padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer}\n#cmdr .cmwide{display:block;width:100%;min-height:48px;margin-top:8px}\n#cmdr .cmred{background:#ff6b81}\n#cm .dvm{min-height:20px;margin:8px 0 0;font-size:13px;color:#b00020!important}\n#cm .dvm.ok{color:#0a7a3d!important}\n@keyframes cmfd{from{opacity:0}}@keyframes cmup{from{transform:translateY(40px);opacity:0}}\n/* --- لایک روی کارت سیگنال دیگر روی دکمه\u200cها نمی\u200cافتد --- */\n.cmhost>.cmsl{position:static;display:flex;justify-content:flex-start;padding:6px 8px 4px}\n/* --- پنل مدیریت اپ (قدیمی): همهٔ تب\u200cها دیده شود --- */\n.rc-adm{max-width:100vw;overflow:hidden;touch-action:pan-y}\n.rc-adm .rc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:8px 10px}\n.rc-adm .rc-tabs button{min-height:42px;padding:8px 4px;font-size:12.5px;white-space:normal;line-height:1.3;text-align:center}\n.rc-adm .rc-row{flex-wrap:wrap}\n.rc-adm .rc-bt{flex-wrap:wrap}\n.rc-adm .rc-sm{min-height:38px;padding:6px 14px}\n.rc-adm .rc-btn{min-height:46px}\n.rc-adm .rc-in{min-width:0;max-width:100%}\n.rc-adm .rc-ab{padding-inline:12px}\n@media(min-width:700px){.rc-adm .rc-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}\n@media(min-width:900px){.rc-adm{inset-inline-start:auto;inset-inline-end:0;width:min(640px,100%);box-shadow:0 0 0 100vmax rgba(4,18,26,.55)}}\n.rc-md{max-width:100%}\n'+'\n/* متن تیره روی نوارهای روشن در هر دو تم (قانون سراسری تم تاریک آن\u200cها را سفید می\u200cکرد) */\nhtml[data-theme] body .cmbar.cmbar.cmbar,html[data-theme] body .cmbar.cmbar.cmbar *,html[data-theme] body .cmlt.cmlt.cmlt,html[data-theme] body .cmlt.cmlt.cmlt *,html[data-theme] body .cmsl.cmsl.cmsl,html[data-theme] body .cmsl.cmsl.cmsl *,html[data-theme] body .cmst.cmst .cmsc span{color:#111!important}\nhtml[data-theme] body .cmbar.cmbar .cmpt{color:#111!important}\n/* سبک\u200cسازی: صفحهٔ پشت پنل تمام\u200cصفحه رندر نشود */\nbody.rc-cover>.wrap,body.rc-cover>.nav,body.rc-cover>#tools,body.rc-cover>#rcInst,body.rc-cover>.aifab{visibility:hidden}\nhtml body .nav,.rc-ov{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}\n.rc-ov{background:rgba(4,18,26,.72)}\n'+'\n.msg .btn{flex:0 0 auto;white-space:nowrap}.msg .body{min-width:0;overflow-wrap:anywhere}\n'+'\n/* ===== فیش پرداخت ===== */\n#cm .cmtabs.cmsec button:last-child:nth-child(odd){grid-column:1/-1}\n#cm .rcn{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:#e53935;color:#fff!important;font-size:12px;line-height:20px;margin-inline-start:4px}\n#cm .rcb{flex:none;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}\n#cm .rcb.wait{background:#fff3c4}#cm .rcb.ok{background:#d6f5df}#cm .rcb.no{background:#ffe0e6}\n#cm .rcst{border-radius:14px;padding:10px 12px;margin:8px 0;font-size:13.5px;line-height:1.7}\n#cm .rcst small{display:block;opacity:.75;margin-top:2px}\n#cm .rcst.wait{background:#fff3c4}#cm .rcst.ok{background:#d6f5df}#cm .rcst.no{background:#ffe0e6}\n#cm .rcimg{margin:10px 0;border-radius:14px;overflow:hidden;background:#eef6f8;min-height:56px;display:grid;place-items:center}\n#cm .rcimg img{width:100%;max-height:46vh;object-fit:contain;display:block}\n#cm .rcimg.big img{max-height:34vh}\n#cm .rcprev{display:block;width:100%;max-height:40vh;object-fit:contain;border-radius:14px;margin:8px 0;background:#eef6f8}\n#cm .rcth{flex:none;width:48px;height:48px;border-radius:12px;background:#eef6f8 center/cover no-repeat;display:grid;place-items:center;font-size:20px}\n#cm .rcf{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}\n#cm .rcf button{border:0;border-radius:999px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08);padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer}\n#cm .rcf button.on{background:#ebeb00}\n#cm .rcnote{background:#eef6f8;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:13.5px;line-height:1.7}\n#cm .cmtip{position:fixed;inset-inline:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;background:#111;color:#fff!important;border-radius:14px;padding:12px 14px;text-align:center;font-weight:700;max-width:520px;margin-inline:auto;animation:cmup .25s}\n#cmpop{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;background:rgba(4,18,26,.62);padding:16px}\n#cmpop .cmpb2{width:100%;max-width:420px;max-height:84vh;overflow-y:auto;background:#fff;color:#111;border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:cmup .25s}\n#cmpop .cmpb2 b{display:block;font-size:17px;margin-bottom:6px;color:#111}\n#cmpop .cmpb2 p{background:#eef6f8;border-radius:14px;padding:10px 12px;margin:8px 0;line-height:1.8;color:#111;font-size:14.5px}\n#cmpop .cmpb2 small{display:block;opacity:.65;margin-top:4px;font-size:11.5px}\n#cmpop .cmx{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:#ebeb00;color:#111;font-weight:800;font-size:15px;cursor:pointer}\n'+'\n#cm .rcmg{display:flex;flex-direction:column;gap:6px;margin-top:10px}\n#cmdr .dvch button.on{background:#ebeb00}\n'+'\n/* ===== نمای تمام\u200cصفحه اکسپلور: هر پست یک صفحه ===== */\n#cm>#cmpv{display:block;background:#000;padding-top:0}\n#cm #cmpv .cmph{position:absolute;top:0;inset-inline:0;z-index:6;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 28px;background:linear-gradient(rgba(0,0,0,.6),transparent);box-shadow:none}\n#cm #cmpv .cmph b{color:#fff!important;font-size:16px}\n#cm #cmpv .cmph button{background:rgba(255,255,255,.18);color:#fff!important;backdrop-filter:none}\n#cm #cmpv .cmpl{position:absolute;inset-block:0;inset-inline:0;width:min(100%,520px);margin:0 auto;padding:0;gap:0;display:block;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}\n#cm #cmpv .cmpi{position:relative;height:100%;min-height:100%;border-radius:0;box-shadow:none;background:#000;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:block}\n#cm #cmpv .cmpm{position:absolute;inset:0;display:grid;place-items:center;background:#000}\n#cm #cmpv .cmpm .cmmd{width:100%;height:100%;display:grid;place-items:center;position:relative}\n#cm #cmpv .cmpm .cmmd img,#cm #cmpv .cmpm .cmmd video{width:100%;height:100%;max-height:100%;object-fit:contain;background:#000}\n#cm #cmpv .cmm{top:calc(64px + env(safe-area-inset-top,0px));bottom:auto;inset-inline-start:12px;inset-inline-end:auto;color:#fff!important}\n#cm #cmpv .cmrail{position:absolute;inset-inline-end:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;flex:none}\n#cm #cmpv .cmrail *{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.7)}\n#cm #cmpv .cmrl,#cm #cmpv .cmsh{display:flex;flex-direction:column;align-items:center;gap:2px;width:54px;padding:6px 0;border:0;border-radius:16px;background:transparent;font-size:12px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}\n#cm #cmpv .cmrl i,#cm #cmpv .cmsh i{font-style:normal;font-size:30px;line-height:1;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}\n#cm #cmpv .cmrl.on{background:transparent}\n#cm #cmpv .cmrl.pop i{animation:cmpop .42s cubic-bezier(.2,1.6,.4,1)}\n#cm #cmpv .cmrv .cmv{font-size:12px;font-weight:700}\n#cm #cmpv .cmrb{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);font-size:18px;cursor:pointer}\n#cm #cmpv .cmcap{position:absolute;inset-inline:0;bottom:0;z-index:4;padding:56px 78px calc(20px + env(safe-area-inset-bottom,0px)) 16px;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}\n#cm #cmpv .cmcap *{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.6)}\n#cm #cmpv .cmcap b{display:block;font-size:14px}\n#cm #cmpv .cmcap p{margin:6px 0 0;font-size:14.5px;line-height:1.8;max-height:22vh;overflow:hidden;background:transparent;padding:0}\n#cm #cmpv .cmcap small{display:block;margin-top:4px;opacity:.8;font-size:11.5px}\n@keyframes cmpop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}\n/* ===== برگهٔ اشتراک\u200cگذاری ===== */\n#cmdr .shcard{background:#eef6f8;border-radius:16px;padding:12px 14px;margin:12px 0;line-height:1.95;font-size:13.5px;max-height:32vh;overflow:auto}\n#cmdr .shgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}\n#cmdr .shb{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:16px;background:#eef6f8;padding:12px 4px;text-decoration:none;cursor:pointer;min-height:76px;justify-content:center}\n#cmdr .shb i{font-style:normal;font-size:24px;line-height:1}\n#cmdr .shb span{font-size:11.5px;font-weight:700}\n'+'\n#cm #cmpv .cmsh,#cm #cmpv .cmrl{gap:3px}\n#cm #cmpv .cmsh span,#cm #cmpv .cmrl span{font-size:12px;line-height:1.2;font-weight:700}\n#cm #cmpv .cmsh i{font-size:28px;line-height:1}\n';document.head.appendChild(st2);
+var st2=document.createElement('style');st2.id='rcHubFix';st2.textContent='\n/* ===== اصلاحات چیدمان: اکسپلور، پنل\u200cها، کشو، ضد لرزش صفحه ===== */\nhtml,body{max-width:100vw;overflow-x:hidden}\nbody.rc-fix{position:fixed;left:0;right:0;width:100%;overflow:hidden}\n#cm,#cmsv,#rcAdmin2,.rc-ov,#cmpv,#cmdr{overscroll-behavior:contain}\n#cm{overflow:hidden;touch-action:pan-y}\n#cm .cmb,#cm .cmpl,#cm .dvs,.rc-adm .rc-ab,.rc-md{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}\n#cm .cmb{min-height:0}\n#cm .cmtabs,#cm .cmst{touch-action:pan-x pan-y}\n#cm .cmb>.cmx,#cm .cmt2>.cmx,#cm .cmt2>.cmk{display:block;width:100%;margin-top:8px;min-height:46px}\n#cm .cmt2>.cmr{display:flex;gap:8px;margin-top:4px}#cm .cmt2>.cmr>*{flex:1;min-height:46px}\n#cm .cmk{min-height:46px}\n#cm textarea{width:100%;border:1.5px solid #c4d6dc;border-radius:14px;padding:11px 12px;background:#fff;font:inherit;resize:none;min-width:0}\n/* --- اکسپلور: سه\u200cتایی مثل اینستاگرام --- */\n#cm .cmb.cmex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px 2px calc(14px + env(safe-area-inset-bottom,0px));align-content:start;grid-auto-rows:max-content}\n#cm .cmb.cmex>.cmn{grid-column:1/-1;padding:28px 12px;text-align:center}\n#cm .cmg3{display:block;width:100%;border-radius:2px;background:#cfdde2;-webkit-tap-highlight-color:transparent}\n#cm .cmg3 img,#cm .cmg3 video{pointer-events:none}\n#cm .cmg3::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}\n#cm .cmg3 .cmgl{position:absolute;bottom:5px;inset-inline-start:7px;z-index:2;font-size:12px;font-weight:800;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.8)}\n#cm .cmg3 .cmgp{top:6px;bottom:auto;inset-inline-start:auto;inset-inline-end:7px;font-size:13px;z-index:2}\n#cm .cmg3 .cmgn{top:6px;inset-inline-start:7px;z-index:2;font-size:13px}\n#cm .cmg3:active{opacity:.82}\n@media(min-width:900px){#cm .cmb.cmex{width:100%;max-width:935px;margin-inline:auto;gap:4px}}\n/* --- نمای بزرگ پست با لایک کنار پست --- */\n#cm>#cmpv{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:#eef6f8;max-width:none;width:auto;padding-top:env(safe-area-inset-top,0px)}\n#cmpv .cmph{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;box-shadow:0 1px 0 #d5e3e8}\n#cmpv .cmph b{flex:1;font-size:15px}\n#cmpv .cmph button{border:0;background:#eef6f8;border-radius:50%;width:42px;height:42px;font-size:16px;cursor:pointer}\n#cmpv .cmpl{flex:1;min-height:0;width:100%;max-width:560px;margin:0 auto;padding:10px 10px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;scroll-snap-type:y proximity}\n#cmpv .cmpi{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);scroll-snap-align:start;flex:none}\n#cmpv .cmpr{display:flex;align-items:stretch}\n#cmpv .cmpm{flex:1;min-width:0;background:#000}\n#cmpv .cmpm .cmmd img,#cmpv .cmpm .cmmd video{max-height:66vh;width:100%;object-fit:contain}\n#cmpv .cmrail{flex:0 0 60px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:10px 4px}\n#cmpv .cmrl{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;padding:8px 0;border-radius:16px;font-size:12px}\n#cmpv .cmrl i{font-style:normal;font-size:25px;line-height:1}\n#cmpv .cmrl.on{background:#ffe0e6}\n#cmpv .cmrv .cmv{display:block;text-align:center;font-size:11px}\n#cmpv .cmrb{border:0;background:#eef6f8;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer}\n#cmpv .cmpd{display:block;padding:0 14px 12px;font-size:11.5px;opacity:.75}\n/* --- پنل مدیریت --- */\n#cm .cmtabs.cmsec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0;background:transparent}\n#cm .cmtabs.cmsec button{min-height:48px;border-radius:14px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.07)}\n#cm .cmtabs.cmsec button.on{background:#ebeb00}\n#cm .cmlg{text-align:center}#cm .cmlg small{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:2px}\n#cm .cmugrid{grid-template-columns:minmax(0,1fr)}\n@media(min-width:900px){#cm .cmugrid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n#cm .cmu{cursor:pointer;-webkit-tap-highlight-color:transparent}#cm .cmu:active{background:#f4fafc}\n#cm .cmu .cmgo{flex:none;width:40px;height:40px;border-radius:50%;background:#eef6f8;display:grid;place-items:center;font-size:17px}\n#cm .cmuf{padding:6px 14px 12px}\n#cm .cmrow{flex-wrap:wrap}\n/* --- کشو (Bottom Sheet) --- */\n#cm>#cmdr{position:fixed;inset:0;z-index:30;display:none;max-width:none;width:auto;align-items:flex-end;justify-content:center}\n#cm>#cmdr.on{display:flex}\n#cmdr .dvb{position:absolute;inset:0;background:rgba(4,18,26,.55);animation:cmfd .2s}\n#cmdr .dvs{position:relative;width:100%;max-width:520px;max-height:90%;background:#fff;border-radius:24px 24px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom,0px));animation:cmup .26s cubic-bezier(.2,.8,.2,1)}\n@media(min-width:700px){#cm>#cmdr{align-items:center}#cmdr .dvs{border-radius:24px}}\n#cmdr .dvg{display:block;width:44px;height:5px;border-radius:3px;background:#cfdde2;margin:2px auto 10px}\n#cmdr .dvh{display:flex;align-items:center;gap:10px}\n#cmdr .dvx{flex:none;border:0;background:#eef6f8;border-radius:50%;width:40px;height:40px;font-size:16px;cursor:pointer}\n#cmdr .dvi{padding:10px 0 0}\n#cmdr .dvt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}\n#cmdr .dvt button{min-height:54px;border:0;border-radius:16px;background:#eef6f8;font-weight:800;font-size:14px;cursor:pointer;padding:8px 6px}\n#cmdr .dvt button.red{background:#ffe0e6}\n#cmdr .dvsub{display:flex;align-items:center;gap:10px;margin:12px 0 4px}\n#cmdr .dvsub b{flex:1}\n#cmdr .dvback{border:0;background:#eef6f8;border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer}\n#cmdr .dvch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}\n#cmdr .dvch button{border:0;border-radius:999px;background:#eef6f8;padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer}\n#cmdr .cmwide{display:block;width:100%;min-height:48px;margin-top:8px}\n#cmdr .cmred{background:#ff6b81}\n#cm .dvm{min-height:20px;margin:8px 0 0;font-size:13px;color:#b00020!important}\n#cm .dvm.ok{color:#0a7a3d!important}\n@keyframes cmfd{from{opacity:0}}@keyframes cmup{from{transform:translateY(40px);opacity:0}}\n/* --- لایک روی کارت سیگنال دیگر روی دکمه\u200cها نمی\u200cافتد --- */\n.cmhost>.cmsl{position:static;display:flex;justify-content:flex-start;padding:6px 8px 4px}\n/* --- پنل مدیریت اپ (قدیمی): همهٔ تب\u200cها دیده شود --- */\n.rc-adm{max-width:100vw;overflow:hidden;touch-action:pan-y}\n.rc-adm .rc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:8px 10px}\n.rc-adm .rc-tabs button{min-height:42px;padding:8px 4px;font-size:12.5px;white-space:normal;line-height:1.3;text-align:center}\n.rc-adm .rc-row{flex-wrap:wrap}\n.rc-adm .rc-bt{flex-wrap:wrap}\n.rc-adm .rc-sm{min-height:38px;padding:6px 14px}\n.rc-adm .rc-btn{min-height:46px}\n.rc-adm .rc-in{min-width:0;max-width:100%}\n.rc-adm .rc-ab{padding-inline:12px}\n@media(min-width:700px){.rc-adm .rc-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}\n@media(min-width:900px){.rc-adm{inset-inline-start:auto;inset-inline-end:0;width:min(640px,100%);box-shadow:0 0 0 100vmax rgba(4,18,26,.55)}}\n.rc-md{max-width:100%}\n'+'\n/* متن تیره روی نوارهای روشن در هر دو تم (قانون سراسری تم تاریک آن\u200cها را سفید می\u200cکرد) */\nhtml[data-theme] body .cmbar.cmbar.cmbar,html[data-theme] body .cmbar.cmbar.cmbar *,html[data-theme] body .cmlt.cmlt.cmlt,html[data-theme] body .cmlt.cmlt.cmlt *,html[data-theme] body .cmsl.cmsl.cmsl,html[data-theme] body .cmsl.cmsl.cmsl *,html[data-theme] body .cmst.cmst .cmsc span{color:#111!important}\nhtml[data-theme] body .cmbar.cmbar .cmpt{color:#111!important}\n/* سبک\u200cسازی: صفحهٔ پشت پنل تمام\u200cصفحه رندر نشود */\nbody.rc-cover>.wrap,body.rc-cover>.nav,body.rc-cover>#tools,body.rc-cover>#rcInst{visibility:hidden}\nhtml body .nav,.rc-ov{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}\n.rc-ov{background:rgba(4,18,26,.72)}\n'+'\n.msg .btn{flex:0 0 auto;white-space:nowrap}.msg .body{min-width:0;overflow-wrap:anywhere}\n'+'\n/* ===== فیش پرداخت ===== */\n#cm .cmtabs.cmsec button:last-child:nth-child(odd){grid-column:1/-1}\n#cm .rcn{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:#e53935;color:#fff!important;font-size:12px;line-height:20px;margin-inline-start:4px}\n#cm .rcb{flex:none;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}\n#cm .rcb.wait{background:#fff3c4}#cm .rcb.ok{background:#d6f5df}#cm .rcb.no{background:#ffe0e6}\n#cm .rcst{border-radius:14px;padding:10px 12px;margin:8px 0;font-size:13.5px;line-height:1.7}\n#cm .rcst small{display:block;opacity:.75;margin-top:2px}\n#cm .rcst.wait{background:#fff3c4}#cm .rcst.ok{background:#d6f5df}#cm .rcst.no{background:#ffe0e6}\n#cm .rcimg{margin:10px 0;border-radius:14px;overflow:hidden;background:#eef6f8;min-height:56px;display:grid;place-items:center}\n#cm .rcimg img{width:100%;max-height:46vh;object-fit:contain;display:block}\n#cm .rcimg.big img{max-height:34vh}\n#cm .rcprev{display:block;width:100%;max-height:40vh;object-fit:contain;border-radius:14px;margin:8px 0;background:#eef6f8}\n#cm .rcth{flex:none;width:48px;height:48px;border-radius:12px;background:#eef6f8 center/cover no-repeat;display:grid;place-items:center;font-size:20px}\n#cm .rcf{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}\n#cm .rcf button{border:0;border-radius:999px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08);padding:8px 14px;font-weight:700;min-height:40px;cursor:pointer}\n#cm .rcf button.on{background:#ebeb00}\n#cm .rcnote{background:#eef6f8;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:13.5px;line-height:1.7}\n#cm .cmtip{position:fixed;inset-inline:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;background:#111;color:#fff!important;border-radius:14px;padding:12px 14px;text-align:center;font-weight:700;max-width:520px;margin-inline:auto;animation:cmup .25s}\n#cmpop{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;background:rgba(4,18,26,.62);padding:16px}\n#cmpop .cmpb2{width:100%;max-width:420px;max-height:84vh;overflow-y:auto;background:#fff;color:#111;border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:cmup .25s}\n#cmpop .cmpb2 b{display:block;font-size:17px;margin-bottom:6px;color:#111}\n#cmpop .cmpb2 p{background:#eef6f8;border-radius:14px;padding:10px 12px;margin:8px 0;line-height:1.8;color:#111;font-size:14.5px}\n#cmpop .cmpb2 small{display:block;opacity:.65;margin-top:4px;font-size:11.5px}\n#cmpop .cmx{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:#ebeb00;color:#111;font-weight:800;font-size:15px;cursor:pointer}\n'+'\n#cm .rcmg{display:flex;flex-direction:column;gap:6px;margin-top:10px}\n#cmdr .dvch button.on{background:#ebeb00}\n'+'\n/* ===== نمای تمام\u200cصفحه اکسپلور: هر پست یک صفحه ===== */\n#cm>#cmpv{display:block;background:#000;padding-top:0}\n#cm #cmpv .cmph{position:absolute;top:0;inset-inline:0;z-index:6;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 28px;background:linear-gradient(rgba(0,0,0,.6),transparent);box-shadow:none}\n#cm #cmpv .cmph b{color:#fff!important;font-size:16px}\n#cm #cmpv .cmph button{background:rgba(255,255,255,.18);color:#fff!important;backdrop-filter:none}\n#cm #cmpv .cmpl{position:absolute;inset-block:0;inset-inline:0;width:min(100%,520px);margin:0 auto;padding:0;gap:0;display:block;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}\n#cm #cmpv .cmpi{position:relative;height:100%;min-height:100%;border-radius:0;box-shadow:none;background:#000;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:block}\n#cm #cmpv .cmpm{position:absolute;inset:0;display:grid;place-items:center;background:#000}\n#cm #cmpv .cmpm .cmmd{width:100%;height:100%;display:grid;place-items:center;position:relative}\n#cm #cmpv .cmpm .cmmd img,#cm #cmpv .cmpm .cmmd video{width:100%;height:100%;max-height:100%;object-fit:contain;background:#000}\n#cm #cmpv .cmm{top:calc(64px + env(safe-area-inset-top,0px));bottom:auto;inset-inline-start:12px;inset-inline-end:auto;color:#fff!important}\n#cm #cmpv .cmrail{position:absolute;inset-inline-end:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0;flex:none}\n#cm #cmpv .cmrail *{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.7)}\n#cm #cmpv .cmrl,#cm #cmpv .cmsh{display:flex;flex-direction:column;align-items:center;gap:2px;width:54px;padding:6px 0;border:0;border-radius:16px;background:transparent;font-size:12px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}\n#cm #cmpv .cmrl i,#cm #cmpv .cmsh i{font-style:normal;font-size:30px;line-height:1;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}\n#cm #cmpv .cmrl.on{background:transparent}\n#cm #cmpv .cmrl.pop i{animation:cmpop .42s cubic-bezier(.2,1.6,.4,1)}\n#cm #cmpv .cmrv .cmv{font-size:12px;font-weight:700}\n#cm #cmpv .cmrb{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);font-size:18px;cursor:pointer}\n#cm #cmpv .cmcap{position:absolute;inset-inline:0;bottom:0;z-index:4;padding:56px 78px calc(20px + env(safe-area-inset-bottom,0px)) 16px;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}\n#cm #cmpv .cmcap *{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.6)}\n#cm #cmpv .cmcap b{display:block;font-size:14px}\n#cm #cmpv .cmcap p{margin:6px 0 0;font-size:14.5px;line-height:1.8;max-height:22vh;overflow:hidden;background:transparent;padding:0}\n#cm #cmpv .cmcap small{display:block;margin-top:4px;opacity:.8;font-size:11.5px}\n@keyframes cmpop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}\n/* ===== برگهٔ اشتراک\u200cگذاری ===== */\n#cmdr .shcard{background:#eef6f8;border-radius:16px;padding:12px 14px;margin:12px 0;line-height:1.95;font-size:13.5px;max-height:32vh;overflow:auto}\n#cmdr .shgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}\n#cmdr .shb{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-radius:16px;background:#eef6f8;padding:12px 4px;text-decoration:none;cursor:pointer;min-height:76px;justify-content:center}\n#cmdr .shb i{font-style:normal;font-size:24px;line-height:1}\n#cmdr .shb span{font-size:11.5px;font-weight:700}\n'+'\n#cm #cmpv .cmsh,#cm #cmpv .cmrl{gap:3px}\n#cm #cmpv .cmsh span,#cm #cmpv .cmrl span{font-size:12px;line-height:1.2;font-weight:700}\n#cm #cmpv .cmsh i{font-size:28px;line-height:1}\n';document.head.appendChild(st2);
 bar();live();if(!S)act('open',{});
 })();
 </script>
@@ -8471,10 +8668,6 @@ body[data-page]:not([data-page=home]):not([data-page=chart]) #rcBack{display:fle
 /* نوار پایین: سه دکمه */
 html body .nav{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
 html body .nav button{font-size:12px!important}
-/* دکمهٔ هوش مصنوعی کوچک */
-html body .aifab{padding:0!important;width:48px;height:48px;min-height:48px!important;justify-content:center;border-radius:50%!important}
-html body .aifab span{display:none}
-html body .aifab i{font-size:22px}
 
 .rcInstCard{display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(31,183,116,.16),rgba(31,183,116,.04));border:1px solid rgba(31,183,116,.4)}
 .rcInstCard .ic{font-size:28px}.rcInstCard .tx{flex:1;min-width:0}.rcInstCard b{display:block;font-size:14px}.rcInstCard small{display:block;margin-top:3px;font-size:11.5px;opacity:.75;line-height:1.7}
@@ -8932,7 +9125,6 @@ body.rcChatApp:not(.rcChatOff){overflow:hidden}
 #rcChat .tbx{background:var(--rcCard);border:1px solid var(--rcLine);border-radius:16px;padding:10px;margin:8px 0;overflow-x:auto;direction:rtl}
 html:not([data-theme=dark]) #rcChat .tbx *:not(svg *){color:#000!important}
 html[data-theme=dark] #rcChat .tbx *:not(svg *){color:#fff!important}
-#aiFab,.aifab{display:none!important}
 #rcShBar{display:none;position:fixed;top:0;left:0;right:0;z-index:95;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:#12161c}
 #rcShBar button{border:0;border-radius:99px;background:#f4e51c;color:#111!important;font:inherit;font-size:13px;font-weight:800;padding:7px 14px;cursor:pointer}
 #rcShBar b{color:#fff!important;font-size:13px}
@@ -8982,6 +9174,11 @@ body.rcSheet{overflow:auto!important;padding-top:56px}
 .shi .itk{display:flex;align-items:center;gap:8px;padding:7px 2px}.shi .itk input{width:18px;height:18px;flex:none}
 .shi .isr{width:100%;height:40px;font-size:16px;box-sizing:border-box}
 .shi.ipanes{background:#101113;border-radius:10px}.shi.ipanes:empty{display:none}.shi.ipanes canvas{width:100%;height:56px}.shi.ipanes small{color:#e8edf3!important;display:block;padding:4px 8px}
+#rcChat .bd>*{animation:rcFlow .45s ease both}
+@keyframes rcFlow{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+#rcChat .typc::after{content:"";display:inline-block;width:2px;height:1em;background:currentColor;margin-inline-start:2px;vertical-align:-2px;animation:rcCaret .8s steps(2) infinite}
+@keyframes rcCaret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#rcChat .bd>*,#rcChat .typc::after{animation:none}}
 </style>
 <script id="rcChatJs">
 (function(){
@@ -9020,9 +9217,12 @@ function addUser(t){var m=doc.createElement('div');m.className='m u2';m.innerHTM
 function addBot(){var m=doc.createElement('div');m.className='m b';m.innerHTML='<span class="av"></span><div class="bd"></div>';MS.appendChild(m);var bd=m.querySelector('.bd');bd._typ=null;stick(true);return bd}
 function typing(bd,on){if(on){if(!bd._typ){bd._typ=doc.createElement('div');bd._typ.className='typ';bd._typ.innerHTML='<i></i><i></i><i></i>';bd.appendChild(bd._typ);stick()}}else if(bd._typ){bd._typ.remove();bd._typ=null}}
 function block(bd,html,cls){typing(bd,false);var d=doc.createElement('div');if(cls)d.className=cls;d.innerHTML=html;bd.appendChild(d);stick();return d}
-function typeInto(el,text){el.textContent=text;return Promise.resolve()}
+function typeInto(el,text){
+ if(SKIP||!text||text.length<6||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el.textContent=text;return Promise.resolve()}
+ var w=text.match(/\S+\s*/g)||[text],dl=Math.max(16,Math.min(80,Math.min(2600,Math.max(450,text.length*16))/w.length)),i=0,s='';el.classList.add('typc');
+ return new Promise(function(res){(function step(){if(SKIP||i>=w.length){el.textContent=text;el.classList.remove('typc');res();return}s+=w[i++];el.textContent=s;setTimeout(step,dl)})()})}
 async function para(bd,text,h){typing(bd,false);if(h){var e=doc.createElement('h4');e.textContent=h;bd.appendChild(e)}
- var p=doc.createElement('p');bd.appendChild(p);await typeInto(p,text,230);typing(bd,true)}
+ var p=doc.createElement('p');bd.appendChild(p);await typeInto(p,text,230);if(!SKIP)await sleep(140);typing(bd,true)}
 function chips(bd,list){typing(bd,false);return;var d=doc.createElement('div');d.className='fu';list.forEach(function(c){var b=doc.createElement('button');b.type='button';b.textContent=c[0];b.dataset.q=c[1];d.appendChild(b)});bd.appendChild(d);stick()}
 /* ---------- قیمت‌های بالای صفحه ---------- */
 var TKS=['BTC','ETH','BNB','SOL','XRP','DOGE'];
@@ -9364,7 +9564,10 @@ var HELP={'full':'همهٔ بخش‌ها را یک‌جا می‌بینی: رو�
 'cfl':'بررسی می‌کند چند روش تحلیل هم‌زمان یک جهت را نشان می‌دهند یا نه.',
 'liq':'محدوده‌هایی را که احتمالاً سفارش و حد ضرر زیادی جمع شده نشان می‌دهد. این‌ها برآوردی‌اند.',
 'ml':'مدل آماری احتمال جهت‌ها را برآورد می‌کند. به احتمال‌ها به چشم قطعیت نگاه نکن.'};
-function help(bd,k){var p=doc.createElement('p');p.className='note';p.textContent='ℹ️ '+(HELP[k]||'نتیجه را کنار روند و حد ضرر بسنج و فقط به یک ابزار تکیه نکن. تحلیل آموزشی است، نه توصیهٔ مالی.');bd.insertBefore(p,bd.firstChild)}
+var _hl={};function hpk(k,a){var i=Math.floor(Math.random()*a.length);if(a.length>1&&i===_hl[k])i=(i+1+Math.floor(Math.random()*(a.length-1)))%a.length;_hl[k]=i;return a[i]}
+var HOP=['','در یک جمله: ','به زبان ساده: ','برای اینکه گم نشوی: ','قبل از دیدن نتیجه: ','یادآوری کوتاه: ','کار این بخش: '];
+var HEN=['',' نتیجه را کنار روند و حد ضرر بسنج.',' تنها بر پایهٔ همین یک ابزار تصمیم نگیر.',' عددها تصویر لحظه‌اند، پیش‌بینی قطعی نیستند.',' اگر چیزی عجیب دیدی، تایم‌فریم دیگری را هم نگاه کن.',' اول روند کلی را ببین، بعد سراغ جزئیات برو.',' این فقط آموزشی است و توصیهٔ مالی نیست.'];
+function help(bd,k){if(k==='heat')return;var b=HELP[k]||'نتیجه را کنار روند و حد ضرر بسنج و فقط به یک ابزار تکیه نکن.';var p=doc.createElement('p');p.className='note';p.textContent='ℹ️ '+hpk('o',HOP)+b+(HELP[k]?hpk('e',HEN):'');bd.insertBefore(p,bd.firstChild)}
 function cfgNow(){var best={};try{best=JSON.parse(doc.getElementById('radarCfg').textContent||'{}')}catch(e){}try{var c=JSON.parse(localStorage.getItem('rc.rcfg')||'null');if(c&&(+c.rev||0)>(+best.rev||0))best=c}catch(e){}return best}
 function lockKey(it){return it[0]==='tool'?'tool:'+it[1]:it[0]==='tab'?'tab:'+it[1]:null}
 function isLocked(k){if(!k)return false;var p=(cfgNow().paid||{})[k],u={};try{u=JSON.parse(localStorage.getItem('rc.unlock')||'{}')}catch(e){}return !!(p&&p.on&&!u[k])}
@@ -9410,8 +9613,6 @@ $('cQs').addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  if(t==='act')runAct(k);else if(t==='tool')runToolChat(k,lab);else if(t==='tab')openSheet(k,lab);else if(t==='px'){var el=doc.getElementById(k);if(el)el.click()}});
 /* ورود مدیر: ۷ لمس روی لوگو */
 (function(){var n=0,t0=0;doc.querySelector('#rcChat .lg').addEventListener('click',function(){var now=Date.now();if(now-t0>4000)n=0;t0=now;if(++n>=7){n=0;if(window.rcAdminOpen)window.rcAdminOpen()}})})();
-/* حذف دکمهٔ هوش مصنوعی ChatGPT */
-(function(){var f=doc.getElementById('aiFab');if(f)f.remove()})();
 
 /* ---------- انتخاب ارز و تایم‌فریم ---------- */
 function saveSel(){store.set('rc.sel',SEL)}
@@ -9449,7 +9650,7 @@ if(window.RC_AI_URL){$('cForm').hidden=false;$('cForm').addEventListener('submit
  setBusy(false)})}
 /* ---------- شروع ---------- */
 paintSel();
-(async function(){var bd=addBot();await para(bd,' سلام! بالای صفحه ارز و تایم‌فریم را انتخاب کن، بعد از دکمه‌های پایین هر تحلیلی را بزن؛ همه را روی همان ارز انجام می‌دهم و تا ارز را عوض نکنی همان می‌ماند. ابزارهایی که خودت باید پر کنی، مثل هشدار و پرتفوی، در منوی بالا هستندبرایاستفاده از اپ فیلتر شکن  حتما  روشن باشه دریافت منابع  از باینسس هست.');
+(async function(){var bd=addBot();await para(bd,'سلام! بالای صفحه ارز و تایم‌فریم را انتخاب کن، بعد از دکمه‌های پایین هر تحلیلی را بزن؛ همه را روی همان ارز انجام می‌دهم و تا ارز را عوض نکنی همان می‌ماند. ابزارهایی که خودت باید پر کنی، مثل هشدار و پرتفوی، در منوی بالا هستند.');
  block(bd,'<p class="note">تحلیل‌ها آماری و آموزشی‌اند و توصیهٔ مالی نیستند.</p>')})();
 var vw=innerWidth;addEventListener('resize',function(){if(innerWidth===vw)return;vw=innerWidth;doc.querySelectorAll('#rcChat .cc').forEach(function(w){if(w._draw)w._draw()})});
 window.rcChatRun=runAct;
